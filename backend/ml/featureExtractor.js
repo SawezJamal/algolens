@@ -1,847 +1,1033 @@
-function extractFeatures(code, problem = null) {
-    // =========================================================
-    // NORMALIZE CODE
-    // =========================================================
+// featureExtractor.js
 
-    const normalizedCode = String(code || "")
-        // Remove single-line comments
-        .replace(/\/\/.*$/gm, "")
-        // Remove multi-line comments
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        .trim();
+// ==========================================================
+// FEATURE NAMES
+// MUST MATCH the Python training script EXACTLY
+// ==========================================================
 
-    const lowerCode = normalizedCode.toLowerCase();
+const FEATURE_NAMES = [
+    // Code features
+    "loopCount",
+    "nestedLoops",
+    "hasHashMap",
+    "hasHashSet",
+    "hasSorting",
+    "hasBinarySearch",
+    "arrayAccesses",
+    "returnVector",
 
-    // =========================================================
-    // PROBLEM INFORMATION
-    // =========================================================
+    "hasLinearSearch",
+    "hasRecursion",
+    "hasMemoization",
+    "hasDPArray",
 
-    const problemTitle = (
-        problem?.title || ""
-    ).toLowerCase();
+    "hasTwoPointers",
+    "hasSlidingWindow",
+    "hasPrefixSum",
 
-    const problemDescription = (
-        problem?.description || ""
-    ).toLowerCase();
+    "hasHeap",
 
-    const problemCategories = Array.isArray(
-        problem?.categories
-    )
-        ? problem.categories.map((category) =>
-              String(category).toLowerCase()
-          )
-        : [];
+    "hasGraphTraversal",
+    "hasDFS",
+    "hasBFS",
 
-    const problemText = [
-        problemTitle,
-        problemDescription,
-        ...problemCategories,
-    ].join(" ");
+    "hasBacktracking",
 
-    // =========================================================
-    // BASIC STRUCTURAL FEATURES
-    // =========================================================
+    "hasSortingInsideLoop",
+    "hasRepeatedTraversal",
+    "hasLoopInvariantCandidate",
 
-    const forLoops =
-        (
-            normalizedCode.match(
-                /\bfor\s*\(/g
-            ) || []
-        ).length;
+    "hasQuadraticSignal",
+    "hasLinearStructure",
 
-    const whileLoops =
-        (
-            normalizedCode.match(
-                /\bwhile\s*\(/g
-            ) || []
-        ).length;
+    "vectorDeclarations",
+    "arraySizeCalls",
 
-    const doWhileLoops =
-        (
-            normalizedCode.match(
-                /\bdo\b[\s\S]{0,150}\bwhile\s*\(/g
-            ) || []
-        ).length;
+    // Problem context
+    "problemHashing",
+    "problemBinarySearch",
+    "problemSorting",
+    "problemDynamicProgramming",
+    "problemTwoPointer",
+    "problemSlidingWindow",
+    "problemHeap",
+    "problemGraph",
+    "problemBacktracking",
+    "problemDuplicateDetection",
+    "problemSearch",
 
-    const loopCount =
-        forLoops +
-        whileLoops +
-        doWhileLoops;
+    // Additional signals
+    "hasFrequencyMap",
+    "hasPairComparison",
+    "hasExplicitHashing",
+    "hasComplementLookup",
+    "hasDuplicateComparison",
+    "hasSortThenSearch",
+    "hasIndexTracking",
+    "hasSinglePassAggregation",
+];
 
-    // =========================================================
-    // NESTED LOOP DETECTION
-    // =========================================================
 
-    const nestedLoops =
-        /\bfor\s*\([^)]*\)[\s\S]{0,700}\bfor\s*\(/.test(
-            normalizedCode
-        ) ||
-        /\bwhile\s*\([^)]*\)[\s\S]{0,700}\b(?:for|while)\s*\(/.test(
-            normalizedCode
-        ) ||
-        /\bfor\s*\([^)]*\)[\s\S]{0,700}\bwhile\s*\(/.test(
-            normalizedCode
-        );
+// ==========================================================
+// HELPERS
+// ==========================================================
 
-    // =========================================================
-    // HASHING
-    // =========================================================
+function countMatches(code, regex) {
+    return (code.match(regex) || []).length;
+}
 
-    const hasHashMap =
-        /\b(?:unordered_map|map)\s*</.test(
-            normalizedCode
-        );
+function hasMatch(code, regex) {
+    return regex.test(code);
+}
 
-    const hasHashSet =
-        /\b(?:unordered_set|set)\s*</.test(
-            normalizedCode
-        );
 
-    // =========================================================
-    // FREQUENCY MAP
-    // =========================================================
+// ==========================================================
+// LOOP DETECTION
+// ==========================================================
 
-    const hasFrequencyMap =
-        (
-            /\b(?:count|freq|frequency|counter)\b/.test(
-                lowerCode
-            ) &&
-            (
-                hasHashMap ||
-                hasHashSet
-            )
-        );
+function countLoops(code) {
+    return countMatches(
+        code,
+        /\b(?:for|while)\s*\(/g
+    );
+}
 
-    // =========================================================
-    // SORTING
-    // =========================================================
 
-    const hasSorting =
-        /\bsort\s*\(/.test(
-            normalizedCode
-        ) ||
-        /\bstable_sort\s*\(/.test(
-            normalizedCode
-        );
+// ----------------------------------------------------------
+// Detect genuinely nested loops
+// ----------------------------------------------------------
 
-    // =========================================================
-    // BINARY SEARCH
-    // =========================================================
+function detectNestedLoops(code) {
+    const loopMatches = [
+        ...code.matchAll(/\b(?:for|while)\s*\(/g)
+    ];
 
-    const hasBinarySearch =
-        /\b(?:binary_search|lower_bound|upper_bound)\s*\(/.test(
-            normalizedCode
-        ) ||
-        (
-            /\b(?:mid|middle)\b/.test(
-                normalizedCode
-            ) &&
-            (
-                /\blow\b/.test(
-                    normalizedCode
-                ) ||
-                /\bleft\b/.test(
-                    normalizedCode
-                )
-            ) &&
-            (
-                /\bhigh\b/.test(
-                    normalizedCode
-                ) ||
-                /\bright\b/.test(
-                    normalizedCode
-                )
-            )
-        );
+    if (loopMatches.length < 2) {
+        return 0;
+    }
 
-    // =========================================================
-    // LINEAR SEARCH
-    // =========================================================
+    let maxDepth = 0;
+    let currentDepth = 0;
 
-    const hasLinearSearch =
-        /\bfind\s*\(/.test(
-            normalizedCode
-        ) ||
-        /\bfor\s*\([^)]*\)[\s\S]{0,300}(==|!=)/.test(
-            normalizedCode
-        );
+    const tokens = code.match(
+        /\b(?:for|while)\s*\(|\{|\}/g
+    ) || [];
 
-    // =========================================================
-    // ARRAYS / VECTORS
-    // =========================================================
-
-    const arrayAccesses =
-        (
-            normalizedCode.match(
-                /\b\w+\s*\[[^\]]+\]/g
-            ) || []
-        ).length;
-
-    const vectorDeclarations =
-        (
-            normalizedCode.match(
-                /\bvector\s*</g
-            ) || []
-        ).length;
-
-    const arraySizeCalls =
-        (
-            normalizedCode.match(
-                /\b\w+\s*\.\s*(?:size|length)\s*\(\s*\)/g
-            ) || []
-        ).length;
-
-    // =========================================================
-    // RECURSION
-    // =========================================================
-
-    const hasRecursion = (() => {
-        /*
-         * Detect common C++ function declarations.
-         *
-         * Examples:
-         *
-         * int solve(...)
-         * bool dfs(...)
-         * void backtrack(...)
-         * long long solve(...)
-         * vector<int> solve(...)
-         */
-
-        const functionDeclarationRegex =
-            /\b(?:int|bool|void|long\s+long|double|string|float|char|vector\s*<[^>]+>)\s+([A-Za-z_]\w*)\s*\([^)]*\)\s*\{/g;
-
-        let match;
-
-        while (
-            (match =
-                functionDeclarationRegex.exec(
-                    normalizedCode
-                )) !== null
-        ) {
-            const functionName = match[1];
-
-            /*
-             * Search after the function declaration.
-             */
-
-            const bodyStart =
-                match.index + match[0].length;
-
-            const body =
-                normalizedCode.slice(
-                    bodyStart
-                );
-
-            /*
-             * Escape function name for RegExp.
-             */
-
-            const escapedName =
-                functionName.replace(
-                    /[.*+?^${}()|[\]\\]/g,
-                    "\\$&"
-                );
-
-            const recursiveCallRegex =
-                new RegExp(
-                    `\\b${escapedName}\\s*\\(`
-                );
-
-            if (
-                recursiveCallRegex.test(
-                    body
-                )
-            ) {
-                return true;
+    for (const token of tokens) {
+        if (token === "{") {
+            currentDepth++;
+        } else if (token === "}") {
+            currentDepth = Math.max(0, currentDepth - 1);
+        } else if (/\b(?:for|while)\s*\(/.test(token)) {
+            // A loop appearing while another loop block is active
+            // indicates nesting.
+            if (currentDepth > 0) {
+                maxDepth = Math.max(maxDepth, 2);
             }
         }
+    }
 
-        return false;
-    })();
+    return maxDepth >= 2 ? 1 : 0;
+}
 
-    // =========================================================
-    // MEMOIZATION
-    // =========================================================
 
-    const hasMemoization =
-        /\b(?:memo|memoization|cache|cached)\b/i.test(
-            normalizedCode
+// ==========================================================
+// HASHING
+// ==========================================================
+
+function detectHashMap(code) {
+    return hasMatch(
+        code,
+        /\b(?:unordered_map|unordered_multimap|map|multimap)\s*</
+    ) ? 1 : 0;
+}
+
+function detectHashSet(code) {
+    return hasMatch(
+        code,
+        /\b(?:unordered_set|unordered_multiset|set|multiset)\s*</
+    ) ? 1 : 0;
+}
+
+function detectExplicitHashing(code) {
+    return (
+        detectHashMap(code) ||
+        detectHashSet(code)
+    ) ? 1 : 0;
+}
+
+function detectFrequencyMap(code) {
+    return (
+        hasMatch(
+            code,
+            /\b(?:freq|frequency|count|counts|frequencyMap|freqMap)\b/i
+        ) &&
+        detectHashMap(code)
+    ) ? 1 : 0;
+}
+
+function detectComplementLookup(code) {
+    return (
+        hasMatch(
+            code,
+            /\bcomplement\b/i
+        ) ||
+        hasMatch(
+            code,
+            /\btarget\s*-\s*[A-Za-z_][A-Za-z0-9_]*/
+        )
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// SORTING / SEARCH
+// ==========================================================
+
+function detectSorting(code) {
+    return hasMatch(
+        code,
+        /\b(?:sort|stable_sort)\s*\(/
+    ) ? 1 : 0;
+}
+
+function detectBSTSearch(code) {
+    const hasWhile =
+        hasMatch(code, /\bwhile\s*\(/);
+
+    const hasLeftTraversal =
+        hasMatch(
+            code,
+            /\b(\w+)\s*=\s*\1\s*->\s*left\b/
         );
 
-    // =========================================================
-    // DP ARRAY
-    // =========================================================
+    const hasRightTraversal =
+        hasMatch(
+            code,
+            /\b(\w+)\s*=\s*\1\s*->\s*right\b/
+        );
 
-    const hasDPArray =
-        (
-            /\b(?:vector\s*<[^>]+>|int|long\s+long)\s+\w+\s*\[[^\]]+\]/.test(
-                normalizedCode
-            ) ||
-            /\bvector\s*<[^>]+>\s+\w+/.test(
-                normalizedCode
-            )
+    const hasNodeComparison =
+        hasMatch(
+            code,
+            /\b\w+\s*->\s*val\s*(?:<=|>=|<|>)/
+        ) ||
+        hasMatch(
+            code,
+            /(?:<=|>=|<|>)\s*\w+\s*->\s*val\b/
+        );
+
+    const hasConditional =
+        hasMatch(code, /\bif\s*\(/) &&
+        hasMatch(code, /\belse\b/);
+
+    return (
+        hasWhile &&
+        hasLeftTraversal &&
+        hasRightTraversal &&
+        hasNodeComparison &&
+        hasConditional
+    ) ? 1 : 0;
+}
+function detectBinarySearch(code) {
+
+    // Recognize iterative BST-directed search
+    if (detectBSTSearch(code)) {
+        return 1;
+    }
+
+    // Existing array-based binary search detection
+    const hasBounds =
+        hasMatch(code, /\b(?:low|left)\b/) &&
+        hasMatch(code, /\b(?:high|right)\b/) &&
+        hasMatch(code, /\b(?:mid|middle)\b/);
+
+    const hasWhile =
+        hasMatch(
+            code,
+            /\bwhile\s*\(/
+        );
+
+    const hasMidCalculation =
+        hasMatch(
+            code,
+            /\bmid(?:dle)?\b\s*=/
+        ) ||
+        hasMatch(
+            code,
+            /\b(?:low|left)\b\s*\+\s*(?:high|right)\b/
+        );
+
+    return (
+        hasBounds &&
+        hasWhile &&
+        hasMidCalculation
+    ) ? 1 : 0;
+}
+
+
+function detectLinearSearch(code) {
+    const hasLoop =
+        hasMatch(
+            code,
+            /\b(?:for|while)\s*\(/
+        );
+
+    const hasArrayComparison =
+        hasMatch(
+            code,
+            /\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]\s*(?:==|!=|<=|>=|<|>)\s*[A-Za-z_][A-Za-z0-9_]*/
+        ) ||
+        hasMatch(
+            code,
+            /\b[A-Za-z_][A-Za-z0-9_]*\s*(?:==|!=|<=|>=|<|>)\s*[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]/
+        );
+
+    return (
+        hasLoop &&
+        hasArrayComparison &&
+        !detectBinarySearch(code) &&
+        !detectNestedLoops(code) &&
+        !detectPairComparison(code) &&
+        !detectHashMap(code) &&
+        !detectHashSet(code)
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// ARRAY / VECTOR FEATURES
+// ==========================================================
+
+function countArrayAccesses(code) {
+    return countMatches(
+        code,
+        /\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]/g
+    );
+}
+
+
+function countVectorDeclarations(code) {
+    return countMatches(
+        code,
+        /\bvector\s*</g
+    );
+}
+
+
+function countArraySizeCalls(code) {
+    return countMatches(
+        code,
+        /\b[A-Za-z_][A-Za-z0-9_]*\s*\.\s*size\s*\(\s*\)/g
+    );
+}
+
+
+function detectReturnVector(code) {
+    return hasMatch(
+        code,
+        /\b(?:std\s*::\s*)?vector\s*<[^>]+>\s+[A-Za-z_][A-Za-z0-9_]*\s*\(/
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// RECURSION / DP
+// ==========================================================
+
+function detectRecursion(code) {
+    const functionNames = [];
+
+    const functionRegex =
+        /\b(?:int|long\s+long|double|float|bool|string|void|auto|vector\s*<[^>]+>)\s+([A-Za-z_][A-Za-z0-9_]*)\s*\([^)]*\)\s*\{/g;
+
+    let match;
+
+    while ((match = functionRegex.exec(code)) !== null) {
+        functionNames.push(match[1]);
+    }
+
+    for (const name of functionNames) {
+        const callRegex =
+            new RegExp(
+                `\\b${name}\\s*\\(`,
+                "g"
+            );
+
+        const occurrences =
+            countMatches(
+                code,
+                callRegex
+            );
+
+        // One occurrence is normally the function
+        // declaration itself. More than one indicates
+        // a call to the same function.
+        if (occurrences > 1) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+
+function detectMemoization(code) {
+    return (
+        hasMatch(
+            code,
+            /\b(?:memo|dp|cache|memoization)\b/i
         ) &&
         (
-            /\bdp\b/i.test(
-                normalizedCode
+            hasMatch(
+                code,
+                /\bvector\s*</
             ) ||
-            /\bmemo\b/i.test(
-                normalizedCode
+            hasMatch(
+                code,
+                /\bunordered_map\s*</
             ) ||
-            /\btable\b/i.test(
-                normalizedCode
+            hasMatch(
+                code,
+                /\bmap\s*</
             )
+        )
+    ) ? 1 : 0;
+}
+
+
+function detectDPArray(code) {
+    return (
+        hasMatch(
+            code,
+            /\b(?:dp|memo|table)\s*\[[^\]]+\]/
+        ) ||
+        hasMatch(
+            code,
+            /\bvector\s*<[^>]+>\s+dp\b/i
+        )
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// TWO POINTER / SLIDING WINDOW
+// ==========================================================
+
+function detectTwoPointers(code) {
+
+    // BST child traversal is not a two-pointer approach
+    if (detectBSTSearch(code)) {
+        return 0;
+    }
+
+    const hasLeft =
+        hasMatch(
+            code,
+            /\b(?:left|l)\b/
         );
 
-    // =========================================================
-    // TWO POINTERS
-    // =========================================================
+    const hasRight =
+        hasMatch(
+            code,
+            /\b(?:right|r)\b/
+        );
 
-    const hasTwoPointers =
+    const hasWhile =
+        hasMatch(
+            code,
+            /\bwhile\s*\(/
+        );
+
+    return (
+        hasLeft &&
+        hasRight &&
+        hasWhile
+    ) ? 1 : 0;
+}
+
+
+function detectSlidingWindow(code) {
+    const hasWindowName =
+        hasMatch(
+            code,
+            /\b(?:window|left|right|windowSize)\b/i
+        );
+
+    const hasLoop =
+        hasMatch(
+            code,
+            /\b(?:for|while)\s*\(/
+        );
+
+    const hasBoundaryMovement =
+        hasMatch(
+            code,
+            /\bright\s*(?:\+\+|--|\+=|-=)/
+        ) ||
+        hasMatch(
+            code,
+            /\bleft\s*(?:\+\+|--|\+=|-=)/
+        );
+
+    return (
+        hasWindowName &&
+        hasLoop &&
+        hasBoundaryMovement
+    ) ? 1 : 0;
+}
+
+
+function detectPrefixSum(code) {
+    return hasMatch(
+        code,
+        /\b(?:prefixSum|prefix_sum|prefix)\b/i
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// HEAP
+// ==========================================================
+
+function detectHeap(code) {
+    return hasMatch(
+        code,
+        /\b(?:priority_queue|make_heap|push_heap|pop_heap)\b/
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// GRAPH
+// ==========================================================
+
+function detectGraphTraversal(code) {
+    const graphKeywords =
+        hasMatch(
+            code,
+            /\b(?:adj|adjacency|graph|edges|neighbors|neighbours)\b/i
+        );
+
+    const traversal =
+        hasMatch(
+            code,
+            /\b(?:queue|stack)\b/
+        ) ||
+        detectRecursion(code);
+
+    return (
+        graphKeywords &&
+        traversal
+    ) ? 1 : 0;
+}
+
+
+function detectDFS(code) {
+    return (
+        hasMatch(
+            code,
+            /\bdfs\b/i
+        ) ||
         (
-            /\bleft\b/.test(
-                lowerCode
-            ) ||
-            /\bi\b/.test(
-                lowerCode
+            detectRecursion(code) &&
+            hasMatch(
+                code,
+                /\b(?:adj|graph|neighbors|neighbours)\b/i
             )
-        ) &&
+        )
+    ) ? 1 : 0;
+}
+
+
+function detectBFS(code) {
+    return (
+        hasMatch(
+            code,
+            /\bbfs\b/i
+        ) ||
         (
-            /\bright\b/.test(
-                lowerCode
-            ) ||
-            /\bj\b/.test(
-                lowerCode
+            hasMatch(
+                code,
+                /\bqueue\b/
+            ) &&
+            hasMatch(
+                code,
+                /\b(?:adj|graph|neighbors|neighbours)\b/i
             )
-        ) &&
-        /\bwhile\s*\(/.test(
-            normalizedCode
+        )
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// BACKTRACKING
+// ==========================================================
+
+function detectBacktracking(code) {
+    const recursion =
+        detectRecursion(code);
+
+    const backtrackingKeywords =
+        hasMatch(
+            code,
+            /\b(?:backtrack|choose|unchoose|undo|path)\b/i
         );
 
-    // =========================================================
-    // SLIDING WINDOW
-    // =========================================================
+    return (
+        recursion &&
+        backtrackingKeywords
+    ) ? 1 : 0;
+}
 
-    const hasSlidingWindow =
+
+// ==========================================================
+// LOOP / COMPLEXITY SIGNALS
+// ==========================================================
+
+function detectSortingInsideLoop(code) {
+    const hasSort =
+        detectSorting(code);
+
+    const hasLoop =
+        countLoops(code) > 0;
+
+    return (
+        hasSort &&
+        hasLoop
+    ) ? 1 : 0;
+}
+
+
+function detectRepeatedTraversal(code) {
+    const loops =
+        countLoops(code);
+
+    const arrayAccesses =
+        countArrayAccesses(code);
+
+    return (
+        loops >= 2 &&
+        arrayAccesses >= 4
+    ) ? 1 : 0;
+}
+
+
+// ----------------------------------------------------------
+// FIX #1
+// Correct loop-invariant detection.
+// The previous regex was corrupted around ".size()"
+// ----------------------------------------------------------
+
+function detectLoopInvariantCandidate(code) {
+    /*
+     * Only flag computations that are genuinely likely to be
+     * invariant, rather than treating every .size() call as one.
+     */
+
+    const hasSizeCall =
+        /\b[A-Za-z_][A-Za-z0-9_]*\s*\.\s*size\s*\(\s*\)/.test(code);
+
+    const hasLoop =
+        countLoops(code) > 0;
+
+    const hasConstantExpression =
+        /\b(?:const|constexpr)\b/.test(code);
+
+    return (
+        hasLoop &&
         (
-            /\bleft\b/.test(
-                lowerCode
-            ) ||
-            /\bstart\b/.test(
-                lowerCode
-            )
-        ) &&
+            hasConstantExpression
+        )
+    ) ? 1 : 0;
+}
+
+
+function detectQuadraticSignal(code) {
+    const nested =
+        detectNestedLoops(code);
+
+    const repeated =
+        detectRepeatedTraversal(code);
+
+    return (
+        nested ||
+        repeated
+    ) ? 1 : 0;
+}
+
+
+function detectLinearStructure(code) {
+    const loops =
+        countLoops(code);
+
+    const nested =
+        detectNestedLoops(code);
+
+    return (
+        loops === 1 &&
+        !nested
+    ) ? 1 : 0;
+}
+
+
+// ==========================================================
+// COMPARISON / DUPLICATE SIGNALS
+// ==========================================================
+
+
+function detectSortThenSearch(code) {
+    return (
+        detectSorting(code) &&
+        detectLinearSearch(code)
+    ) ? 1 : 0;
+}
+
+function detectPairComparison(code) {
+    const directComparison =
+        /\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]\s*(?:==|!=|<|>|<=|>=)\s*\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]/;
+
+    const indexedExpression =
+        /\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]\s*(?:\+|-|\*|\/)\s*\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]/;
+
+    return (
+        directComparison.test(code) ||
         (
-            /\bright\b/.test(
-                lowerCode
-            ) ||
-            /\bend\b/.test(
-                lowerCode
-            )
-        ) &&
-        /\bwhile\s*\(/.test(
-            normalizedCode
+            indexedExpression.test(code) &&
+            /==|!=|<|>|<=|>=/.test(code)
+        )
+    ) ? 1 : 0;
+}
+
+function detectDuplicateComparison(code) {
+    return (
+        detectPairComparison(code) &&
+        detectNestedLoops(code)
+    ) ? 1 : 0;
+}
+// ----------------------------------------------------------
+// FIX #2
+// Correct index-tracking regex.
+// The previous version contained an invalid/corrupted
+// character-class expression.
+// ----------------------------------------------------------
+
+function detectIndexTracking(code) {
+    const hasIndexVariable =
+        hasMatch(
+            code,
+            /\b(?:index|idx|i|j)\b/
         );
 
-    // =========================================================
-    // PREFIX SUM
-    // =========================================================
-
-    const hasPrefixSum =
-        /\b(?:prefix|prefixsum|prefix_sum)\b/i.test(
-            normalizedCode
-        ) ||
-        /\bprefix\s*(?:sum|array)\b/i.test(
-            problemText
+    const hasReturn =
+        hasMatch(
+            code,
+            /\breturn\s*\{/
         );
 
-    // =========================================================
-    // HEAP
-    // =========================================================
-
-    const hasHeap =
-        /\bpriority_queue\b/.test(
-            normalizedCode
-        ) ||
-        /\b(?:heap|priority)\b/i.test(
-            normalizedCode
+    const hasIndexedAssignment =
+        hasMatch(
+            code,
+            /\[[^\]]+\]\s*=/
         );
 
-    // =========================================================
-    // GRAPH
-    // =========================================================
-
-    const hasGraphTraversal =
+    return (
+        hasIndexVariable &&
         (
-            /\b(?:queue|stack)\b/.test(
-                lowerCode
-            )
-        ) &&
-        (
-            /\bvisited\b/.test(
-                lowerCode
-            ) ||
-            /\badj\b/.test(
-                lowerCode
-            ) ||
-            /\badjacency\b/.test(
-                lowerCode
-            )
+            hasReturn ||
+            hasIndexedAssignment
+        )
+    ) ? 1 : 0;
+}
+
+
+function detectSinglePassAggregation(code) {
+    const hasLoop =
+        countLoops(code) === 1;
+
+    const aggregation =
+        hasMatch(
+            code,
+            /\b(?:sum|total|count|max|min|maximum|minimum)\b/i
         );
 
-    const hasDFS =
-        /\bdfs\b/i.test(
-            normalizedCode
-        ) ||
-        /\bdepth\s*first\b/i.test(
-            problemText
-        );
+    return (
+        hasLoop &&
+        aggregation
+    ) ? 1 : 0;
+}
 
-    const hasBFS =
-        /\bbfs\b/i.test(
-            normalizedCode
-        ) ||
-        /\bbreadth\s*first\b/i.test(
-            problemText
-        );
 
-    // =========================================================
-    // BACKTRACKING
-    // =========================================================
+// ==========================================================
+// PROBLEM CONTEXT
+// ==========================================================
+function detectProblemContext(code, problemContext = null) {
+    let problemText = "";
 
-    const hasBacktracking =
-        hasRecursion &&
-        (
-            /\bpush_back\s*\(/.test(
-                normalizedCode
-            ) ||
-            /\bpop_back\s*\(/.test(
-                normalizedCode
-            ) ||
-            /\bpath\b/.test(
-                lowerCode
-            ) ||
-            /\bcurrent\b/.test(
-                lowerCode
-            ) ||
-            /\bchoice\b/.test(
-                lowerCode
-            )
-        );
+    // Problem object from MongoDB
+    if (
+        problemContext &&
+        typeof problemContext === "object"
+    ) {
+        problemText = [
+            problemContext.title || "",
+            problemContext.slug || "",
+            problemContext.description || "",
+            ...(problemContext.categories || []),
+            ...(problemContext.tags || []),
+        ].join(" ");
+    }
 
-    // =========================================================
-    // REPEATED WORK
-    // =========================================================
+    // String fallback
+    else if (typeof problemContext === "string") {
+        problemText = problemContext;
+    }
 
-    const hasSortingInsideLoop =
-        /\b(?:for|while)\s*\([^)]*\)[\s\S]{0,700}\bsort\s*\(/.test(
-            normalizedCode
-        );
-
-    const hasRepeatedTraversal =
-        loopCount >= 2 &&
-        arrayAccesses >= 2;
-
-    // =========================================================
-    // LOOP INVARIANT CANDIDATE
-    // =========================================================
-
-    const hasLoopInvariantCandidate =
-        loopCount > 0 &&
-        (
-            /\b\w+\s*\.\s*(?:size|length)\s*\(\s*\)/.test(
-                normalizedCode
-            ) ||
-            /\b(?:int|long\s+long|double)\s+\w+\s*=/.test(
-                normalizedCode
-            )
-        );
-
-    // =========================================================
-    // RETURN VECTOR
-    // =========================================================
-
-    const returnVector =
-        /\bvector\s*<\s*(?:int|long\s+long|string|double|float|bool|char)\s*>\s+\w+\s*\(/.test(
-            normalizedCode
-        ) ||
-        /\bvector\s*<\s*int\s*>\s+\w+/.test(
-            normalizedCode
-        );
-
-    // =========================================================
-    // COMPLEXITY SIGNALS
-    // =========================================================
-
-    const hasQuadraticSignal =
-        nestedLoops ||
-        hasSortingInsideLoop;
-
-    const hasLinearStructure =
-        loopCount === 1 &&
-        !nestedLoops;
-
-    // =========================================================
-    // PROBLEM CONTEXT FEATURES
-    // =========================================================
-
-    const problemHashing =
-        problemCategories.includes(
-            "hashing"
-        ) ||
-        /\b(?:hash|hashing|duplicate|anagram|frequency|frequency map)\b/i.test(
-            problemText
-        );
-
-    const problemBinarySearch =
-        problemCategories.includes(
-            "binary search"
-        ) ||
-        /\bbinary search\b/i.test(
-            problemText
-        ) ||
-        /\bsearch insert\b/i.test(
-            problemText
-        ) ||
-        /\bsearch\b.*\bsorted\b/i.test(
-            problemText
-        );
-
-    const problemSorting =
-        problemCategories.includes(
-            "sorting"
-        ) ||
-        /\b(?:sort|sorting|sorted)\b/i.test(
-            problemText
-        );
-
-    const problemDynamicProgramming =
-        problemCategories.includes(
-            "dynamic programming"
-        ) ||
-        /\b(?:dynamic programming|coin change|knapsack|climbing stairs|house robber|longest common subsequence|lcs)\b/i.test(
-            problemText
-        );
-
-    const problemTwoPointer =
-        problemCategories.includes(
-            "two pointers"
-        ) ||
-        /\btwo[-\s]?pointer/i.test(
-            problemText
-        );
-
-    const problemSlidingWindow =
-        problemCategories.includes(
-            "sliding window"
-        ) ||
-        /\bsliding window\b/i.test(
-            problemText
-        );
-
-    const problemHeap =
-        problemCategories.includes(
-            "heap"
-        ) ||
-        /\b(?:heap|priority queue|kth largest|kth smallest|top k)\b/i.test(
-            problemText
-        );
-
-    const problemGraph =
-        problemCategories.includes(
-            "graphs"
-        ) ||
-        /\b(?:graph|graphs|dfs|bfs|shortest path|spanning tree|connected components)\b/i.test(
-            problemText
-        );
-
-    const problemBacktracking =
-        problemCategories.includes(
-            "backtracking"
-        ) ||
-        /\b(?:backtracking|permutation|combination|subset|n[-\s]?queens)\b/i.test(
-            problemText
-        );
-
-    const problemDuplicateDetection =
-        /\bduplicate\b/i.test(
-            problemText
-        );
-
-    const problemSearch =
-        /\bsearch\b/i.test(
-            problemText
-        );
-
-    // =========================================================
-    // PAIR COMPARISON
-    // =========================================================
-
-    const hasPairComparison =
-        nestedLoops &&
-        (
-            /\b\w+\s*\[[^\]]+\]\s*==\s*\w+\s*\[[^\]]+\]/.test(
-                normalizedCode
-            ) ||
-            /\b\w+\s*(?:==|!=|<=|>=|<|>)\s*\w+/.test(
-                normalizedCode
-            )
-        );
-
-    // =========================================================
-    // EXPLICIT HASHING
-    // =========================================================
-
-    const hasExplicitHashing =
-        hasHashMap ||
-        hasHashSet;
-
-    // =========================================================
-    // COMPLEMENT LOOKUP
-    // =========================================================
-
-    const hasComplementLookup =
-        /\bcomplement\b/i.test(
-            normalizedCode
-        ) ||
-        /\btarget\s*-\s*\w+/.test(
-            normalizedCode
-        ) ||
-        /\b\w+\s*=\s*target\s*-\s*\w+/.test(
-            normalizedCode
-        );
-
-    // =========================================================
-    // DUPLICATE COMPARISON
-    // =========================================================
-
-    const hasDuplicateComparison =
-        nestedLoops &&
-        (
-            /\b\w+\s*\[[^\]]+\]\s*==\s*\w+\s*\[[^\]]+\]/.test(
-                normalizedCode
-            ) ||
-            /\b\w+\s*==\s*\w+/.test(
-                normalizedCode
-            )
-        );
-
-    // =========================================================
-    // SORT THEN SEARCH
-    // =========================================================
-
-    const hasSortThenSearch =
-        hasSorting &&
-        (
-            hasLinearSearch ||
-            hasBinarySearch
-        );
-
-    // =========================================================
-    // INDEX TRACKING
-    // =========================================================
-
-    const hasIndexTracking =
-        (
-            /\b\w+\s*\[[^\]]+\]\s*=\s*(?:i|j|index)/.test(
-                normalizedCode
-            ) ||
-            /\b(?:index|idx)\b\s*=/.test(
-                normalizedCode
-            )
-        ) &&
-        (
-            hasHashMap ||
-            hasHashSet ||
-            /\bindex\b/i.test(
-                normalizedCode
-            )
-        );
-
-    // =========================================================
-    // SINGLE PASS AGGREGATION
-    // =========================================================
-
-    const hasSinglePassAggregation =
-        loopCount === 1 &&
-        !nestedLoops &&
-        (
-            /\bsum\b/i.test(
-                normalizedCode
-            ) ||
-            /\bcount\b/i.test(
-                normalizedCode
-            ) ||
-            /\bmin\b/i.test(
-                normalizedCode
-            ) ||
-            /\bmax\b/i.test(
-                normalizedCode
-            )
-        );
-
-    // =========================================================
-    // RETURN FEATURES
-    //
-    // IMPORTANT:
-    // EXACTLY 46 FEATURES
-    //
-    // The order MUST match FEATURE_NAMES
-    // in train_model.py and predict.py.
-    //
-    // DO NOT ADD hasSortedInput here unless
-    // the model is retrained with 47 features.
-    // =========================================================
+    const text =
+        `${problemText}\n${code}`.toLowerCase();
 
     return {
 
-        // =====================================================
-        // CODE FEATURES — 27
-        // =====================================================
-
-        loopCount,
-
-        nestedLoops:
-            nestedLoops ? 1 : 0,
-
-        hasHashMap:
-            hasHashMap ? 1 : 0,
-
-        hasHashSet:
-            hasHashSet ? 1 : 0,
-
-        hasSorting:
-            hasSorting ? 1 : 0,
-
-        hasBinarySearch:
-            hasBinarySearch ? 1 : 0,
-
-        arrayAccesses,
-
-        returnVector:
-            returnVector ? 1 : 0,
-
-        hasLinearSearch:
-            hasLinearSearch ? 1 : 0,
-
-        hasRecursion:
-            hasRecursion ? 1 : 0,
-
-        hasMemoization:
-            hasMemoization ? 1 : 0,
-
-        hasDPArray:
-            hasDPArray ? 1 : 0,
-
-        hasTwoPointers:
-            hasTwoPointers ? 1 : 0,
-
-        hasSlidingWindow:
-            hasSlidingWindow ? 1 : 0,
-
-        hasPrefixSum:
-            hasPrefixSum ? 1 : 0,
-
-        hasHeap:
-            hasHeap ? 1 : 0,
-
-        hasGraphTraversal:
-            hasGraphTraversal ? 1 : 0,
-
-        hasDFS:
-            hasDFS ? 1 : 0,
-
-        hasBFS:
-            hasBFS ? 1 : 0,
-
-        hasBacktracking:
-            hasBacktracking ? 1 : 0,
-
-        hasSortingInsideLoop:
-            hasSortingInsideLoop ? 1 : 0,
-
-        hasRepeatedTraversal:
-            hasRepeatedTraversal ? 1 : 0,
-
-        hasLoopInvariantCandidate:
-            hasLoopInvariantCandidate ? 1 : 0,
-
-        hasQuadraticSignal:
-            hasQuadraticSignal ? 1 : 0,
-
-        hasLinearStructure:
-            hasLinearStructure ? 1 : 0,
-
-        vectorDeclarations,
-
-        arraySizeCalls,
-
-        // =====================================================
-        // PROBLEM CONTEXT — 11
-        // =====================================================
-
         problemHashing:
-            problemHashing ? 1 : 0,
+            /hash|frequency|duplicate|two sum|lookup|map|set/.test(text)
+                ? 1
+                : 0,
 
         problemBinarySearch:
-            problemBinarySearch ? 1 : 0,
+            /binary search|sorted array|sorted|search in sorted/.test(text)
+                ? 1
+                : 0,
 
         problemSorting:
-            problemSorting ? 1 : 0,
+    /\b(?:sort|sorting|sortarray)\b/.test(text)
+        ? 1
+        : 0,
 
         problemDynamicProgramming:
-            problemDynamicProgramming ? 1 : 0,
+            /\bdp\b|dynamic programming|memoization|memoized|subproblem/.test(text)
+                ? 1
+                : 0,
 
         problemTwoPointer:
-            problemTwoPointer ? 1 : 0,
+            /two pointer|two-pointer/.test(text)
+                ? 1
+                : 0,
 
         problemSlidingWindow:
-            problemSlidingWindow ? 1 : 0,
+            /sliding window|window/.test(text)
+                ? 1
+                : 0,
 
         problemHeap:
-            problemHeap ? 1 : 0,
+            /heap|priority queue|priority_queue|k largest|k smallest/.test(text)
+                ? 1
+                : 0,
 
         problemGraph:
-            problemGraph ? 1 : 0,
+            /graph|tree|bfs|dfs|adjacency|vertex|vertices|edge/.test(text)
+                ? 1
+                : 0,
 
         problemBacktracking:
-            problemBacktracking ? 1 : 0,
+            /backtracking|backtrack|permutation|combination|subset/.test(text)
+                ? 1
+                : 0,
 
         problemDuplicateDetection:
-            problemDuplicateDetection ? 1 : 0,
+            /duplicate|duplicates|unique|repeated element/.test(text)
+                ? 1
+                : 0,
 
         problemSearch:
-            problemSearch ? 1 : 0,
-
-        // =====================================================
-        // ADDITIONAL CODE SIGNALS — 8
-        // =====================================================
-
-        hasFrequencyMap:
-            hasFrequencyMap ? 1 : 0,
-
-        hasPairComparison:
-            hasPairComparison ? 1 : 0,
-
-        hasExplicitHashing:
-            hasExplicitHashing ? 1 : 0,
-
-        hasComplementLookup:
-            hasComplementLookup ? 1 : 0,
-
-        hasDuplicateComparison:
-            hasDuplicateComparison ? 1 : 0,
-
-        hasSortThenSearch:
-            hasSortThenSearch ? 1 : 0,
-
-        hasIndexTracking:
-            hasIndexTracking ? 1 : 0,
-
-        hasSinglePassAggregation:
-            hasSinglePassAggregation ? 1 : 0,
+            /search|find|lookup|target/.test(text)
+                ? 1
+                : 0,
     };
 }
 
-module.exports = extractFeatures;
+
+// ==========================================================
+// MAIN FEATURE EXTRACTION
+// ==========================================================
+
+function extractFeatures(
+    code,
+    problemContext = ""
+) {
+    if (
+        typeof code !== "string" ||
+        !code.trim()
+    ) {
+        throw new Error(
+            "Code must be a non-empty string."
+        );
+    }
+
+    const problem =
+        detectProblemContext(
+            code,
+            problemContext
+        );
+
+    const features = [
+
+        // ==================================================
+        // Code features
+        // ==================================================
+
+        countLoops(code),
+
+        detectNestedLoops(code),
+
+        detectHashMap(code),
+
+        detectHashSet(code),
+
+        detectSorting(code),
+
+        detectBinarySearch(code),
+
+        countArrayAccesses(code),
+
+        detectReturnVector(code),
+
+        detectLinearSearch(code),
+
+        detectRecursion(code),
+
+        detectMemoization(code),
+
+        detectDPArray(code),
+
+        detectTwoPointers(code),
+
+        detectSlidingWindow(code),
+
+        detectPrefixSum(code),
+
+        detectHeap(code),
+
+        detectGraphTraversal(code),
+
+        detectDFS(code),
+
+        detectBFS(code),
+
+        detectBacktracking(code),
+
+        detectSortingInsideLoop(code),
+
+        detectRepeatedTraversal(code),
+
+        detectLoopInvariantCandidate(code),
+
+        detectQuadraticSignal(code),
+
+        detectLinearStructure(code),
+
+        countVectorDeclarations(code),
+
+        countArraySizeCalls(code),
+
+        // ==================================================
+        // Problem context
+        // ==================================================
+
+        problem.problemHashing,
+
+        problem.problemBinarySearch,
+
+        problem.problemSorting,
+
+        problem.problemDynamicProgramming,
+
+        problem.problemTwoPointer,
+
+        problem.problemSlidingWindow,
+
+        problem.problemHeap,
+
+        problem.problemGraph,
+
+        problem.problemBacktracking,
+
+        problem.problemDuplicateDetection,
+
+        problem.problemSearch,
+
+        // ==================================================
+        // Additional signals
+        // ==================================================
+
+        detectFrequencyMap(code),
+
+        detectPairComparison(code),
+
+        detectExplicitHashing(code),
+
+        detectComplementLookup(code),
+
+        detectDuplicateComparison(code),
+
+        detectSortThenSearch(code),
+
+        detectIndexTracking(code),
+
+        detectSinglePassAggregation(code),
+    ];
+
+
+    // ======================================================
+    // HARD VALIDATION
+    // ======================================================
+
+    if (
+        features.length !== FEATURE_NAMES.length
+    ) {
+        throw new Error(
+            `Feature extraction mismatch: generated ${features.length} features, expected ${FEATURE_NAMES.length}.`
+        );
+    }
+
+
+    return features;
+}
+
+
+// ==========================================================
+// OPTIONAL: RETURN NAMED FEATURES
+// Useful for debugging
+// ==========================================================
+
+function extractNamedFeatures(
+    code,
+    problemContext = ""
+) {
+    const values =
+        extractFeatures(
+            code,
+            problemContext
+        );
+
+    const result = {};
+
+    FEATURE_NAMES.forEach(
+        (name, index) => {
+            result[name] =
+                values[index];
+        }
+    );
+
+    return result;
+}
+
+
+// ==========================================================
+// EXPORTS
+// ==========================================================
+
+module.exports = {
+    FEATURE_NAMES,
+    extractFeatures,
+    extractNamedFeatures,
+};

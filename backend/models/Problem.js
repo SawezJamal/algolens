@@ -74,6 +74,32 @@ const problemSchema = new mongoose.Schema(
             type: String,
             default: "",
         },
+        expectedApproaches: {
+    type: [
+        {
+            name: {
+                type: String,
+                required: true,
+            },
+
+            timeComplexity: {
+                type: String,
+                required: true,
+            },
+
+            spaceComplexity: {
+                type: String,
+                required: true,
+            },
+
+            pattern: {
+                type: String,
+                required: true,
+            },
+        },
+    ],
+    default: [],
+},
 
         tags: {
             type: [String],
@@ -89,6 +115,37 @@ const problemSchema = new mongoose.Schema(
             type: String,
             default: "",
         },
+        algorithmProfile: {
+    optimalApproach: {
+        type: String,
+        default: "",
+    },
+
+    optimalTimeComplexity: {
+        type: String,
+        default: "",
+    },
+
+    optimalSpaceComplexity: {
+        type: String,
+        default: "",
+    },
+
+    inefficientApproaches: {
+        type: [String],
+        default: [],
+    },
+
+    alternativeApproaches: {
+        type: [String],
+        default: [],
+    },
+
+    concepts: {
+        type: [String],
+        default: [],
+    },
+},
 execution: {
     enabled: {
         type: Boolean,

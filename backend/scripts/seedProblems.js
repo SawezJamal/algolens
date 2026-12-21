@@ -161,7 +161,7 @@ vector<int> twoSum(vector<int>& nums, int target) {
         categories: ["Arrays", "Binary Search"],
 
         description:
-            "Given a sorted array of integers and a target value, return the index of the target if it exists. Otherwise, return -1.",
+    "Given an array of integers nums sorted in ascending order and an integer target, return the index of target if it exists. Otherwise, return -1. Implement an algorithm with O(log n) time complexity.",
 
         examples: [
             {
@@ -206,7 +206,7 @@ vector<int> twoSum(vector<int>& nums, int target) {
         starterCode: `#include <bits/stdc++.h>
 using namespace std;
 
-int search(vector<int>& nums, int target) {
+int solve(vector<int>& nums, int target) {
     // Write your solution here
 
     return -1;
@@ -223,7 +223,7 @@ int search(vector<int>& nums, int target) {
         execution: {
             enabled: true,
             runnerType: "array",
-            functionName: "search",
+            functionName: "solve",
             returnType: "int",
 
             parameters: [

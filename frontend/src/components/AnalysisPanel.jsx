@@ -455,23 +455,33 @@ function AnalysisPanel({
                                 }
                             </Typography>
 
-                            {finding.optimizedCode &&
-                                isIssue && (
-                                    <Button
-                                        variant="outlined"
-                                        color="primary"
-                                        sx={{
-                                            mt: 3,
-                                        }}
-                                        onClick={() =>
-                                            setSelectedOptimization(
-                                                finding
-                                            )
-                                        }
-                                    >
-                                        View Optimized Code
-                                    </Button>
-                                )}
+                            {analysis.optimizedCode &&
+    isIssue && (
+        <Button
+            variant="outlined"
+            color="primary"
+            sx={{
+                mt: 3,
+            }}
+            onClick={() =>
+                setSelectedOptimization({
+                    ...finding,
+                    optimizedCode:
+                        analysis.optimizedCode,
+                    optimizedComplexity:
+                        analysis.optimizedComplexity,
+                    recommendation:
+                        analysis.optimizedApproach ||
+                        finding.recommendation,
+                    explanation:
+                        analysis.optimizedExplanation ||
+                        finding.explanation,
+                })
+            }
+        >
+            See Optimized Code
+        </Button>
+    )}
                         </Box>
 
                         {index <

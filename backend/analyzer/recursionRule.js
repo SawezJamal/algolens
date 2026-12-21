@@ -181,13 +181,38 @@ function detectRecursion(code) {
         // Return recursion finding
         // =====================================================
 
-        return {
-            functionName,
+        // Detect recursive calls on left and right subtrees
+const leftRecursiveCall = new RegExp(
+    `\\b${functionName}\\s*\\(\\s*\\w+\\s*->\\s*left\\b`
+).test(functionBody);
 
-            startLine,
+const rightRecursiveCall = new RegExp(
+    `\\b${functionName}\\s*\\(\\s*\\w+\\s*->\\s*right\\b`
+).test(functionBody);
 
-            endLine,
-        };
+// Detect common Fibonacci-style overlapping subproblems
+const hasMinusOneCall = new RegExp(
+    `\\b${functionName}\\s*\\(\\s*(\\w+)\\s*-\\s*1\\s*\\)`
+).test(functionBody);
+
+const hasMinusTwoCall = new RegExp(
+    `\\b${functionName}\\s*\\(\\s*(\\w+)\\s*-\\s*2\\s*\\)`
+).test(functionBody);
+
+let type = "general-recursion";
+
+if (leftRecursiveCall && rightRecursiveCall) {
+    type = "tree-recursion";
+} else if (hasMinusOneCall && hasMinusTwoCall) {
+    type = "overlapping-recursion";
+}
+
+return {
+    functionName,
+    startLine,
+    endLine,
+    type,
+};
     }
 
     return null;

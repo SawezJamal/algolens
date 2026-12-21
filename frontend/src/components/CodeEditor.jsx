@@ -19,23 +19,32 @@ function CodeEditor({
     const editorRef = useRef(null);
     const decorationsRef = useRef([]);
 
+    // =====================================================
+    // MONACO EDITOR MOUNT
+    // =====================================================
+
     const handleEditorMount = (editor) => {
         editorRef.current = editor;
     };
 
-    // Highlight detected lines
+    // =====================================================
+    // HIGHLIGHT DETECTED CODE LINES
+    // =====================================================
+
     useEffect(() => {
-        if (!editorRef.current) {
+        const editor = editorRef.current;
+
+        if (!editor) {
             return;
         }
 
-        const editor = editorRef.current;
-
-        if (!analysis?.findings) {
-            decorationsRef.current = editor.deltaDecorations(
-                decorationsRef.current,
-                []
-            );
+        // No analysis -> remove all decorations
+        if (!analysis?.findings?.length) {
+            decorationsRef.current =
+                editor.deltaDecorations(
+                    decorationsRef.current,
+                    []
+                );
 
             return;
         }
@@ -43,44 +52,92 @@ function CodeEditor({
         const decorations = [];
 
         analysis.findings.forEach((finding) => {
-            if (!finding.startLine || !finding.endLine) {
+            const startLine = Number(
+                finding.startLine
+            );
+
+            const endLine = Number(
+                finding.endLine || finding.startLine
+            );
+
+            // Ignore invalid line information
+            if (
+                !Number.isInteger(startLine) ||
+                startLine < 1 ||
+                !Number.isInteger(endLine) ||
+                endLine < startLine
+            ) {
                 return;
             }
 
             decorations.push({
                 range: {
-                    startLineNumber: finding.startLine,
+                    startLineNumber: startLine,
                     startColumn: 1,
-                    endLineNumber: finding.endLine,
+                    endLineNumber: endLine,
                     endColumn: 1,
                 },
 
                 options: {
                     isWholeLine: true,
-                    className: "algoLens-warning-line",
-                    glyphMarginClassName: "algoLens-warning-glyph",
+                    className:
+                        "algoLens-warning-line",
+                    glyphMarginClassName:
+                        "algoLens-warning-glyph",
                 },
             });
         });
 
-        decorationsRef.current = editor.deltaDecorations(
-            decorationsRef.current,
-            decorations
-        );
+        // Replace old decorations
+        decorationsRef.current =
+            editor.deltaDecorations(
+                decorationsRef.current,
+                decorations
+            );
+
+        // Cleanup when analysis changes/unmounts
+        return () => {
+            if (editorRef.current) {
+                decorationsRef.current =
+                    editorRef.current.deltaDecorations(
+                        decorationsRef.current,
+                        []
+                    );
+            }
+        };
     }, [analysis]);
 
-    // Jump to selected finding
+    // =====================================================
+    // JUMP TO SELECTED FINDING
+    // =====================================================
+
     useEffect(() => {
-        if (!editorRef.current || !selectedFinding?.startLine) {
+        if (
+            !editorRef.current ||
+            !selectedFinding?.startLine
+        ) {
             return;
         }
 
         const editor = editorRef.current;
 
-        const startLine = selectedFinding.startLine;
-        const endLine = selectedFinding.endLine || startLine;
+        const startLine =
+            Number(selectedFinding.startLine);
 
-        // Select the detected code
+        const endLine =
+            Number(
+                selectedFinding.endLine ||
+                    selectedFinding.startLine
+            );
+
+        if (
+            !Number.isInteger(startLine) ||
+            startLine < 1
+        ) {
+            return;
+        }
+
+        // Select detected code
         editor.setSelection({
             startLineNumber: startLine,
             startColumn: 1,
@@ -88,15 +145,26 @@ function CodeEditor({
             endColumn: 1,
         });
 
-        // Scroll selected code into the center
-        editor.revealLinesInCenter(startLine, endLine);
+        // Scroll selected code into center
+        editor.revealLinesInCenter(
+            startLine,
+            endLine
+        );
 
         // Focus Monaco
         editor.focus();
     }, [selectedFinding]);
 
+    // =====================================================
+    // RENDER
+    // =====================================================
+
     return (
         <Box>
+            {/* =================================================
+                CODE EDITOR
+            ================================================= */}
+
             <Typography
                 variant="subtitle1"
                 sx={{
@@ -110,7 +178,8 @@ function CodeEditor({
             <Box
                 sx={{
                     border: "1px solid",
-                    borderColor: "rgba(148, 163, 184, 0.2)",
+                    borderColor:
+                        "rgba(148, 163, 184, 0.2)",
                     borderRadius: 2,
                     overflow: "hidden",
                 }}
@@ -120,25 +189,40 @@ function CodeEditor({
                     defaultLanguage="cpp"
                     theme="vs-dark"
                     value={code}
-                    onChange={(value) => onCodeChange(value || "")}
+                    onChange={(value) =>
+                        onCodeChange(value || "")
+                    }
                     onMount={handleEditorMount}
                     options={{
                         minimap: {
                             enabled: false,
                         },
+
                         fontSize: 14,
+
                         padding: {
                             top: 16,
                         },
+
                         automaticLayout: true,
+
+                        glyphMargin: true,
+
+                        scrollBeyondLastLine: false,
                     }}
                 />
             </Box>
 
+            {/* =================================================
+                RUN / ANALYZE BUTTONS
+            ================================================= */}
+
             <Stack
                 direction="row"
                 spacing={2}
-                sx={{ mt: 2 }}
+                sx={{
+                    mt: 2,
+                }}
             >
                 <Button
                     variant="contained"
@@ -146,19 +230,30 @@ function CodeEditor({
                     onClick={onRun}
                     disabled={isRunning}
                 >
-                    {isRunning ? "Running..." : "Run Code"}
+                    {isRunning
+                        ? "Running..."
+                        : "Run Code"}
                 </Button>
 
                 <Button
                     variant="outlined"
                     color="primary"
                     onClick={onAnalyze}
+                    disabled={isRunning}
                 >
                     Analyze Code
                 </Button>
             </Stack>
 
-            <Box sx={{ mt: 3 }}>
+            {/* =================================================
+                CUSTOM INPUT
+            ================================================= */}
+
+            <Box
+                sx={{
+                    mt: 3,
+                }}
+            >
                 <Typography
                     variant="subtitle2"
                     sx={{
@@ -172,7 +267,11 @@ function CodeEditor({
                 <Box
                     component="textarea"
                     value={input}
-                    onChange={(e) => onInputChange(e.target.value)}
+                    onChange={(e) =>
+                        onInputChange(
+                            e.target.value
+                        )
+                    }
                     placeholder="Enter input for your program..."
                     sx={{
                         width: "100%",
@@ -181,8 +280,10 @@ function CodeEditor({
                         boxSizing: "border-box",
                         p: 2,
                         borderRadius: 2,
-                        border: "1px solid rgba(148, 163, 184, 0.2)",
-                        backgroundColor: "#0b1120",
+                        border:
+                            "1px solid rgba(148, 163, 184, 0.2)",
+                        backgroundColor:
+                            "#0b1120",
                         color: "white",
                         fontFamily: "monospace",
                         fontSize: 14,
@@ -191,7 +292,15 @@ function CodeEditor({
                 />
             </Box>
 
-            <Box sx={{ mt: 3 }}>
+            {/* =================================================
+                OUTPUT
+            ================================================= */}
+
+            <Box
+                sx={{
+                    mt: 3,
+                }}
+            >
                 <Typography
                     variant="subtitle2"
                     sx={{
@@ -202,48 +311,83 @@ function CodeEditor({
                     Output
                 </Typography>
 
+                {/* Execution status */}
+
                 {executionStatus && (
                     <Box
                         sx={{
                             mb: 1,
                             fontSize: 13,
                             fontWeight: 600,
+
                             color:
-    executionStatus === "success"
-        ? testResults?.allPassed
-            ? "success.main"
-            : "warning.main"
-        : executionStatus === "timeout"
-            ? "warning.main"
-            : "error.main",
+                                executionStatus ===
+                                "success"
+                                    ? testResults?.allPassed
+                                        ? "success.main"
+                                        : "warning.main"
+                                    : executionStatus ===
+                                      "timeout"
+                                    ? "warning.main"
+                                    : "error.main",
                         }}
                     >
-                        {executionStatus === "success" &&
+                        {executionStatus ===
+                            "success" &&
                             (testResults?.allPassed
                                 ? "✓ All Test Cases Passed"
                                 : "⚠ Execution Completed — Some Test Cases Failed")}
-                        {executionStatus === "compilation" && "✕ Compilation Error"}
-                        {executionStatus === "runtime" && "✕ Runtime Error"}
-                        {executionStatus === "timeout" && "⚠ Time Limit Exceeded"}
-                        {executionStatus === "connection" && "✕ Connection Error"}
+
+                        {executionStatus ===
+                            "compilation" &&
+                            "✕ Compilation Error"}
+
+                        {executionStatus ===
+                            "runtime" &&
+                            "✕ Runtime Error"}
+
+                        {executionStatus ===
+                            "timeout" &&
+                            "⚠ Time Limit Exceeded"}
+
+                        {executionStatus ===
+                            "connection" &&
+                            "✕ Connection Error"}
+
+                        {executionStatus ===
+                            "failed" &&
+                            "✕ Execution Failed"}
                     </Box>
                 )}
+
+                {/* Output box */}
 
                 <Box
                     sx={{
                         minHeight: 120,
                         p: 2,
                         borderRadius: 2,
-                        backgroundColor: "#0b1120",
-                        border: "1px solid rgba(148, 163, 184, 0.2)",
-                        fontFamily: "monospace",
+                        backgroundColor:
+                            "#0b1120",
+                        border:
+                            "1px solid rgba(148, 163, 184, 0.2)",
+                        fontFamily:
+                            "monospace",
                         fontSize: 14,
-                        whiteSpace: "pre-wrap",
-                        overflowX: "auto",
+                        whiteSpace:
+                            "pre-wrap",
+                        overflowX:
+                            "auto",
                     }}
                 >
-                    {output || "Output will appear here..."}
+                    {output ||
+                        "Output will appear here..."}
                 </Box>
+
+                {/* =================================================
+                    TEST RESULTS
+                ================================================= */}
+
                 {testResults && (
                     <Box
                         sx={{
@@ -251,10 +395,14 @@ function CodeEditor({
                             p: 2,
                             borderRadius: 2,
                             border: "1px solid",
-                            borderColor: testResults.allPassed
-                                ? "success.main"
-                                : "error.main",
-                            backgroundColor: "background.paper",
+
+                            borderColor:
+                                testResults.allPassed
+                                    ? "success.main"
+                                    : "error.main",
+
+                            backgroundColor:
+                                "background.paper",
                         }}
                     >
                         <Typography
@@ -272,46 +420,67 @@ function CodeEditor({
                         <Typography
                             variant="body2"
                             color="text.secondary"
-                            sx={{ mb: 2 }}
+                            sx={{
+                                mb: 2,
+                            }}
                         >
-                            Passed {testResults.passed} /{" "}
-                            {testResults.total} test cases
+                            Passed{" "}
+                            {testResults.passed} /{" "}
+                            {testResults.total}{" "}
+                            test cases
                         </Typography>
 
                         <Stack spacing={1}>
-                            {testResults.results.map((result) => (
-                                <Box
-                                    key={result.testCase}
-                                    sx={{
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        alignItems: "center",
-                                        px: 1.5,
-                                        py: 1,
-                                        borderRadius: 1,
-                                        backgroundColor:
-                                            "rgba(148, 163, 184, 0.08)",
-                                    }}
-                                >
-                                    <Typography variant="body2">
-                                        Test Case {result.testCase}
-                                    </Typography>
+                            {Array.isArray(
+                                testResults.results
+                            ) &&
+                                testResults.results.map(
+                                    (result) => (
+                                        <Box
+                                            key={
+                                                result.testCase
+                                            }
+                                            sx={{
+                                                display:
+                                                    "flex",
+                                                justifyContent:
+                                                    "space-between",
+                                                alignItems:
+                                                    "center",
+                                                px: 1.5,
+                                                py: 1,
+                                                borderRadius: 1,
+                                                backgroundColor:
+                                                    "rgba(148, 163, 184, 0.08)",
+                                            }}
+                                        >
+                                            <Typography
+                                                variant="body2"
+                                            >
+                                                Test Case{" "}
+                                                {
+                                                    result.testCase
+                                                }
+                                            </Typography>
 
-                                    <Typography
-                                        variant="body2"
-                                        sx={{
-                                            fontWeight: 600,
-                                            color: result.passed
-                                                ? "success.main"
-                                                : "error.main",
-                                        }}
-                                    >
-                                        {result.passed
-                                            ? "✓ Passed"
-                                            : "✕ Failed"}
-                                    </Typography>
-                                </Box>
-                            ))}
+                                            <Typography
+                                                variant="body2"
+                                                sx={{
+                                                    fontWeight: 600,
+
+                                                    color:
+                                                        result.passed
+                                                            ? "success.main"
+                                                            : "error.main",
+                                                }}
+                                            >
+                                                {result.passed
+                                                    ? "✓ Passed"
+                                                    : "✕ Failed"}
+                                            </Typography>
+                                        </Box>
+                                    )
+                                )}
                         </Stack>
                     </Box>
                 )}

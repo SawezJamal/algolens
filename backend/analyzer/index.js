@@ -76,36 +76,84 @@ const analyzerRules = [
 
     detect: detectRecursion,
 
-    result: (details) => ({
-        detected: true,
+    result: (details) => {
 
-        pattern:
-            "Recursive Solution",
+        // Recursive binary tree traversal
+        if (details.type === "tree-recursion") {
+            return {
+                detected: true,
 
-        startLine:
-            details.startLine,
+                pattern: "Recursive Tree Traversal",
 
-        endLine:
-            details.endLine,
+                startLine: details.startLine,
+                endLine: details.endLine,
 
-        timeComplexity:
-            "O(2^n)",
+                timeComplexity: "O(n)",
+                spaceComplexity: "O(h)",
 
-        spaceComplexity:
-            "O(n)",
+                recommendation:
+                    "Evaluate problem-specific optimization",
 
-        recommendation:
-            "Use Memoization or Dynamic Programming",
+                explanation:
+                    "The function recursively processes left and right subtrees. For a standard traversal, each node is visited at most once, and recursion stack space depends on tree height h.",
 
-        explanation:
-            "The recursive implementation may recompute the same subproblems multiple times, resulting in exponential time complexity.",
+                optimizedComplexity:
+                    "Depends on the problem requirements",
 
-        optimizedComplexity:
-            "O(n) time · O(n) space with memoization",
+                optimizedCode: null,
+            };
+        }
 
-        optimizedCode:
-            null,
-    }),
+        // Fibonacci-style overlapping recursion
+        if (details.type === "overlapping-recursion") {
+            return {
+                detected: true,
+
+                pattern: "Recursive Solution",
+
+                startLine: details.startLine,
+                endLine: details.endLine,
+
+                timeComplexity: "O(2^n)",
+                spaceComplexity: "O(n)",
+
+                recommendation:
+                    "Use Memoization or Dynamic Programming",
+
+                explanation:
+                    "The recursive implementation appears to compute overlapping subproblems repeatedly, potentially resulting in exponential time complexity.",
+
+                optimizedComplexity:
+                    "O(n) time and O(n) space for standard Fibonacci-style memoization",
+
+                optimizedCode: null,
+            };
+        }
+
+        // Unclassified recursion
+        return {
+            detected: true,
+
+            pattern: "General Recursive Solution",
+
+            startLine: details.startLine,
+            endLine: details.endLine,
+
+            timeComplexity: "Not determined",
+            spaceComplexity: "Not determined",
+
+            recommendation:
+                "Evaluate recursive call structure",
+
+            explanation:
+                "Recursion is detected, but its complexity cannot be reliably determined from the recognized patterns alone.",
+
+            optimizedComplexity:
+                "Not determined",
+
+            optimizedCode: null,
+        };
+    },
 },
 
     {

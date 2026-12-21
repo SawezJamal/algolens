@@ -1,5 +1,9 @@
 const { analyzerRules } = require("./");
+const linearSearchRule = require("./linearSearchRule");
 
+const {
+    getProblemOptimization,
+} = require("./problemOptimization");
 /*
 |--------------------------------------------------------------------------
 | Utility: count loops
@@ -66,8 +70,46 @@ function detectNestedLoopStructure(code) {
 |
 */
 
-function detectEfficientPattern(code) {
+function detectEfficientPattern(code, problem = null) {
+// Problem-aware iterative BST search detection
+if (problem && problem.slug === "bst-contains-value") {
 
+    const hasLoop =
+        /\bwhile\s*\(/.test(code);
+
+    const hasLeftTraversal =
+        /\b(\w+)\s*=\s*\1\s*->\s*left\b/.test(code);
+
+    const hasRightTraversal =
+        /\b(\w+)\s*=\s*\1\s*->\s*right\b/.test(code);
+
+    const hasNodeComparison =
+        /\b\w+\s*->\s*val\s*(?:==|!=|<=|>=|<|>)/.test(code) ||
+        /(?:==|!=|<=|>=|<|>)\s*\w+\s*->\s*val\b/.test(code);
+
+    const hasConditional =
+        /\bif\s*\(/.test(code) &&
+        /\belse\b/.test(code);
+
+    if (
+        hasLoop &&
+        hasLeftTraversal &&
+        hasRightTraversal &&
+        hasNodeComparison &&
+        hasConditional
+    ) {
+        return {
+            pattern: "Iterative BST Search",
+
+            timeComplexity: "O(h)",
+
+            spaceComplexity: "O(1)",
+
+            explanation:
+                "The implementation exploits the BST ordering property to follow a single search path without recursion. Time complexity depends on tree height h, which is O(log n) for a balanced BST and O(n) for a skewed BST.",
+        };
+    }
+}
     // --------------------------------------------------------
     // Binary Search
     // --------------------------------------------------------
@@ -313,7 +355,7 @@ function selectPrimaryFinding(findings) {
 
         "Duplicate Detection Pattern":
             100,
-
+"Unnecessary BST Traversal": 100,
         "Sorting Inside Loop":
             95,
 
@@ -450,7 +492,8 @@ function cleanFindings(findings) {
 |--------------------------------------------------------------------------
 */
 
-function analyzeCode(code) {
+function analyzeCode(code, problem = null) {
+
 
     // --------------------------------------------------------
     // Validate
@@ -544,7 +587,81 @@ function analyzeCode(code) {
     // --------------------------------------------------------
     // Clean conflicting findings
     // --------------------------------------------------------
+// --------------------------------------------------------
+// Problem-aware linear search detection
+// --------------------------------------------------------
 
+if (
+    problem &&
+    ["binary-search", "search-insert-position"].includes(problem.slug) &&
+    findings.length === 0
+) {
+    const optimization =
+        getProblemOptimization(problem);
+
+    if (
+        optimization &&
+        linearSearchRule.detect(code)
+    ) {
+        const lines = code.split("\n");
+
+        const loopIndex = lines.findIndex(
+            (line) => /\b(?:for|while)\s*\(/.test(line)
+        );
+
+        findings.push({
+            rule: "Problem-Aware Linear Search",
+
+            pattern: "Linear Search on Sorted Array",
+
+            startLine: loopIndex + 1,
+
+            endLine: loopIndex + 1,
+
+            timeComplexity: "O(n)",
+
+            spaceComplexity: "O(1)",
+
+            recommendation: "Use Binary Search",
+
+            explanation:
+                "The solution scans the array sequentially. Since the input array is sorted, binary search can repeatedly divide the search interval in half instead of examining every element.",
+
+            optimizedComplexity:
+                `${optimization.optimalTime} time · ${optimization.optimalSpace} space`,
+
+            optimizedCode:
+                optimization.optimizedCode,
+        });
+    }
+}
+// Problem-aware BST traversal optimization
+if (problem && problem.slug === "bst-contains-value") {
+    findings = findings.map((finding) => {
+        if (finding.pattern === "Recursive Tree Traversal") {
+            return {
+                ...finding,
+
+                pattern: "Unnecessary BST Traversal",
+
+                timeComplexity: "O(n)",
+
+                spaceComplexity: "O(h)",
+
+                recommendation:
+                    "Use Iterative BST Search",
+
+                explanation:
+                    "The implementation recursively searches both subtrees without exploiting the ordering property of a Binary Search Tree. Comparing the target with the current node allows one subtree to be eliminated at each step.",
+
+                optimizedComplexity:
+                    "O(h) time · O(1) space; O(log n) time for a balanced BST",
+            };
+        }
+
+        return finding;
+    });
+}
     findings =
         cleanFindings(findings);
 
@@ -601,9 +718,7 @@ function analyzeCode(code) {
     // --------------------------------------------------------
 
     const efficientPattern =
-        detectEfficientPattern(
-            code
-        );
+        detectEfficientPattern(code, problem)
 
     if (
         efficientPattern

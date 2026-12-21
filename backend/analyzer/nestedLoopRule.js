@@ -1,185 +1,174 @@
+// nestedLoopRule.js
+
+// ==========================================================
+// Detect Nested Loop Patterns
+// ==========================================================
+
 function detectNestedLoop(code) {
-    const lines = code.split("\n");
+    if (typeof code !== "string" || !code.trim()) {
+        return null;
+    }
+
+    const lines = code.split(/\r?\n/);
+
+    // ------------------------------------------------------
+    // Find loop lines
+    // ------------------------------------------------------
+
+    const loopLines = [];
 
     for (let i = 0; i < lines.length; i++) {
-        const line = lines[i].trim();
+        const trimmed = lines[i].trim();
 
-        if (!line.startsWith("for")) {
-            continue;
-        }
+        const isLoop =
+            /^(?:for|while)\s*\(/.test(trimmed);
 
-        let braceDepth = 0;
-        let loopStarted = false;
-
-        for (let j = i; j < lines.length; j++) {
-            const currentLine = lines[j];
-
-            for (const char of currentLine) {
-                if (char === "{") {
-                    braceDepth++;
-                    loopStarted = true;
-                }
-
-                if (char === "}") {
-                    braceDepth--;
-                }
-            }
-
-            if (
-                j > i &&
-                loopStarted &&
-                braceDepth > 0 &&
-                lines[j].trim().startsWith("for")
-            ) {
-                const endLine =
-                    findLoopEnd(lines, j);
-
-                const relevantLines = lines
-                    .slice(i, endLine)
-                    .join(" ");
-
-                /*
-                 * Detect duplicate comparison:
-                 *
-                 * nums[i] == nums[j]
-                 * nums[j] == nums[i]
-                 */
-                const duplicatePattern =
-                    detectDuplicateComparison(
-                        lines,
-                        i,
-                        j,
-                        endLine
-                    );
-
-                /*
-                 * Detect Two Sum:
-                 *
-                 * nums[i] + nums[j] == target
-                 * target == nums[i] + nums[j]
-                 */
-                const twoSumPattern =
-                    detectTwoSumPattern(
-                        relevantLines
-                    );
-
-                return {
-                    startLine: i + 1,
-                    endLine,
-
-                    type: duplicatePattern
-                        ? "duplicate-detection"
-                        : twoSumPattern
-                        ? "two-sum"
-                        : "nested-loop",
-                };
-            }
-
-            if (
-                loopStarted &&
-                braceDepth === 0
-            ) {
-                break;
-            }
+        if (isLoop) {
+            loopLines.push(i);
         }
     }
 
-    return null;
-}
+    // Need at least two loops for nested-loop detection
+    if (loopLines.length < 2) {
+        return null;
+    }
 
-function findLoopEnd(lines, startLine) {
+    // ------------------------------------------------------
+    // Determine the nested-loop range
+    // ------------------------------------------------------
+
+    /*
+     * The first loop is considered the outer loop.
+     * The second loop is the nested loop.
+     *
+     * startLine = line where the nested loop begins
+     *
+     * endLine = closing line of the outer loop
+     */
+
+    const outerLoopLine = loopLines[0];
+    const nestedLoopLine = loopLines[1];
+
+    const startLine = nestedLoopLine + 1;
+
+    let endLine = lines.length;
+
+    /*
+     * Find the closing brace corresponding to the outer loop.
+     *
+     * We calculate brace depth starting from the outer loop.
+     */
+
     let braceDepth = 0;
-    let started = false;
+    let foundOpeningBrace = false;
 
     for (
-        let i = startLine;
+        let i = outerLoopLine;
         i < lines.length;
         i++
     ) {
-        for (const char of lines[i]) {
-            if (char === "{") {
-                braceDepth++;
-                started = true;
-            }
+        const line = lines[i];
 
-            if (char === "}") {
-                braceDepth--;
-            }
+        const openingBraces =
+            (line.match(/{/g) || []).length;
+
+        const closingBraces =
+            (line.match(/}/g) || []).length;
+
+        if (openingBraces > 0) {
+            foundOpeningBrace = true;
         }
 
+        braceDepth +=
+            openingBraces - closingBraces;
+
+        /*
+         * Once we have encountered the outer loop's
+         * opening brace, depth returning to zero means
+         * the outer loop has ended.
+         */
+
         if (
-            started &&
-            braceDepth === 0
+            foundOpeningBrace &&
+            braceDepth <= 0
         ) {
-            return i + 1;
+            endLine = i + 1;
+            break;
         }
     }
 
-    return startLine + 1;
-}
-
-function detectDuplicateComparison(
-    lines,
-    outerStart,
-    innerStart,
-    endLine
-) {
-    const relevantLines = lines
-        .slice(innerStart, endLine)
-        .join(" ");
-
     /*
-     * True duplicate comparison:
+     * Compact one-line code such as:
      *
-     * nums[i] == nums[j]
-     * nums[j] == nums[i]
+     * for (...) { for (...) { ... } }
+     *
+     * will naturally produce:
+     *
+     * startLine = 1
+     * endLine   = 1
      */
-    const directDuplicateComparison =
-        /\b\w+\[\s*i\s*\]\s*==\s*\w+\[\s*j\s*\]/
-            .test(relevantLines) ||
-        /\b\w+\[\s*j\s*\]\s*==\s*\w+\[\s*i\s*\]/
-            .test(relevantLines);
 
-    return directDuplicateComparison;
-}
+    // ======================================================
+// TWO SUM
+// ======================================================
 
-function detectTwoSumPattern(
-    relevantLines
-) {
-    /*
-     * Detect:
-     *
-     * nums[i] + nums[j] == target
-     *
-     * nums[i] + nums[j] != target
-     *
-     * target == nums[i] + nums[j]
-     *
-     * Allow whitespace between tokens.
-     */
-    const patternOne =
-        /\b\w+\[\s*i\s*\]\s*\+\s*\w+\[\s*j\s*\]\s*==\s*\w+/
-            .test(relevantLines);
-
-    const patternTwo =
-        /\b\w+\[\s*j\s*\]\s*\+\s*\w+\[\s*i\s*\]\s*==\s*\w+/
-            .test(relevantLines);
-
-    const patternThree =
-        /\b\w+\s*==\s*\w+\[\s*i\s*\]\s*\+\s*\w+\[\s*j\s*\]/
-            .test(relevantLines);
-
-    const patternFour =
-        /\b\w+\s*==\s*\w+\[\s*j\s*\]\s*\+\s*\w+\[\s*i\s*\]/
-            .test(relevantLines);
-
-    return (
-        patternOne ||
-        patternTwo ||
-        patternThree ||
-        patternFour
+const hasTwoIndexedValues =
+    /\b[A-Za-z_][A-Za-z0-9_]*\s*\[\s*[A-Za-z_][A-Za-z0-9_]*\s*\]\s*\+\s*[A-Za-z_][A-Za-z0-9_]*\s*\[\s*[A-Za-z_][A-Za-z0-9_]*\s*\]/.test(
+        code
     );
+
+const hasEqualityComparison =
+    /(?:==|!=)/.test(code);
+
+const hasTarget =
+    /\btarget\b/i.test(code);
+
+const hasTwoSumExpression =
+    hasTwoIndexedValues &&
+    hasEqualityComparison &&
+    hasTarget;
+
+if (hasTwoSumExpression) {
+    return {
+        type: "two-sum",
+
+        startLine,
+
+        endLine,
+    };
 }
+    // ======================================================
+    // DUPLICATE DETECTION
+    // ======================================================
+
+    const hasDuplicatePair =
+        /\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]\s*==\s*\b[A-Za-z_][A-Za-z0-9_]*\s*\[[^\]]+\]/.test(
+            code
+        );
+
+    if (hasDuplicatePair) {
+        return {
+            type: "duplicate-detection",
+            startLine,
+            endLine,
+        };
+    }
+
+    // ======================================================
+    // GENERIC NESTED LOOP
+    // ======================================================
+
+    return {
+        type: "nested-loop",
+        startLine,
+        endLine,
+    };
+}
+
+
+// ==========================================================
+// EXPORT
+// ==========================================================
 
 module.exports = {
     detectNestedLoop,
