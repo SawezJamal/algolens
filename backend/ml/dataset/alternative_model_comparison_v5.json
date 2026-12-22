@@ -1,0 +1,4564 @@
+{
+  "Random Forest - Multiclass": {
+    "algorithm": "Random Forest",
+    "architecture": "Multiclass",
+    "correct": 132,
+    "accuracy": 0.717391304347826,
+    "macroF1": 0.725843902686008,
+    "weightedF1": 0.7260548439610224,
+    "efficientRecall": 0.6086956521739131,
+    "falsePositiveRate": 0.3913043478260869,
+    "optimizationRecall": 0.9565217391304348,
+    "optimizationCategoryAccuracy": 0.8260869565217391,
+    "meanConfidence": 0.5056380761227643,
+    "logLoss": 0.9442038632389205,
+    "foldAccuracies": [
+      0.671875,
+      0.75,
+      0.7333333333333333
+    ],
+    "classRecalls": [
+      0.6086956521739131,
+      0.8888888888888888,
+      1.0,
+      0.9166666666666666,
+      0.9,
+      1.0,
+      0.5,
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0
+    ],
+    "confusionMatrix": [
+      [
+        56,
+        4,
+        3,
+        4,
+        2,
+        0,
+        3,
+        0,
+        7,
+        13
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        5,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "errors": [
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 34.27394666232497
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 46.620093185295424
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 91.84816207184628
+      },
+      {
+        "id": "eff-007",
+        "problem": "Count Distinct Elements",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 37.87106349532821
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 47.06090663722243
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 33.258478526727956
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 69.48257872395803
+      },
+      {
+        "id": "eff-015",
+        "problem": "Unweighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 70.50941855079786
+      },
+      {
+        "id": "eff-016",
+        "problem": "Generate Parentheses",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 57.347049247049256
+      },
+      {
+        "id": "eff-017",
+        "problem": "Generate Combinations",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 54.31827829980003
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 20.852486810515224
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 34.27394666232497
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 46.933553533171576
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 46.74746199982971
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 9,
+        "confidence": 31.017857142857142
+      },
+      {
+        "id": "eff-027",
+        "problem": "Count Connected Components",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 33.087657712657716
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 28.728199843099215
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 37.834707844614954
+      },
+      {
+        "id": "eff-031",
+        "problem": "Minimum Feasible Capacity",
+        "actual": 0,
+        "predicted": 2,
+        "confidence": 33.95330687830688
+      },
+      {
+        "id": "window-004",
+        "problem": "Move Zeroes",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 32.30647511411577
+      },
+      {
+        "id": "eff-037",
+        "problem": "Bipartite Graph Check",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 57.63436443824374
+      },
+      {
+        "id": "eff-038",
+        "problem": "N Queens Count",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 39.52838827838828
+      },
+      {
+        "id": "eff-039",
+        "problem": "Weighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 63.94286925042074
+      },
+      {
+        "id": "eff-040",
+        "problem": "Course Schedule Feasibility",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 36.95017806267807
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 9,
+        "confidence": 30.560185185185183
+      },
+      {
+        "id": "eff-041",
+        "problem": "First Redundant Connection",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 26.04599104599105
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 21.666666666666668
+      },
+      {
+        "id": "eff-044",
+        "problem": "Search Rotated Sorted Array",
+        "actual": 0,
+        "predicted": 2,
+        "confidence": 49.36637800605192
+      },
+      {
+        "id": "eff-049",
+        "problem": "Longest Unique Subarray",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 34.324943248472664
+      },
+      {
+        "id": "eff-050",
+        "problem": "Maximum Consecutive Ones III",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 51.80439032918841
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 2,
+        "confidence": 28.72365967365968
+      },
+      {
+        "id": "eff-051",
+        "problem": "Squares of Sorted Array",
+        "actual": 0,
+        "predicted": 2,
+        "confidence": 37.29505772005772
+      },
+      {
+        "id": "eff-052",
+        "problem": "Subsequence Matching",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 36.899135659661965
+      },
+      {
+        "id": "eff-053",
+        "problem": "Valid Palindrome",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 40.92617479470421
+      },
+      {
+        "id": "window-011",
+        "problem": "Triplet Sum Existence",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 37.95979243604122
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 26.49819578569578
+      },
+      {
+        "id": "eff-056",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 34.14319721672663
+      },
+      {
+        "id": "eff-057",
+        "problem": "Palindrome Partition Count",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 46.77222222222223
+      },
+      {
+        "id": "eff-058",
+        "problem": "Combination Sum Count",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 41.2962962962963
+      },
+      {
+        "id": "eff-059",
+        "problem": "Word Search",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 40.98095238095238
+      },
+      {
+        "id": "eff-060",
+        "problem": "Subset Sum Feasibility",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 61.25762385762387
+      },
+      {
+        "id": "eff-061",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 44.96732026143791
+      },
+      {
+        "id": "eff-062",
+        "problem": "Restore IP Address Count",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 47.10280210932385
+      },
+      {
+        "id": "heap-005",
+        "problem": "Merge K Sorted Arrays",
+        "actual": 7,
+        "predicted": 2,
+        "confidence": 27.74888888888889
+      },
+      {
+        "id": "eff-067",
+        "problem": "Minimum Meeting Rooms",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 39.82063031739502
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 41.51402602242386
+      },
+      {
+        "id": "eff-085",
+        "problem": "Unique Grid Paths",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 47.800931993279534
+      },
+      {
+        "id": "eff-089",
+        "problem": "Network Delay Time",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 63.32216217971366
+      },
+      {
+        "id": "eff-090",
+        "problem": "Connected Components Using Edge List",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 29.018518518518523
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 45.10154558404559
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 42.19234807882675
+      },
+      {
+        "id": "eff-092",
+        "problem": "Find Town Judge",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 33.56944444444444
+      }
+    ]
+  },
+  "Random Forest - Hierarchical": {
+    "algorithm": "Random Forest",
+    "architecture": "Hierarchical",
+    "correct": 150,
+    "accuracy": 0.8152173913043478,
+    "macroF1": 0.749676227056648,
+    "weightedF1": 0.8011256178354944,
+    "efficientRecall": 0.9239130434782609,
+    "falsePositiveRate": 0.07608695652173914,
+    "optimizationRecall": 0.8260869565217391,
+    "optimizationCategoryAccuracy": 0.7065217391304348,
+    "meanConfidence": 0.6243395754347586,
+    "logLoss": 0.7019889484253846,
+    "foldAccuracies": [
+      0.8125,
+      0.7666666666666667,
+      0.8666666666666667
+    ],
+    "classRecalls": [
+      0.9239130434782609,
+      0.8888888888888888,
+      0.8,
+      0.9166666666666666,
+      0.6,
+      0.8888888888888888,
+      0.16666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.8888888888888888
+    ],
+    "confusionMatrix": [
+      [
+        85,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        8,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        5,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ],
+    "errors": [
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 29.76264560908406
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 37.99747835673072
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 74.68382697319322
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 44.69638874926277
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 56.220491963083
+      },
+      {
+        "id": "backtrack-001",
+        "problem": "Generate Parentheses",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 52.7473919983641
+      },
+      {
+        "id": "eff-016",
+        "problem": "Generate Parentheses",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 41.05855341193149
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 17.14851328933552
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 29.76264560908406
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 46.49584380051425
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 63.42759132976526
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 51.54308319244954
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 68.68531014392907
+      },
+      {
+        "id": "window-004",
+        "problem": "Move Zeroes",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 29.52539283954016
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 58.20334335551727
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 14.697751748251745
+      },
+      {
+        "id": "bin-005",
+        "problem": "Find Peak Element",
+        "actual": 2,
+        "predicted": 0,
+        "confidence": 59.20444148763087
+      },
+      {
+        "id": "bin-007",
+        "problem": "Search Sorted Matrix",
+        "actual": 2,
+        "predicted": 3,
+        "confidence": 26.52742881991178
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 41.13175397435878
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 50.899221821738294
+      },
+      {
+        "id": "window-008",
+        "problem": "Subsequence Matching",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 63.78679567572536
+      },
+      {
+        "id": "window-009",
+        "problem": "Valid Palindrome",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 60.05829097486095
+      },
+      {
+        "id": "window-011",
+        "problem": "Triplet Sum Existence",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 37.74872682269692
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 14.663560954402378
+      },
+      {
+        "id": "window-012",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 30.59907193756916
+      },
+      {
+        "id": "eff-061",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 32.45465357613623
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 67.73361961222209
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 38.18883553590576
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 62.49410382131643
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 71.46114531518846
+      },
+      {
+        "id": "sort-009",
+        "problem": "Check Arithmetic Progression",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 59.233685394557
+      },
+      {
+        "id": "dp-005",
+        "problem": "Minimum Coin Change",
+        "actual": 5,
+        "predicted": 0,
+        "confidence": 59.282084900905865
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 88.20643547273981
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 42.22241216290387
+      }
+    ]
+  },
+  "Extra Trees - Multiclass": {
+    "algorithm": "Extra Trees",
+    "architecture": "Multiclass",
+    "correct": 155,
+    "accuracy": 0.842391304347826,
+    "macroF1": 0.8079589779045314,
+    "weightedF1": 0.8404735915250394,
+    "efficientRecall": 0.9130434782608695,
+    "falsePositiveRate": 0.08695652173913049,
+    "optimizationRecall": 0.8586956521739131,
+    "optimizationCategoryAccuracy": 0.7717391304347826,
+    "meanConfidence": 0.5951232629909577,
+    "logLoss": 0.7076110455993705,
+    "foldAccuracies": [
+      0.859375,
+      0.7833333333333333,
+      0.8833333333333333
+    ],
+    "classRecalls": [
+      0.9130434782608695,
+      0.8888888888888888,
+      1.0,
+      0.9166666666666666,
+      0.7,
+      1.0,
+      0.5833333333333334,
+      0.6666666666666666,
+      0.5833333333333334,
+      0.6666666666666666
+    ],
+    "confusionMatrix": [
+      [
+        84,
+        1,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "errors": [
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 40.85202538221468
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 47.14364857714309
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 87.8601984005146
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 48.2543636954723
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 48.79227995537119
+      },
+      {
+        "id": "sort-002",
+        "problem": "Sort Colors",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 48.00439202543185
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 40.85202538221468
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 48.25472549979261
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 42.59841400640351
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 42.67470573744566
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 29.853648531097686
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 65.26739711164336
+      },
+      {
+        "id": "backtrack-003",
+        "problem": "N Queens Count",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 36.937756701935136
+      },
+      {
+        "id": "eff-039",
+        "problem": "Weighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 43.52755312904596
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 40.49943173447958
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 41.60545381489607
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 44.38021289030167
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 25.129239511995046
+      },
+      {
+        "id": "backtrack-006",
+        "problem": "Word Search",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 51.849651887615714
+      },
+      {
+        "id": "backtrack-008",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 47.30470372692674
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 53.24470873746295
+      },
+      {
+        "id": "eff-067",
+        "problem": "Minimum Meeting Rooms",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 38.44892513058096
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 47.380962491422075
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 77.4457598561717
+      },
+      {
+        "id": "eff-085",
+        "problem": "Unique Grid Paths",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 44.09556953214095
+      },
+      {
+        "id": "eff-089",
+        "problem": "Network Delay Time",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 43.67482317941889
+      },
+      {
+        "id": "graph-010",
+        "problem": "Connected Components Using Edge List",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 34.6159405332549
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 81.44381995637183
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 43.00512923176152
+      }
+    ]
+  },
+  "Extra Trees - Hierarchical": {
+    "algorithm": "Extra Trees",
+    "architecture": "Hierarchical",
+    "correct": 159,
+    "accuracy": 0.8641304347826086,
+    "macroF1": 0.8358351620000226,
+    "weightedF1": 0.8618965800543065,
+    "efficientRecall": 0.9347826086956522,
+    "falsePositiveRate": 0.06521739130434778,
+    "optimizationRecall": 0.8478260869565217,
+    "optimizationCategoryAccuracy": 0.7934782608695652,
+    "meanConfidence": 0.6769929372340191,
+    "logLoss": 0.5983443699057225,
+    "foldAccuracies": [
+      0.859375,
+      0.85,
+      0.8833333333333333
+    ],
+    "classRecalls": [
+      0.9347826086956522,
+      0.8888888888888888,
+      0.9,
+      0.9166666666666666,
+      0.6,
+      0.8888888888888888,
+      0.75,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.8888888888888888
+    ],
+    "confusionMatrix": [
+      [
+        86,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ],
+    "errors": [
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 40.47512269014558
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 86.77729318710936
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 42.88939611481229
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 52.682081496654156
+      },
+      {
+        "id": "eff-015",
+        "problem": "Unweighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 46.6044430897576
+      },
+      {
+        "id": "backtrack-001",
+        "problem": "Generate Parentheses",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 60.196973551425295
+      },
+      {
+        "id": "sort-002",
+        "problem": "Sort Colors",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 50.46632263860191
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 21.899235703188424
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 68.35032423432342
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 51.60522561987446
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 72.91481360583022
+      },
+      {
+        "id": "window-004",
+        "problem": "Move Zeroes",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 40.78423842499856
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 61.432553555743944
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 14.571654648374663
+      },
+      {
+        "id": "bin-005",
+        "problem": "Find Peak Element",
+        "actual": 2,
+        "predicted": 0,
+        "confidence": 52.901695653467286
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 39.707858605154954
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 53.18906361222705
+      },
+      {
+        "id": "eff-058",
+        "problem": "Combination Sum Count",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 32.42279091733399
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 61.500577251387355
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 51.607505266987154
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 82.13540053073328
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 70.39437898640915
+      },
+      {
+        "id": "dp-005",
+        "problem": "Minimum Coin Change",
+        "actual": 5,
+        "predicted": 0,
+        "confidence": 66.28525976013205
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 95.28204287688791
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 43.72527037805891
+      }
+    ]
+  },
+  "SVM - Multiclass": {
+    "algorithm": "SVM",
+    "architecture": "Multiclass",
+    "correct": 153,
+    "accuracy": 0.8315217391304348,
+    "macroF1": 0.7797539842170969,
+    "weightedF1": 0.8181574935681905,
+    "efficientRecall": 0.9565217391304348,
+    "falsePositiveRate": 0.04347826086956519,
+    "optimizationRecall": 0.7282608695652174,
+    "optimizationCategoryAccuracy": 0.7065217391304348,
+    "meanConfidence": 0.6067175410433288,
+    "logLoss": 0.7789893152436542,
+    "foldAccuracies": [
+      0.828125,
+      0.7833333333333333,
+      0.8833333333333333
+    ],
+    "classRecalls": [
+      0.9565217391304348,
+      0.6666666666666666,
+      1.0,
+      0.8333333333333334,
+      0.6,
+      1.0,
+      0.75,
+      0.2222222222222222,
+      0.5833333333333334,
+      0.6666666666666666
+    ],
+    "confusionMatrix": [
+      [
+        88,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "errors": [
+      {
+        "id": "hash-001",
+        "problem": "Intersection of Two Arrays",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 25.060515588528304
+      },
+      {
+        "id": "eff-003",
+        "problem": "Climbing Stairs",
+        "actual": 0,
+        "predicted": 5,
+        "confidence": 17.498497055167434
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 39.62287345367068
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 51.29031325094617
+      },
+      {
+        "id": "hash-003",
+        "problem": "Count Distinct Elements",
+        "actual": 1,
+        "predicted": 8,
+        "confidence": 42.156272310135414
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 54.16962605794189
+      },
+      {
+        "id": "heap-002",
+        "problem": "Minimum Cost to Connect Ropes",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 61.05096461779107
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 57.05013425339887
+      },
+      {
+        "id": "eff-017",
+        "problem": "Generate Combinations",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 31.83982411584918
+      },
+      {
+        "id": "sort-002",
+        "problem": "Sort Colors",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 64.15630732002779
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 67.74353006611821
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 60.65254327969988
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 59.114558691366106
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 69.3753249785903
+      },
+      {
+        "id": "graph-008",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 36.62736162864202
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 41.50163763458096
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 52.9019897950633
+      },
+      {
+        "id": "window-012",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 55.458411712694065
+      },
+      {
+        "id": "backtrack-005",
+        "problem": "Combination Sum Count",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 56.5430733040314
+      },
+      {
+        "id": "backtrack-006",
+        "problem": "Word Search",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 57.43520527281923
+      },
+      {
+        "id": "backtrack-008",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 38.48517778727206
+      },
+      {
+        "id": "heap-005",
+        "problem": "Merge K Sorted Arrays",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 24.209821981723135
+      },
+      {
+        "id": "heap-006",
+        "problem": "Top K Frequent Elements",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 47.73157172579615
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 63.16473594303598
+      },
+      {
+        "id": "heap-009",
+        "problem": "Minimum Meeting Rooms",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 26.353370500232344
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 37.60912298994619
+      },
+      {
+        "id": "nested-006",
+        "problem": "Range Sum Queries",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 47.759545257762994
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 65.36447384053045
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 45.09300881606634
+      },
+      {
+        "id": "graph-010",
+        "problem": "Connected Components Using Edge List",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 22.573485801368427
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 67.23279298350378
+      }
+    ]
+  },
+  "SVM - Hierarchical": {
+    "algorithm": "SVM",
+    "architecture": "Hierarchical",
+    "correct": 151,
+    "accuracy": 0.8206521739130435,
+    "macroF1": 0.7700606168131732,
+    "weightedF1": 0.8229416585647923,
+    "efficientRecall": 0.8913043478260869,
+    "falsePositiveRate": 0.10869565217391308,
+    "optimizationRecall": 0.8804347826086957,
+    "optimizationCategoryAccuracy": 0.75,
+    "meanConfidence": 0.6367381789162865,
+    "logLoss": 0.7945302003786443,
+    "foldAccuracies": [
+      0.8125,
+      0.7833333333333333,
+      0.8666666666666667
+    ],
+    "classRecalls": [
+      0.8913043478260869,
+      0.6666666666666666,
+      1.0,
+      0.8333333333333334,
+      0.6,
+      0.7777777777777778,
+      0.8333333333333334,
+      0.6666666666666666,
+      0.75,
+      0.5555555555555556
+    ],
+    "confusionMatrix": [
+      [
+        82,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        5
+      ]
+    ],
+    "errors": [
+      {
+        "id": "hash-001",
+        "problem": "Intersection of Two Arrays",
+        "actual": 1,
+        "predicted": 6,
+        "confidence": 31.728241152717523
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 8,
+        "confidence": 20.058866228995313
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 41.076880139685606
+      },
+      {
+        "id": "hash-003",
+        "problem": "Count Distinct Elements",
+        "actual": 1,
+        "predicted": 8,
+        "confidence": 37.45112616487321
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 61.85697623467657
+      },
+      {
+        "id": "eff-016",
+        "problem": "Generate Parentheses",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 37.00510126303073
+      },
+      {
+        "id": "eff-017",
+        "problem": "Generate Combinations",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 37.99333397052066
+      },
+      {
+        "id": "sort-002",
+        "problem": "Sort Colors",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 91.35340130163007
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 15.503292287816956
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 46.81804591786892
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 64.67994351662541
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 82.25140198374004
+      },
+      {
+        "id": "backtrack-003",
+        "problem": "N Queens Count",
+        "actual": 9,
+        "predicted": 3,
+        "confidence": 16.979608983947898
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 54.20622969412795
+      },
+      {
+        "id": "eff-041",
+        "problem": "First Redundant Connection",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 12.8624638404014
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 7,
+        "confidence": 18.27949645169529
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 12.352602373880702
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 21.191539417495783
+      },
+      {
+        "id": "window-012",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 6,
+        "predicted": 8,
+        "confidence": 14.120012716755301
+      },
+      {
+        "id": "backtrack-005",
+        "problem": "Combination Sum Count",
+        "actual": 9,
+        "predicted": 8,
+        "confidence": 18.564452001727634
+      },
+      {
+        "id": "backtrack-006",
+        "problem": "Word Search",
+        "actual": 9,
+        "predicted": 8,
+        "confidence": 16.582070398142733
+      },
+      {
+        "id": "backtrack-008",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 9,
+        "predicted": 8,
+        "confidence": 33.84869632898908
+      },
+      {
+        "id": "heap-006",
+        "problem": "Top K Frequent Elements",
+        "actual": 7,
+        "predicted": 6,
+        "confidence": 11.476208261393289
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 81.51381030260009
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 18.138181308099615
+      },
+      {
+        "id": "nested-006",
+        "problem": "Range Sum Queries",
+        "actual": 3,
+        "predicted": 8,
+        "confidence": 20.90560912623732
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 94.07632760314658
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 74.43189474982262
+      },
+      {
+        "id": "dp-005",
+        "problem": "Minimum Coin Change",
+        "actual": 5,
+        "predicted": 0,
+        "confidence": 56.293922231919645
+      },
+      {
+        "id": "dp-007",
+        "problem": "Minimum Grid Path Sum",
+        "actual": 5,
+        "predicted": 9,
+        "confidence": 14.872564716614542
+      },
+      {
+        "id": "eff-090",
+        "problem": "Connected Components Using Edge List",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 11.723772472064429
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 61.636169237730364
+      },
+      {
+        "id": "eff-092",
+        "problem": "Find Town Judge",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 21.218042327355253
+      }
+    ]
+  },
+  "Logistic Regression - Multiclass": {
+    "algorithm": "Logistic Regression",
+    "architecture": "Multiclass",
+    "correct": 161,
+    "accuracy": 0.875,
+    "macroF1": 0.85655693887083,
+    "weightedF1": 0.8769187803388598,
+    "efficientRecall": 0.8804347826086957,
+    "falsePositiveRate": 0.11956521739130432,
+    "optimizationRecall": 0.9347826086956522,
+    "optimizationCategoryAccuracy": 0.8695652173913043,
+    "meanConfidence": 0.8191547943119764,
+    "logLoss": 0.43458053459604323,
+    "foldAccuracies": [
+      0.921875,
+      0.8666666666666667,
+      0.8333333333333334
+    ],
+    "classRecalls": [
+      0.8804347826086957,
+      0.8888888888888888,
+      1.0,
+      0.9166666666666666,
+      0.7,
+      1.0,
+      0.9166666666666666,
+      0.7777777777777778,
+      0.75,
+      0.8888888888888888
+    ],
+    "confusionMatrix": [
+      [
+        81,
+        1,
+        0,
+        1,
+        4,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ]
+    ],
+    "errors": [
+      {
+        "id": "eff-003",
+        "problem": "Climbing Stairs",
+        "actual": 0,
+        "predicted": 5,
+        "confidence": 48.123320994823274
+      },
+      {
+        "id": "eff-004",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 65.3174538004892
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 78.0395355762231
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 96.4320561056607
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 65.01694645867167
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 73.95621066919864
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 65.906944127145
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 77.63346783435368
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 44.50049170190524
+      },
+      {
+        "id": "graph-008",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 8,
+        "predicted": 4,
+        "confidence": 85.64284202449814
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 68.56254419232846
+      },
+      {
+        "id": "eff-050",
+        "problem": "Maximum Consecutive Ones III",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 73.91278890266454
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 2,
+        "confidence": 31.658927323018315
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 92.66710587800648
+      },
+      {
+        "id": "eff-058",
+        "problem": "Combination Sum Count",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 90.35336445018868
+      },
+      {
+        "id": "eff-059",
+        "problem": "Word Search",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 64.04287028807416
+      },
+      {
+        "id": "backtrack-008",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 9,
+        "predicted": 8,
+        "confidence": 52.55331083692973
+      },
+      {
+        "id": "heap-005",
+        "problem": "Merge K Sorted Arrays",
+        "actual": 7,
+        "predicted": 2,
+        "confidence": 51.8414349859137
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 87.33302437294982
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 54.84860060972753
+      },
+      {
+        "id": "sort-010",
+        "problem": "Minimum Moves to Equal Elements",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 40.078921404462385
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 43.483130043673164
+      },
+      {
+        "id": "eff-092",
+        "problem": "Find Town Judge",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 68.59025430548
+      }
+    ]
+  },
+  "Logistic Regression - Hierarchical": {
+    "algorithm": "Logistic Regression",
+    "architecture": "Hierarchical",
+    "correct": 162,
+    "accuracy": 0.8804347826086957,
+    "macroF1": 0.858566834437428,
+    "weightedF1": 0.8827180372028332,
+    "efficientRecall": 0.8804347826086957,
+    "falsePositiveRate": 0.11956521739130432,
+    "optimizationRecall": 0.9456521739130435,
+    "optimizationCategoryAccuracy": 0.8804347826086957,
+    "meanConfidence": 0.8004480600410884,
+    "logLoss": 0.41498653538596864,
+    "foldAccuracies": [
+      0.875,
+      0.8333333333333334,
+      0.9333333333333333
+    ],
+    "classRecalls": [
+      0.8804347826086957,
+      0.8888888888888888,
+      1.0,
+      0.9166666666666666,
+      0.7,
+      1.0,
+      0.8333333333333334,
+      0.6666666666666666,
+      1.0,
+      0.8888888888888888
+    ],
+    "confusionMatrix": [
+      [
+        81,
+        1,
+        0,
+        0,
+        4,
+        1,
+        0,
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ]
+    ],
+    "errors": [
+      {
+        "id": "eff-003",
+        "problem": "Climbing Stairs",
+        "actual": 0,
+        "predicted": 5,
+        "confidence": 28.471574632852143
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 68.6840577393612
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 89.28683217301825
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 54.07016945411838
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 63.788033357854786
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 61.40734597682756
+      },
+      {
+        "id": "eff-037",
+        "problem": "Bipartite Graph Check",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 54.598223437920836
+      },
+      {
+        "id": "eff-041",
+        "problem": "First Redundant Connection",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 20.83643667301436
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 44.342223081524196
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 46.60697480947864
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 4,
+        "confidence": 51.04323993503914
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 58.14998335863613
+      },
+      {
+        "id": "eff-058",
+        "problem": "Combination Sum Count",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 72.78172486891543
+      },
+      {
+        "id": "eff-059",
+        "problem": "Word Search",
+        "actual": 0,
+        "predicted": 9,
+        "confidence": 76.01575369232758
+      },
+      {
+        "id": "backtrack-008",
+        "problem": "Graph Coloring Feasibility",
+        "actual": 9,
+        "predicted": 8,
+        "confidence": 61.576640327074905
+      },
+      {
+        "id": "heap-005",
+        "problem": "Merge K Sorted Arrays",
+        "actual": 7,
+        "predicted": 2,
+        "confidence": 43.69648068244435
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 74.66263035548613
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 85.14311808217295
+      },
+      {
+        "id": "eff-077",
+        "problem": "Count Strictly Increasing Subarrays",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 17.250026591815164
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 70.97487793195523
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 68.36786524269436
+      },
+      {
+        "id": "eff-090",
+        "problem": "Connected Components Using Edge List",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 41.57276810025824
+      }
+    ]
+  },
+  "Gradient Boosting - Multiclass": {
+    "algorithm": "Gradient Boosting",
+    "architecture": "Multiclass",
+    "correct": 147,
+    "accuracy": 0.7989130434782609,
+    "macroF1": 0.773334755087407,
+    "weightedF1": 0.8014893780995045,
+    "efficientRecall": 0.8369565217391305,
+    "falsePositiveRate": 0.1630434782608695,
+    "optimizationRecall": 0.8478260869565217,
+    "optimizationCategoryAccuracy": 0.7608695652173914,
+    "meanConfidence": 0.9617707264827403,
+    "logLoss": 0.8902123681673946,
+    "foldAccuracies": [
+      0.875,
+      0.7,
+      0.8166666666666667
+    ],
+    "classRecalls": [
+      0.8369565217391305,
+      0.6666666666666666,
+      1.0,
+      0.75,
+      0.2,
+      0.8888888888888888,
+      0.8333333333333334,
+      0.7777777777777778,
+      0.75,
+      1.0
+    ],
+    "confusionMatrix": [
+      [
+        77,
+        2,
+        0,
+        2,
+        6,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      [
+        1,
+        6,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "errors": [
+      {
+        "id": "hash-001",
+        "problem": "Intersection of Two Arrays",
+        "actual": 1,
+        "predicted": 3,
+        "confidence": 90.24304984491027
+      },
+      {
+        "id": "eff-004",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 97.44589061307887
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 99.49259744489822
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 99.96540981333987
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 99.8869478746148
+      },
+      {
+        "id": "sort-002",
+        "problem": "Sort Colors",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 96.68011990817554
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 99.99119642845577
+      },
+      {
+        "id": "sort-003",
+        "problem": "Maximum Element",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 84.62701836006354
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 81.69508440621912
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 83.75256730970486
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 99.48870882154388
+      },
+      {
+        "id": "nested-005",
+        "problem": "Equilibrium Index",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 76.42200204882252
+      },
+      {
+        "id": "sort-005",
+        "problem": "Minimum Element",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 84.62701836006354
+      },
+      {
+        "id": "eff-039",
+        "problem": "Weighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 73.35296368651748
+      },
+      {
+        "id": "graph-008",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 8,
+        "predicted": 4,
+        "confidence": 99.7323907050571
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 69.53614135376677
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 99.87274982608001
+      },
+      {
+        "id": "eff-049",
+        "problem": "Longest Unique Subarray",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 99.36318714143282
+      },
+      {
+        "id": "eff-052",
+        "problem": "Subsequence Matching",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 93.52184019667031
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 38.61690686605913
+      },
+      {
+        "id": "window-012",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 99.87257784249526
+      },
+      {
+        "id": "eff-056",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 99.42887055785387
+      },
+      {
+        "id": "eff-058",
+        "problem": "Combination Sum Count",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 90.42500644494494
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 96.46218280405856
+      },
+      {
+        "id": "hash-007",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 1,
+        "predicted": 3,
+        "confidence": 93.08518477660809
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 94.21784440915228
+      },
+      {
+        "id": "nested-010",
+        "problem": "Left and Right Sum Differences",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 95.58676849401849
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 98.00815238994434
+      },
+      {
+        "id": "eff-079",
+        "problem": "Sort Binary Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 99.43032506873259
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 97.11531156591194
+      },
+      {
+        "id": "sort-009",
+        "problem": "Check Arithmetic Progression",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 94.58393504256489
+      },
+      {
+        "id": "sort-010",
+        "problem": "Minimum Moves to Equal Elements",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 92.44358290824496
+      },
+      {
+        "id": "dp-005",
+        "problem": "Minimum Coin Change",
+        "actual": 5,
+        "predicted": 0,
+        "confidence": 93.01100104026374
+      },
+      {
+        "id": "eff-089",
+        "problem": "Network Delay Time",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 72.68004568294286
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 99.16155465959206
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 82.67663151484048
+      },
+      {
+        "id": "eff-092",
+        "problem": "Find Town Judge",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 60.724605115889176
+      }
+    ]
+  },
+  "Gradient Boosting - Hierarchical": {
+    "algorithm": "Gradient Boosting",
+    "architecture": "Hierarchical",
+    "correct": 161,
+    "accuracy": 0.875,
+    "macroF1": 0.8545105574393499,
+    "weightedF1": 0.8722936675305768,
+    "efficientRecall": 0.9239130434782609,
+    "falsePositiveRate": 0.07608695652173914,
+    "optimizationRecall": 0.8695652173913043,
+    "optimizationCategoryAccuracy": 0.8260869565217391,
+    "meanConfidence": 0.8362846501130036,
+    "logLoss": 0.42629035415505756,
+    "foldAccuracies": [
+      0.859375,
+      0.8833333333333333,
+      0.8833333333333333
+    ],
+    "classRecalls": [
+      0.9239130434782609,
+      0.8888888888888888,
+      0.9,
+      0.9166666666666666,
+      0.6,
+      0.8888888888888888,
+      1.0,
+      0.8888888888888888,
+      0.5,
+      0.8888888888888888
+    ],
+    "confusionMatrix": [
+      [
+        85,
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ],
+    "errors": [
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 91.10167008847611
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 97.80246907138401
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 82.33049246331541
+      },
+      {
+        "id": "eff-015",
+        "problem": "Unweighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 82.32850921436639
+      },
+      {
+        "id": "backtrack-001",
+        "problem": "Generate Parentheses",
+        "actual": 9,
+        "predicted": 0,
+        "confidence": 59.68574727946776
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 73.49386957759984
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 68.98659958497082
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 62.307699182007404
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 75.6237880963776
+      },
+      {
+        "id": "eff-031",
+        "problem": "Minimum Feasible Capacity",
+        "actual": 0,
+        "predicted": 2,
+        "confidence": 51.80917458639964
+      },
+      {
+        "id": "graph-006",
+        "problem": "Course Schedule Feasibility",
+        "actual": 8,
+        "predicted": 3,
+        "confidence": 92.3698138987411
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 68.98659958497082
+      },
+      {
+        "id": "graph-008",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 8,
+        "predicted": 4,
+        "confidence": 42.904966202435155
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 77.46384727484215
+      },
+      {
+        "id": "bin-005",
+        "problem": "Find Peak Element",
+        "actual": 2,
+        "predicted": 0,
+        "confidence": 64.4352560315614
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 84.91613915596548
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 92.32578988038496
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 71.80634782461351
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 88.76008846654506
+      },
+      {
+        "id": "sort-009",
+        "problem": "Check Arithmetic Progression",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 79.77555279484592
+      },
+      {
+        "id": "dp-005",
+        "problem": "Minimum Coin Change",
+        "actual": 5,
+        "predicted": 0,
+        "confidence": 66.59679152126076
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 89.23772987550355
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 85.43750112643632
+      }
+    ]
+  },
+  "Histogram Gradient Boosting - Multiclass": {
+    "algorithm": "Histogram Gradient Boosting",
+    "architecture": "Multiclass",
+    "correct": 143,
+    "accuracy": 0.7771739130434783,
+    "macroF1": 0.7668366067834759,
+    "weightedF1": 0.785000003571491,
+    "efficientRecall": 0.782608695652174,
+    "falsePositiveRate": 0.21739130434782605,
+    "optimizationRecall": 0.8804347826086957,
+    "optimizationCategoryAccuracy": 0.7717391304347826,
+    "meanConfidence": 0.8402501499990941,
+    "logLoss": 0.6358181945046631,
+    "foldAccuracies": [
+      0.8125,
+      0.7,
+      0.8166666666666667
+    ],
+    "classRecalls": [
+      0.782608695652174,
+      0.6666666666666666,
+      1.0,
+      0.75,
+      0.6,
+      0.8888888888888888,
+      0.6666666666666666,
+      0.8888888888888888,
+      0.5833333333333334,
+      1.0
+    ],
+    "confusionMatrix": [
+      [
+        72,
+        3,
+        1,
+        5,
+        3,
+        0,
+        2,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        6,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "errors": [
+      {
+        "id": "hash-001",
+        "problem": "Intersection of Two Arrays",
+        "actual": 1,
+        "predicted": 3,
+        "confidence": 32.907940840037256
+      },
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 46.52975120380389
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 90.20891931683528
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 98.71739224979127
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": 7,
+        "predicted": 4,
+        "confidence": 56.525750939430154
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 61.139961274782515
+      },
+      {
+        "id": "eff-015",
+        "problem": "Unweighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 84.81135100238866
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 46.52975120380389
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 60.48128459473426
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 94.57432517859593
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 96.27013917027926
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": 1,
+        "predicted": 0,
+        "confidence": 43.58138092427867
+      },
+      {
+        "id": "eff-037",
+        "problem": "Bipartite Graph Check",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 88.74342040313084
+      },
+      {
+        "id": "eff-039",
+        "problem": "Weighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 70.56449208166173
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 93.84042433781956
+      },
+      {
+        "id": "graph-008",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 8,
+        "predicted": 4,
+        "confidence": 49.99268182096457
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 60.41360298091543
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 91.75389496566578
+      },
+      {
+        "id": "eff-049",
+        "problem": "Longest Unique Subarray",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 84.24004466548041
+      },
+      {
+        "id": "eff-050",
+        "problem": "Maximum Consecutive Ones III",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 60.354413583947
+      },
+      {
+        "id": "eff-051",
+        "problem": "Squares of Sorted Array",
+        "actual": 0,
+        "predicted": 2,
+        "confidence": 37.03210932122289
+      },
+      {
+        "id": "eff-052",
+        "problem": "Subsequence Matching",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 94.56711419562713
+      },
+      {
+        "id": "eff-054",
+        "problem": "Minimum Difference Pair",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 85.83750258477644
+      },
+      {
+        "id": "eff-055",
+        "problem": "Triplet Sum Existence",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 57.57914691091727
+      },
+      {
+        "id": "window-012",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 91.79370917960757
+      },
+      {
+        "id": "eff-056",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 84.74495520930316
+      },
+      {
+        "id": "eff-058",
+        "problem": "Combination Sum Count",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 58.23470400705181
+      },
+      {
+        "id": "eff-059",
+        "problem": "Word Search",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 78.31375915923306
+      },
+      {
+        "id": "hash-007",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 1,
+        "predicted": 3,
+        "confidence": 66.12362876191182
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 65.1736548554862
+      },
+      {
+        "id": "nested-007",
+        "problem": "Range Addition",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 58.230708901244455
+      },
+      {
+        "id": "nested-010",
+        "problem": "Left and Right Sum Differences",
+        "actual": 3,
+        "predicted": 0,
+        "confidence": 49.16199898808229
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 52.38378264168645
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 86.71338429483981
+      },
+      {
+        "id": "sort-009",
+        "problem": "Check Arithmetic Progression",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 84.64726306551333
+      },
+      {
+        "id": "dp-005",
+        "problem": "Minimum Coin Change",
+        "actual": 5,
+        "predicted": 0,
+        "confidence": 67.10788050296608
+      },
+      {
+        "id": "eff-085",
+        "problem": "Unique Grid Paths",
+        "actual": 0,
+        "predicted": 3,
+        "confidence": 88.99872976218813
+      },
+      {
+        "id": "eff-089",
+        "problem": "Network Delay Time",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 70.53216467155514
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 95.050233864839
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 1,
+        "confidence": 72.28200900032165
+      },
+      {
+        "id": "eff-092",
+        "problem": "Find Town Judge",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 46.49422066216328
+      }
+    ]
+  },
+  "Histogram Gradient Boosting - Hierarchical": {
+    "algorithm": "Histogram Gradient Boosting",
+    "architecture": "Hierarchical",
+    "correct": 148,
+    "accuracy": 0.8043478260869565,
+    "macroF1": 0.7611451356664308,
+    "weightedF1": 0.7986497727585187,
+    "efficientRecall": 0.8369565217391305,
+    "falsePositiveRate": 0.1630434782608695,
+    "optimizationRecall": 0.9021739130434783,
+    "optimizationCategoryAccuracy": 0.7717391304347826,
+    "meanConfidence": 0.819967216223543,
+    "logLoss": 0.6324945924321416,
+    "foldAccuracies": [
+      0.765625,
+      0.7833333333333333,
+      0.8666666666666667
+    ],
+    "classRecalls": [
+      0.8369565217391305,
+      1.0,
+      1.0,
+      0.8333333333333334,
+      0.6,
+      1.0,
+      0.25,
+      0.6666666666666666,
+      0.75,
+      1.0
+    ],
+    "confusionMatrix": [
+      [
+        77,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        5,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "errors": [
+      {
+        "id": "eff-003",
+        "problem": "Climbing Stairs",
+        "actual": 0,
+        "predicted": 5,
+        "confidence": 66.26988890527966
+      },
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 54.260773663363146
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": 4,
+        "predicted": 3,
+        "confidence": 92.47389401694352
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": 0,
+        "predicted": 4,
+        "confidence": 97.0120288519039
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 62.013906053734516
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 86.55487617723487
+      },
+      {
+        "id": "eff-015",
+        "problem": "Unweighted Shortest Path",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 86.4853220215391
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": 0,
+        "predicted": 6,
+        "confidence": 60.82239844011498
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 54.260773663363146
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 95.32419390907171
+      },
+      {
+        "id": "graph-003",
+        "problem": "Count Connected Components",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 50.704318635721954
+      },
+      {
+        "id": "eff-027",
+        "problem": "Count Connected Components",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 48.969262688463424
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 3,
+        "predicted": 1,
+        "confidence": 23.393432747375012
+      },
+      {
+        "id": "eff-029",
+        "problem": "Sum of Absolute Deviations",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 23.393432747375012
+      },
+      {
+        "id": "eff-031",
+        "problem": "Minimum Feasible Capacity",
+        "actual": 0,
+        "predicted": 2,
+        "confidence": 90.78224188713797
+      },
+      {
+        "id": "eff-037",
+        "problem": "Bipartite Graph Check",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 56.44182183889438
+      },
+      {
+        "id": "eff-041",
+        "problem": "First Redundant Connection",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 60.6931629732685
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 76.4860467507025
+      },
+      {
+        "id": "window-005",
+        "problem": "Longest Unique Subarray",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 74.78582453976247
+      },
+      {
+        "id": "window-007",
+        "problem": "Squares of Sorted Array",
+        "actual": 6,
+        "predicted": 2,
+        "confidence": 31.677009683000406
+      },
+      {
+        "id": "window-008",
+        "problem": "Subsequence Matching",
+        "actual": 6,
+        "predicted": 0,
+        "confidence": 79.45190389788209
+      },
+      {
+        "id": "window-009",
+        "problem": "Valid Palindrome",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 29.84974873240492
+      },
+      {
+        "id": "window-011",
+        "problem": "Triplet Sum Existence",
+        "actual": 6,
+        "predicted": 3,
+        "confidence": 91.30475329060673
+      },
+      {
+        "id": "window-012",
+        "problem": "Longest Bounded Frequency Substring",
+        "actual": 6,
+        "predicted": 1,
+        "confidence": 76.84383913058035
+      },
+      {
+        "id": "heap-005",
+        "problem": "Merge K Sorted Arrays",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 51.811344612451315
+      },
+      {
+        "id": "heap-008",
+        "problem": "K Closest Points",
+        "actual": 7,
+        "predicted": 0,
+        "confidence": 90.7037902193822
+      },
+      {
+        "id": "eff-069",
+        "problem": "Longest Consecutive Sequence",
+        "actual": 0,
+        "predicted": 1,
+        "confidence": 88.04598010793895
+      },
+      {
+        "id": "nested-007",
+        "problem": "Range Addition",
+        "actual": 3,
+        "predicted": 4,
+        "confidence": 32.27020790053126
+      },
+      {
+        "id": "sort-006",
+        "problem": "Sort Binary Array",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 64.43913414276801
+      },
+      {
+        "id": "sort-007",
+        "problem": "Maximum Adjacent Gap",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 94.88737543003415
+      },
+      {
+        "id": "sort-009",
+        "problem": "Check Arithmetic Progression",
+        "actual": 4,
+        "predicted": 0,
+        "confidence": 79.71100451188231
+      },
+      {
+        "id": "eff-085",
+        "problem": "Unique Grid Paths",
+        "actual": 0,
+        "predicted": 5,
+        "confidence": 69.06326019476185
+      },
+      {
+        "id": "eff-089",
+        "problem": "Network Delay Time",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 49.694957347013045
+      },
+      {
+        "id": "eff-090",
+        "problem": "Connected Components Using Edge List",
+        "actual": 0,
+        "predicted": 8,
+        "confidence": 54.68884292989963
+      },
+      {
+        "id": "graph-011",
+        "problem": "Transitive Reachability Queries",
+        "actual": 8,
+        "predicted": 0,
+        "confidence": 97.30242042427132
+      },
+      {
+        "id": "graph-012",
+        "problem": "Find Town Judge",
+        "actual": 8,
+        "predicted": 6,
+        "confidence": 52.47133651681957
+      }
+    ]
+  }
+}

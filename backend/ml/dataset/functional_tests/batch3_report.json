@@ -1,0 +1,324 @@
+[
+  {
+    "id": "bin-002",
+    "problem": "Last Occurrence",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-008",
+    "problem": "Last Occurrence",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-003",
+    "problem": "Integer Square Root",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-009",
+    "problem": "Integer Square Root",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-001",
+    "problem": "Maximum Stock Profit",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-010",
+    "problem": "Maximum Stock Profit",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-002",
+    "problem": "Product Except Self",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-018",
+    "problem": "Product Except Self",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-003",
+    "problem": "Running Sum",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-019",
+    "problem": "Running Sum",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "hash-004",
+    "problem": "Count Pairs With Given Difference",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-026",
+    "problem": "Count Pairs With Given Difference",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-004",
+    "problem": "Sum of Absolute Deviations",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-029",
+    "problem": "Sum of Absolute Deviations",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "hash-005",
+    "problem": "Valid Anagram",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-030",
+    "problem": "Valid Anagram",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-004",
+    "problem": "Minimum Feasible Capacity",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-031",
+    "problem": "Minimum Feasible Capacity",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-005",
+    "problem": "Equilibrium Index",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-032",
+    "problem": "Equilibrium Index",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-005",
+    "problem": "Find Peak Element",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-043",
+    "problem": "Find Peak Element",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-006",
+    "problem": "Search Rotated Sorted Array",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-044",
+    "problem": "Search Rotated Sorted Array",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-007",
+    "problem": "Search Sorted Matrix",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-045",
+    "problem": "Search Sorted Matrix",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-008",
+    "problem": "Missing Number in Sorted Array",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-046",
+    "problem": "Missing Number in Sorted Array",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-009",
+    "problem": "Minimum Processing Speed",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-047",
+    "problem": "Minimum Processing Speed",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "bin-010",
+    "problem": "Maximum Equal Allocation",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-048",
+    "problem": "Maximum Equal Allocation",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-006",
+    "problem": "Range Sum Queries",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-072",
+    "problem": "Range Sum Queries",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-007",
+    "problem": "Range Addition",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-073",
+    "problem": "Range Addition",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-008",
+    "problem": "Maximum Weighted Rotation Sum",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-074",
+    "problem": "Maximum Weighted Rotation Sum",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-009",
+    "problem": "Maximum Absolute Difference",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-075",
+    "problem": "Maximum Absolute Difference",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-010",
+    "problem": "Left and Right Sum Differences",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-076",
+    "problem": "Left and Right Sum Differences",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-011",
+    "problem": "Count Strictly Increasing Subarrays",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-077",
+    "problem": "Count Strictly Increasing Subarrays",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "nested-012",
+    "problem": "Maximum Product Subarray",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-078",
+    "problem": "Maximum Product Subarray",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  }
+]

@@ -1,0 +1,2575 @@
+{
+  "totalSamples": 84,
+  "matchedPairs": 42,
+  "unmatched": [],
+  "categoryStats": [
+    {
+      "label": 1,
+      "category": "Hashing Opportunity",
+      "pairs": 5,
+      "avgChangedFeatures": 9.4,
+      "minChangedFeatures": 5,
+      "maxChangedFeatures": 13
+    },
+    {
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "pairs": 4,
+      "avgChangedFeatures": 3.25,
+      "minChangedFeatures": 1,
+      "maxChangedFeatures": 5
+    },
+    {
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "pairs": 5,
+      "avgChangedFeatures": 6.4,
+      "minChangedFeatures": 1,
+      "maxChangedFeatures": 9
+    },
+    {
+      "label": 4,
+      "category": "Sorting Optimization",
+      "pairs": 5,
+      "avgChangedFeatures": 5.6,
+      "minChangedFeatures": 2,
+      "maxChangedFeatures": 9
+    },
+    {
+      "label": 5,
+      "category": "Dynamic Programming / Memoization",
+      "pairs": 4,
+      "avgChangedFeatures": 7.5,
+      "minChangedFeatures": 3,
+      "maxChangedFeatures": 10
+    },
+    {
+      "label": 6,
+      "category": "Two Pointer / Sliding Window",
+      "pairs": 4,
+      "avgChangedFeatures": 6.25,
+      "minChangedFeatures": 3,
+      "maxChangedFeatures": 10
+    },
+    {
+      "label": 7,
+      "category": "Heap Optimization",
+      "pairs": 4,
+      "avgChangedFeatures": 5.75,
+      "minChangedFeatures": 2,
+      "maxChangedFeatures": 9
+    },
+    {
+      "label": 8,
+      "category": "Graph Traversal",
+      "pairs": 8,
+      "avgChangedFeatures": 5.5,
+      "minChangedFeatures": 4,
+      "maxChangedFeatures": 11
+    },
+    {
+      "label": 9,
+      "category": "Backtracking / Recursion",
+      "pairs": 3,
+      "avgChangedFeatures": 6.33,
+      "minChangedFeatures": 3,
+      "maxChangedFeatures": 12
+    }
+  ],
+  "featureStats": [
+    {
+      "feature": "arrayAccesses",
+      "changedPairs": 30,
+      "increased": 19,
+      "decreased": 11,
+      "unchanged": 12
+    },
+    {
+      "feature": "loopCount",
+      "changedPairs": 28,
+      "increased": 15,
+      "decreased": 13,
+      "unchanged": 14
+    },
+    {
+      "feature": "hasLinearStructure",
+      "changedPairs": 22,
+      "increased": 21,
+      "decreased": 1,
+      "unchanged": 20
+    },
+    {
+      "feature": "hasQuadraticSignal",
+      "changedPairs": 19,
+      "increased": 3,
+      "decreased": 16,
+      "unchanged": 23
+    },
+    {
+      "feature": "nestedLoops",
+      "changedPairs": 17,
+      "increased": 3,
+      "decreased": 14,
+      "unchanged": 25
+    },
+    {
+      "feature": "vectorDeclarations",
+      "changedPairs": 14,
+      "increased": 12,
+      "decreased": 2,
+      "unchanged": 28
+    },
+    {
+      "feature": "hasIndexTracking",
+      "changedPairs": 14,
+      "increased": 3,
+      "decreased": 11,
+      "unchanged": 28
+    },
+    {
+      "feature": "arraySizeCalls",
+      "changedPairs": 11,
+      "increased": 2,
+      "decreased": 9,
+      "unchanged": 31
+    },
+    {
+      "feature": "hasPairComparison",
+      "changedPairs": 10,
+      "increased": 2,
+      "decreased": 8,
+      "unchanged": 32
+    },
+    {
+      "feature": "hasDuplicateComparison",
+      "changedPairs": 10,
+      "increased": 2,
+      "decreased": 8,
+      "unchanged": 32
+    },
+    {
+      "feature": "hasSinglePassAggregation",
+      "changedPairs": 10,
+      "increased": 9,
+      "decreased": 1,
+      "unchanged": 32
+    },
+    {
+      "feature": "hasRepeatedTraversal",
+      "changedPairs": 9,
+      "increased": 4,
+      "decreased": 5,
+      "unchanged": 33
+    },
+    {
+      "feature": "hasSorting",
+      "changedPairs": 8,
+      "increased": 1,
+      "decreased": 7,
+      "unchanged": 34
+    },
+    {
+      "feature": "hasRecursion",
+      "changedPairs": 5,
+      "increased": 1,
+      "decreased": 4,
+      "unchanged": 37
+    },
+    {
+      "feature": "hasTwoPointers",
+      "changedPairs": 5,
+      "increased": 5,
+      "decreased": 0,
+      "unchanged": 37
+    },
+    {
+      "feature": "hasHeap",
+      "changedPairs": 5,
+      "increased": 5,
+      "decreased": 0,
+      "unchanged": 37
+    },
+    {
+      "feature": "hasBinarySearch",
+      "changedPairs": 4,
+      "increased": 4,
+      "decreased": 0,
+      "unchanged": 38
+    },
+    {
+      "feature": "hasSlidingWindow",
+      "changedPairs": 4,
+      "increased": 3,
+      "decreased": 1,
+      "unchanged": 38
+    },
+    {
+      "feature": "hasBFS",
+      "changedPairs": 4,
+      "increased": 4,
+      "decreased": 0,
+      "unchanged": 38
+    },
+    {
+      "feature": "hasExplicitHashing",
+      "changedPairs": 4,
+      "increased": 4,
+      "decreased": 0,
+      "unchanged": 38
+    },
+    {
+      "feature": "hasHashMap",
+      "changedPairs": 3,
+      "increased": 3,
+      "decreased": 0,
+      "unchanged": 39
+    },
+    {
+      "feature": "hasLinearSearch",
+      "changedPairs": 3,
+      "increased": 0,
+      "decreased": 3,
+      "unchanged": 39
+    },
+    {
+      "feature": "hasGraphTraversal",
+      "changedPairs": 3,
+      "increased": 3,
+      "decreased": 0,
+      "unchanged": 39
+    },
+    {
+      "feature": "hasFrequencyMap",
+      "changedPairs": 3,
+      "increased": 3,
+      "decreased": 0,
+      "unchanged": 39
+    },
+    {
+      "feature": "hasMemoization",
+      "changedPairs": 2,
+      "increased": 2,
+      "decreased": 0,
+      "unchanged": 40
+    },
+    {
+      "feature": "hasDPArray",
+      "changedPairs": 2,
+      "increased": 2,
+      "decreased": 0,
+      "unchanged": 40
+    },
+    {
+      "feature": "hasPrefixSum",
+      "changedPairs": 2,
+      "increased": 2,
+      "decreased": 0,
+      "unchanged": 40
+    },
+    {
+      "feature": "hasBacktracking",
+      "changedPairs": 2,
+      "increased": 2,
+      "decreased": 0,
+      "unchanged": 40
+    },
+    {
+      "feature": "hasSortingInsideLoop",
+      "changedPairs": 2,
+      "increased": 0,
+      "decreased": 2,
+      "unchanged": 40
+    },
+    {
+      "feature": "hasHashSet",
+      "changedPairs": 1,
+      "increased": 1,
+      "decreased": 0,
+      "unchanged": 41
+    },
+    {
+      "feature": "returnVector",
+      "changedPairs": 1,
+      "increased": 1,
+      "decreased": 0,
+      "unchanged": 41
+    },
+    {
+      "feature": "hasDFS",
+      "changedPairs": 1,
+      "increased": 0,
+      "decreased": 1,
+      "unchanged": 41
+    },
+    {
+      "feature": "hasLoopInvariantCandidate",
+      "changedPairs": 1,
+      "increased": 0,
+      "decreased": 1,
+      "unchanged": 41
+    },
+    {
+      "feature": "hasComplementLookup",
+      "changedPairs": 1,
+      "increased": 1,
+      "decreased": 0,
+      "unchanged": 41
+    },
+    {
+      "feature": "hasSortThenSearch",
+      "changedPairs": 1,
+      "increased": 0,
+      "decreased": 1,
+      "unchanged": 41
+    },
+    {
+      "feature": "problemHashing",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemBinarySearch",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemSorting",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemDynamicProgramming",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemTwoPointer",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemSlidingWindow",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemHeap",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemGraph",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemBacktracking",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemDuplicateDetection",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    },
+    {
+      "feature": "problemSearch",
+      "changedPairs": 0,
+      "increased": 0,
+      "decreased": 0,
+      "unchanged": 42
+    }
+  ],
+  "weakPairs": [
+    {
+      "problem": "Climbing Stairs",
+      "label": 5,
+      "category": "Dynamic Programming / Memoization",
+      "inefficientId": "dp-001",
+      "efficientId": "eff-003",
+      "changedFeatures": 3,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRecursion",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Integer Square Root",
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "inefficientId": "bin-003",
+      "efficientId": "eff-009",
+      "changedFeatures": 2,
+      "changes": [
+        {
+          "feature": "hasBinarySearch",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Kth Smallest Element",
+      "label": 7,
+      "category": "Heap Optimization",
+      "inefficientId": "heap-003",
+      "efficientId": "eff-013",
+      "changedFeatures": 2,
+      "changes": [
+        {
+          "feature": "hasHeap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Generate Parentheses",
+      "label": 9,
+      "category": "Backtracking / Recursion",
+      "inefficientId": "backtrack-001",
+      "efficientId": "eff-016",
+      "changedFeatures": 3,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasBacktracking",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Size Subarray Sum",
+      "label": 6,
+      "category": "Two Pointer / Sliding Window",
+      "inefficientId": "window-002",
+      "efficientId": "eff-024",
+      "changedFeatures": 3,
+      "changes": [
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSlidingWindow",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Target Membership",
+      "label": 4,
+      "category": "Sorting Optimization",
+      "inefficientId": "sort-004",
+      "efficientId": "eff-028",
+      "changedFeatures": 2,
+      "changes": [
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSortThenSearch",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Sum of Absolute Deviations",
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "inefficientId": "nested-004",
+      "efficientId": "eff-029",
+      "changedFeatures": 1,
+      "changes": [
+        {
+          "feature": "hasLoopInvariantCandidate",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Feasible Capacity",
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "inefficientId": "bin-004",
+      "efficientId": "eff-031",
+      "changedFeatures": 1,
+      "changes": [
+        {
+          "feature": "hasBinarySearch",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "problem": "Intersection of Two Arrays",
+      "label": 1,
+      "category": "Hashing Opportunity",
+      "inefficientId": "hash-001",
+      "efficientId": "eff-001",
+      "changedFeatures": 9,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 3,
+          "efficient": 0,
+          "difference": -3
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "First Occurrence",
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "inefficientId": "bin-001",
+      "efficientId": "eff-002",
+      "changedFeatures": 5,
+      "changes": [
+        {
+          "feature": "hasBinarySearch",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearSearch",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Climbing Stairs",
+      "label": 5,
+      "category": "Dynamic Programming / Memoization",
+      "inefficientId": "dp-001",
+      "efficientId": "eff-003",
+      "changedFeatures": 3,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRecursion",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Maximum Sum Subarray of Size K",
+      "label": 6,
+      "category": "Two Pointer / Sliding Window",
+      "inefficientId": "window-001",
+      "efficientId": "eff-004",
+      "changedFeatures": 4,
+      "changes": [
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 3,
+          "difference": 2
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Sort Integer Array",
+      "label": 4,
+      "category": "Sorting Optimization",
+      "inefficientId": "sort-001",
+      "efficientId": "eff-005",
+      "changedFeatures": 9,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSorting",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 4,
+          "efficient": 0,
+          "difference": -4
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "First Unique Character",
+      "label": 1,
+      "category": "Hashing Opportunity",
+      "inefficientId": "hash-002",
+      "efficientId": "eff-006",
+      "changedFeatures": 10,
+      "changes": [
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasHashMap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "hasFrequencyMap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasExplicitHashing",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Count Distinct Elements",
+      "label": 1,
+      "category": "Hashing Opportunity",
+      "inefficientId": "hash-003",
+      "efficientId": "eff-007",
+      "changedFeatures": 10,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasHashSet",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasExplicitHashing",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Last Occurrence",
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "inefficientId": "bin-002",
+      "efficientId": "eff-008",
+      "changedFeatures": 5,
+      "changes": [
+        {
+          "feature": "hasBinarySearch",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearSearch",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Integer Square Root",
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "inefficientId": "bin-003",
+      "efficientId": "eff-009",
+      "changedFeatures": 2,
+      "changes": [
+        {
+          "feature": "hasBinarySearch",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Maximum Stock Profit",
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "inefficientId": "nested-001",
+      "efficientId": "eff-010",
+      "changedFeatures": 9,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Kth Largest Element",
+      "label": 7,
+      "category": "Heap Optimization",
+      "inefficientId": "heap-001",
+      "efficientId": "eff-011",
+      "changedFeatures": 6,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasHeap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Cost to Connect Ropes",
+      "label": 7,
+      "category": "Heap Optimization",
+      "inefficientId": "heap-002",
+      "efficientId": "eff-012",
+      "changedFeatures": 9,
+      "changes": [
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasHeap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSortingInsideLoop",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Kth Smallest Element",
+      "label": 7,
+      "category": "Heap Optimization",
+      "inefficientId": "heap-003",
+      "efficientId": "eff-013",
+      "changedFeatures": 2,
+      "changes": [
+        {
+          "feature": "hasHeap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Graph Path Exists",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-001",
+      "efficientId": "eff-014",
+      "changedFeatures": 4,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 3,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 7,
+          "efficient": 8,
+          "difference": 1
+        },
+        {
+          "feature": "hasBFS",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 3,
+          "efficient": 5,
+          "difference": 2
+        }
+      ]
+    },
+    {
+      "problem": "Unweighted Shortest Path",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-002",
+      "efficientId": "eff-015",
+      "changedFeatures": 5,
+      "changes": [
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 11,
+          "efficient": 9,
+          "difference": -2
+        },
+        {
+          "feature": "hasGraphTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasBFS",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 4,
+          "efficient": 6,
+          "difference": 2
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Generate Parentheses",
+      "label": 9,
+      "category": "Backtracking / Recursion",
+      "inefficientId": "backtrack-001",
+      "efficientId": "eff-016",
+      "changedFeatures": 3,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasBacktracking",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Generate Combinations",
+      "label": 9,
+      "category": "Backtracking / Recursion",
+      "inefficientId": "backtrack-002",
+      "efficientId": "eff-017",
+      "changedFeatures": 4,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasBacktracking",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Product Except Self",
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "inefficientId": "nested-002",
+      "efficientId": "eff-018",
+      "changedFeatures": 7,
+      "changes": [
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 4,
+          "difference": 2
+        },
+        {
+          "feature": "hasPrefixSum",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Running Sum",
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "inefficientId": "nested-003",
+      "efficientId": "eff-019",
+      "changedFeatures": 7,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Sort Colors",
+      "label": 4,
+      "category": "Sorting Optimization",
+      "inefficientId": "sort-002",
+      "efficientId": "eff-020",
+      "changedFeatures": 7,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 3,
+          "difference": 3
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 0,
+          "efficient": 5,
+          "difference": 5
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Maximum Element",
+      "label": 4,
+      "category": "Sorting Optimization",
+      "inefficientId": "sort-003",
+      "efficientId": "eff-021",
+      "changedFeatures": 5,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "House Robber",
+      "label": 5,
+      "category": "Dynamic Programming / Memoization",
+      "inefficientId": "dp-002",
+      "efficientId": "eff-022",
+      "changedFeatures": 7,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasRecursion",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Longest Common Subsequence",
+      "label": 5,
+      "category": "Dynamic Programming / Memoization",
+      "inefficientId": "dp-003",
+      "efficientId": "eff-023",
+      "changedFeatures": 10,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 2,
+          "difference": 2
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 8,
+          "difference": 6
+        },
+        {
+          "feature": "hasRecursion",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasMemoization",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasDPArray",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 0,
+          "efficient": 3,
+          "difference": 3
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Size Subarray Sum",
+      "label": 6,
+      "category": "Two Pointer / Sliding Window",
+      "inefficientId": "window-002",
+      "efficientId": "eff-024",
+      "changedFeatures": 3,
+      "changes": [
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSlidingWindow",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Container With Most Water",
+      "label": 6,
+      "category": "Two Pointer / Sliding Window",
+      "inefficientId": "window-003",
+      "efficientId": "eff-025",
+      "changedFeatures": 10,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 4,
+          "difference": 2
+        },
+        {
+          "feature": "hasTwoPointers",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSlidingWindow",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Count Pairs With Given Difference",
+      "label": 1,
+      "category": "Hashing Opportunity",
+      "inefficientId": "hash-004",
+      "efficientId": "eff-026",
+      "changedFeatures": 13,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasHashMap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 0,
+          "difference": -2
+        },
+        {
+          "feature": "hasFrequencyMap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasExplicitHashing",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasComplementLookup",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Count Connected Components",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-003",
+      "efficientId": "eff-027",
+      "changedFeatures": 4,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 3,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 7,
+          "efficient": 8,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearSearch",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 6,
+          "efficient": 8,
+          "difference": 2
+        }
+      ]
+    },
+    {
+      "problem": "Target Membership",
+      "label": 4,
+      "category": "Sorting Optimization",
+      "inefficientId": "sort-004",
+      "efficientId": "eff-028",
+      "changedFeatures": 2,
+      "changes": [
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSortThenSearch",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Sum of Absolute Deviations",
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "inefficientId": "nested-004",
+      "efficientId": "eff-029",
+      "changedFeatures": 1,
+      "changes": [
+        {
+          "feature": "hasLoopInvariantCandidate",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Valid Anagram",
+      "label": 1,
+      "category": "Hashing Opportunity",
+      "inefficientId": "hash-005",
+      "efficientId": "eff-030",
+      "changedFeatures": 5,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 1,
+          "efficient": 2,
+          "difference": 1
+        },
+        {
+          "feature": "hasHashMap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 0,
+          "efficient": 2,
+          "difference": 2
+        },
+        {
+          "feature": "hasFrequencyMap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasExplicitHashing",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Feasible Capacity",
+      "label": 2,
+      "category": "Binary Search Opportunity",
+      "inefficientId": "bin-004",
+      "efficientId": "eff-031",
+      "changedFeatures": 1,
+      "changes": [
+        {
+          "feature": "hasBinarySearch",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Equilibrium Index",
+      "label": 3,
+      "category": "Nested Loop Optimization",
+      "inefficientId": "nested-005",
+      "efficientId": "eff-032",
+      "changedFeatures": 8,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 3,
+          "efficient": 1,
+          "difference": -2
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSlidingWindow",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasPrefixSum",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arraySizeCalls",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Element",
+      "label": 4,
+      "category": "Sorting Optimization",
+      "inefficientId": "sort-005",
+      "efficientId": "eff-033",
+      "changedFeatures": 5,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Edit Distance",
+      "label": 5,
+      "category": "Dynamic Programming / Memoization",
+      "inefficientId": "dp-004",
+      "efficientId": "eff-034",
+      "changedFeatures": 10,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 0,
+          "efficient": 4,
+          "difference": 4
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 2,
+          "efficient": 11,
+          "difference": 9
+        },
+        {
+          "feature": "hasRecursion",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasMemoization",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasDPArray",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 0,
+          "efficient": 3,
+          "difference": 3
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Move Zeroes",
+      "label": 6,
+      "category": "Two Pointer / Sliding Window",
+      "inefficientId": "window-004",
+      "efficientId": "eff-035",
+      "changedFeatures": 8,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 4,
+          "efficient": 3,
+          "difference": -1
+        },
+        {
+          "feature": "hasSlidingWindow",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Last Stone Weight",
+      "label": 7,
+      "category": "Heap Optimization",
+      "inefficientId": "heap-004",
+      "efficientId": "eff-036",
+      "changedFeatures": 6,
+      "changes": [
+        {
+          "feature": "hasSorting",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasHeap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasSortingInsideLoop",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Bipartite Graph Check",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-004",
+      "efficientId": "eff-037",
+      "changedFeatures": 4,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 3,
+          "efficient": 4,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 11,
+          "efficient": 12,
+          "difference": 1
+        },
+        {
+          "feature": "hasBFS",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 3,
+          "efficient": 5,
+          "difference": 2
+        }
+      ]
+    },
+    {
+      "problem": "N Queens Count",
+      "label": 9,
+      "category": "Backtracking / Recursion",
+      "inefficientId": "backtrack-003",
+      "efficientId": "eff-038",
+      "changedFeatures": 12,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 3,
+          "efficient": 1,
+          "difference": -2
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 4,
+          "efficient": 9,
+          "difference": 5
+        },
+        {
+          "feature": "returnVector",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 2,
+          "efficient": 6,
+          "difference": 4
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasSinglePassAggregation",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Weighted Shortest Path",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-005",
+      "efficientId": "eff-039",
+      "changedFeatures": 4,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 3,
+          "efficient": 4,
+          "difference": 1
+        },
+        {
+          "feature": "hasHeap",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 4,
+          "efficient": 7,
+          "difference": 3
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    },
+    {
+      "problem": "Course Schedule Feasibility",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-006",
+      "efficientId": "eff-040",
+      "changedFeatures": 6,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 3,
+          "efficient": 4,
+          "difference": 1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 4,
+          "efficient": 6,
+          "difference": 2
+        },
+        {
+          "feature": "hasGraphTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasBFS",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 3,
+          "efficient": 5,
+          "difference": 2
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "First Redundant Connection",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-007",
+      "efficientId": "eff-041",
+      "changedFeatures": 6,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 7,
+          "efficient": 11,
+          "difference": 4
+        },
+        {
+          "feature": "hasDFS",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 9,
+          "efficient": 5,
+          "difference": -4
+        },
+        {
+          "feature": "hasPairComparison",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "problem": "Minimum Spanning Tree Cost",
+      "label": 8,
+      "category": "Graph Traversal",
+      "inefficientId": "graph-008",
+      "efficientId": "eff-042",
+      "changedFeatures": 11,
+      "changes": [
+        {
+          "feature": "loopCount",
+          "inefficient": 2,
+          "efficient": 1,
+          "difference": -1
+        },
+        {
+          "feature": "nestedLoops",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "arrayAccesses",
+          "inefficient": 7,
+          "efficient": 14,
+          "difference": 7
+        },
+        {
+          "feature": "hasRecursion",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasGraphTraversal",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "hasRepeatedTraversal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasQuadraticSignal",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasLinearStructure",
+          "inefficient": 0,
+          "efficient": 1,
+          "difference": 1
+        },
+        {
+          "feature": "vectorDeclarations",
+          "inefficient": 5,
+          "efficient": 6,
+          "difference": 1
+        },
+        {
+          "feature": "hasDuplicateComparison",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        },
+        {
+          "feature": "hasIndexTracking",
+          "inefficient": 1,
+          "efficient": 0,
+          "difference": -1
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,20 @@
 const analyzeCode = require("../analyzer/codeAnalyzer");
 
 const {
-    extractNamedFeatures,
+    extractNamedFeatures: extractNamedFeaturesV1,
 } = require("../ml/featureExtractor");
+
+const {
+    extractNamedFeatures: extractNamedFeaturesV5,
+} = require("../ml/featureExtractorV5");
 
 const {
     predictEfficiency,
 } = require("../ml/mlPredictor");
+
+const {
+    validateHybrid
+} = require("../ml/hybridValidator");
 
 const Analysis = require("../models/Analysis");
 
@@ -27,7 +35,7 @@ const {
 
 async function analyze(req, res) {
 
-    console.log("🔥 ANALYZE CONTROLLER HIT");
+    console.log("ðŸ”¥ ANALYZE CONTROLLER HIT");
 
     try {
 
@@ -145,14 +153,14 @@ async function analyze(req, res) {
             if (optimizedSolution) {
 
                 console.log(
-                    "✅ Hardcoded optimal solution found:",
+                    "âœ… Hardcoded optimal solution found:",
                     problem.slug
                 );
 
             } else {
 
                 console.log(
-                    "ℹ️ No hardcoded optimal solution for:",
+                    "â„¹ï¸ No hardcoded optimal solution for:",
                     problem.slug
                 );
 
@@ -176,7 +184,7 @@ async function analyze(req, res) {
                 optimizedSolution.code;
 
             result.optimizedComplexity =
-                `${optimizedSolution.timeComplexity} time · ${optimizedSolution.spaceComplexity} space`;
+                `${optimizedSolution.timeComplexity} time Â· ${optimizedSolution.spaceComplexity} space`;
 
             result.optimizedApproach =
                 optimizedSolution.approach;
@@ -197,52 +205,121 @@ async function analyze(req, res) {
         // FEATURE EXTRACTION
         // ==================================================
 
-        const features = extractNamedFeatures(
-    code,
-    problemContext
-);
-console.log("Problem Context:", problemContext);
-
-console.log(
-    "ML Feature Values:",
-    JSON.stringify(features, null, 2)
-);
-
-        console.log(
-    "Features extracted:",
-    Object.keys(features).length
-);
-
-
-        // ==================================================
-        // ML PREDICTION
-        // ==================================================
-
+        let features = {};
         let mlPrediction = null;
+
+        const requestedModel =
+            process.env.ML_MODEL_VERSION || "2.0";
+
+        const mlContext = problem
+            ? {
+                title: problem.title || "",
+                description: problem.description || "",
+                categories: problem.categories || [],
+                tags: problem.tags || []
+            }
+            : "";
 
         try {
 
-            mlPrediction =
-                await predictEfficiency(features);
+            if (requestedModel === "1.0") {
 
-            console.log(
-                "ML prediction:",
-                mlPrediction
-            );
+                features = extractNamedFeaturesV1(
+                    code,
+                    problemContext
+                );
+
+                mlPrediction = await predictEfficiency(
+                    features,
+                    "1.0"
+                );
+
+            } else {
+
+                features = extractNamedFeaturesV5(
+                    code,
+                    mlContext
+                );
+
+                mlPrediction = await predictEfficiency(
+                    features,
+                    "2.0"
+                );
+            }
 
         } catch (mlError) {
 
             console.error(
-                "ML prediction error:",
-                mlError
+                "Primary ML prediction failed:",
+                mlError.message
             );
 
+            if (requestedModel !== "1.0") {
+
+                try {
+
+                    console.log("Falling back to ML V1...");
+
+                    features = extractNamedFeaturesV1(
+                        code,
+                        problemContext
+                    );
+
+                    mlPrediction = await predictEfficiency(
+                        features,
+                        "1.0"
+                    );
+
+                    mlPrediction.fallbackUsed = true;
+
+                } catch (fallbackError) {
+
+                    console.error(
+                        "V1 fallback failed:",
+                        fallbackError.message
+                    );
+
+                    mlPrediction = null;
+                }
+            }
         }
 
+        console.log(
+            "ML model:",
+            mlPrediction?.modelVersion || "Unavailable"
+        );
+
+        console.log(
+            "Features extracted:",
+            Object.keys(features).length
+        );
+
+        console.log("ML prediction:", mlPrediction);
 
         // ==================================================
+
         // ATTACH ML DATA
         // ==================================================
+
+        const hybridValidation = validateHybrid(
+            result,
+            mlPrediction
+        );
+
+        if (mlPrediction) {
+
+            mlPrediction = {
+                ...mlPrediction,
+                hybridValidation
+            };
+        }
+
+        console.log(
+            "Hybrid validation:",
+            hybridValidation.status
+        );
+
+        result.hybridValidation = hybridValidation;
 
         result.mlAnalysis =
             mlPrediction;
@@ -274,6 +351,30 @@ console.log(
 
                     mlAnalysis:
                         mlPrediction,
+
+                    problemContext: problem
+                        ? {
+                            title: problem.title,
+                            slug: problem.slug,
+                            description: problem.description,
+                            categories: problem.categories || [],
+                            tags: problem.tags || [],
+                            expectedTimeComplexity:
+                                problem.expectedTimeComplexity,
+                            expectedSpaceComplexity:
+                                problem.expectedSpaceComplexity
+                        }
+                        : null,
+
+                    staticAnalysis: {
+                        detected: result.detected,
+                        pattern: result.pattern,
+                        timeComplexity: result.timeComplexity,
+                        spaceComplexity: result.spaceComplexity,
+                        recommendation: result.recommendation,
+                        explanation: result.explanation,
+                        hybridValidation
+                    },
 
                 });
 

@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "hash-001",
+    "problem": "Intersection of Two Arrays",
+    "group": "array-intersection",
+    "approach": "Nested Loop Search",
+    "label": 1,
+    "problemContext": "Find distinct common elements in two unsorted arrays. Arrays Hashing Set.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> intersection(vector<int>& a, vector<int>& b) {\n    set<int> result;\n    for (int i = 0; i < a.size(); i++) {\n        for (int j = 0; j < b.size(); j++) {\n            if (a[i] == b[j]) result.insert(a[i]);\n        }\n    }\n    return vector<int>(result.begin(), result.end());\n}"
+  },
+  {
+    "id": "eff-001",
+    "problem": "Intersection of Two Arrays",
+    "group": "array-intersection",
+    "approach": "Hash Set",
+    "label": 0,
+    "problemContext": "Find distinct common elements in two unsorted arrays. Arrays Hashing Set.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> intersection(vector<int>& a, vector<int>& b) {\n    unordered_set<int> values(a.begin(), a.end());\n    vector<int> result;\n    for (int x : b) {\n        if (values.erase(x)) result.push_back(x);\n    }\n    return result;\n}"
+  },
+  {
+    "id": "bin-001",
+    "problem": "First Occurrence",
+    "group": "sorted-array-search",
+    "approach": "Linear Search",
+    "label": 2,
+    "problemContext": "Find the first occurrence of a target in a sorted array. Arrays Binary Search.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint firstOccurrence(vector<int>& nums, int target) {\n    for (int i = 0; i < nums.size(); i++) {\n        if (nums[i] == target) return i;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "eff-002",
+    "problem": "First Occurrence",
+    "group": "sorted-array-search",
+    "approach": "Modified Binary Search",
+    "label": 0,
+    "problemContext": "Find the first occurrence of a target in a sorted array. Arrays Binary Search.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint firstOccurrence(vector<int>& nums, int target) {\n    int left = 0, right = (int)nums.size() - 1;\n    int ans = -1;\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (nums[mid] == target) {\n            ans = mid;\n            right = mid - 1;\n        } else if (nums[mid] < target) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n    return ans;\n}"
+  },
+  {
+    "id": "dp-001",
+    "problem": "Climbing Stairs",
+    "group": "climbing-stairs",
+    "approach": "Repeated Recursive Computation",
+    "label": 5,
+    "problemContext": "Count ways to climb n stairs taking one or two steps. Dynamic Programming Memoization Recursion. 0 <= n <= 45.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint climbStairs(int n) {\n    if (n <= 1) return 1;\n    return climbStairs(n - 1) + climbStairs(n - 2);\n}"
+  },
+  {
+    "id": "eff-003",
+    "problem": "Climbing Stairs",
+    "group": "climbing-stairs",
+    "approach": "Space Optimized Dynamic Programming",
+    "label": 0,
+    "problemContext": "Count ways to climb n stairs taking one or two steps. Dynamic Programming Memoization Recursion. 0 <= n <= 45.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint climbStairs(int n) {\n    if (n <= 1) return 1;\n    int prev = 1, curr = 1;\n    for (int i = 2; i <= n; i++) {\n        int next = prev + curr;\n        prev = curr;\n        curr = next;\n    }\n    return curr;\n}"
+  },
+  {
+    "id": "window-001",
+    "problem": "Maximum Sum Subarray of Size K",
+    "group": "subarray-window",
+    "approach": "Repeated Window Summation",
+    "label": 6,
+    "problemContext": "Find the maximum sum of a contiguous subarray of size k. Arrays Sliding Window. Assume 1 <= k <= array size.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long maxSum(vector<int>& nums, int k) {\n    long long best = LLONG_MIN;\n    for (int i = 0; i <= (int)nums.size() - k; i++) {\n        long long sum = 0;\n        for (int j = i; j < i + k; j++) {\n            sum += nums[j];\n        }\n        best = max(best, sum);\n    }\n    return best;\n}"
+  },
+  {
+    "id": "eff-004",
+    "problem": "Maximum Sum Subarray of Size K",
+    "group": "subarray-window",
+    "approach": "Sliding Window",
+    "label": 0,
+    "problemContext": "Find the maximum sum of a contiguous subarray of size k. Arrays Sliding Window. Assume 1 <= k <= array size.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long maxSum(vector<int>& nums, int k) {\n    long long windowSum = 0;\n    for (int i = 0; i < k; i++) {\n        windowSum += nums[i];\n    }\n    long long best = windowSum;\n    for (int i = k; i < nums.size(); i++) {\n        windowSum += nums[i];\n        windowSum -= nums[i - k];\n        best = max(best, windowSum);\n    }\n    return best;\n}"
+  },
+  {
+    "id": "sort-001",
+    "problem": "Sort Integer Array",
+    "group": "integer-array-sorting",
+    "approach": "Bubble Sort",
+    "label": 4,
+    "problemContext": "Sort an arbitrary integer array in ascending order. Arrays Sorting.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> sortArray(vector<int>& nums) {\n    for (int i = 0; i < nums.size(); i++) {\n        for (int j = 0; j + 1 < nums.size() - i; j++) {\n            if (nums[j] > nums[j + 1]) {\n                swap(nums[j], nums[j + 1]);\n            }\n        }\n    }\n    return nums;\n}"
+  },
+  {
+    "id": "eff-005",
+    "problem": "Sort Integer Array",
+    "group": "integer-array-sorting",
+    "approach": "Standard Comparison Sort",
+    "label": 0,
+    "problemContext": "Sort an arbitrary integer array in ascending order. Arrays Sorting.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> sortArray(vector<int>& nums) {\n    sort(nums.begin(), nums.end());\n    return nums;\n}"
+  },
+  {
+    "id": "hash-002",
+    "problem": "First Unique Character",
+    "group": "first-unique-character",
+    "approach": "Repeated Character Counting",
+    "label": 1,
+    "problemContext": "Find the first non-repeating character in a string. Strings Hashing Frequency Map.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint firstUnique(string s) {\n    for (int i = 0; i < s.size(); i++) {\n        int count = 0;\n        for (int j = 0; j < s.size(); j++) {\n            if (s[i] == s[j]) count++;\n        }\n        if (count == 1) return i;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "eff-006",
+    "problem": "First Unique Character",
+    "group": "first-unique-character",
+    "approach": "Hash Frequency Map",
+    "label": 0,
+    "problemContext": "Find the first non-repeating character in a string. Strings Hashing Frequency Map.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint firstUnique(string s) {\n    unordered_map<char, int> freq;\n\n    for (char c : s) {\n        freq[c]++;\n    }\n\n    for (int i = 0; i < s.size(); i++) {\n        if (freq[s[i]] == 1) return i;\n    }\n\n    return -1;\n}"
+  },
+  {
+    "id": "hash-003",
+    "problem": "Count Distinct Elements",
+    "group": "count-distinct",
+    "approach": "Repeated Duplicate Checking",
+    "label": 1,
+    "problemContext": "Count the number of distinct elements in an integer array. Arrays Hashing Duplicate Detection.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint countDistinct(vector<int>& nums) {\n    int count = 0;\n\n    for (int i = 0; i < nums.size(); i++) {\n        bool found = false;\n\n        for (int j = 0; j < i; j++) {\n            if (nums[i] == nums[j]) {\n                found = true;\n                break;\n            }\n        }\n\n        if (!found) count++;\n    }\n\n    return count;\n}"
+  },
+  {
+    "id": "eff-007",
+    "problem": "Count Distinct Elements",
+    "group": "count-distinct",
+    "approach": "Hash Set",
+    "label": 0,
+    "problemContext": "Count the number of distinct elements in an integer array. Arrays Hashing Duplicate Detection.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint countDistinct(vector<int>& nums) {\n    unordered_set<int> seen;\n\n    for (int x : nums) {\n        seen.insert(x);\n    }\n\n    return seen.size();\n}"
+  },
+  {
+    "id": "bin-002",
+    "problem": "Last Occurrence",
+    "group": "sorted-array-search",
+    "approach": "Sequential Search",
+    "label": 2,
+    "problemContext": "Find the last occurrence of a target in a sorted integer array. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint lastOccurrence(vector<int>& nums, int target) {\n    int ans = -1;\n\n    for (int i = 0; i < nums.size(); i++) {\n        if (nums[i] == target) {\n            ans = i;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eff-008",
+    "problem": "Last Occurrence",
+    "group": "sorted-array-search",
+    "approach": "Modified Binary Search",
+    "label": 0,
+    "problemContext": "Find the last occurrence of a target in a sorted integer array. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint lastOccurrence(vector<int>& nums, int target) {\n    int left = 0;\n    int right = (int)nums.size() - 1;\n    int ans = -1;\n\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n\n        if (nums[mid] == target) {\n            ans = mid;\n            left = mid + 1;\n        } else if (nums[mid] < target) {\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "bin-003",
+    "problem": "Integer Square Root",
+    "group": "integer-square-root",
+    "approach": "Sequential Candidate Search",
+    "label": 2,
+    "problemContext": "Find the floor of the square root of a non-negative integer. Mathematics Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint integerSqrt(int x) {\n    int ans = 0;\n\n    for (long long i = 1; i * i <= x; i++) {\n        ans = i;\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eff-009",
+    "problem": "Integer Square Root",
+    "group": "integer-square-root",
+    "approach": "Binary Search on Answer",
+    "label": 0,
+    "problemContext": "Find the floor of the square root of a non-negative integer. Mathematics Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint integerSqrt(int x) {\n    long long left = 0;\n    long long right = x;\n    int ans = 0;\n\n    while (left <= right) {\n        long long mid = left + (right - left) / 2;\n\n        if (mid * mid <= x) {\n            ans = mid;\n            left = mid + 1;\n        } else {\n            right = mid - 1;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "nested-001",
+    "problem": "Maximum Stock Profit",
+    "group": "maximum-stock-profit",
+    "approach": "Enumerate Buy and Sell Days",
+    "label": 3,
+    "problemContext": "Find maximum profit from one stock transaction. Buy before selling. Arrays Single Pass.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint maxProfit(vector<int>& prices) {\n    int best = 0;\n\n    for (int i = 0; i < prices.size(); i++) {\n        for (int j = i + 1; j < prices.size(); j++) {\n            best = max(best, prices[j] - prices[i]);\n        }\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "eff-010",
+    "problem": "Maximum Stock Profit",
+    "group": "maximum-stock-profit",
+    "approach": "Running Minimum",
+    "label": 0,
+    "problemContext": "Find maximum profit from one stock transaction. Buy before selling. Arrays Single Pass.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint maxProfit(vector<int>& prices) {\n    int minPrice = INT_MAX;\n    int best = 0;\n\n    for (int price : prices) {\n        minPrice = min(minPrice, price);\n        best = max(best, price - minPrice);\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "heap-001",
+    "problem": "Kth Largest Element",
+    "group": "order-statistic-selection",
+    "approach": "Full Array Sorting",
+    "label": 7,
+    "problemContext": "Find the kth largest element in an unsorted array using O(k) auxiliary space or less. Arrays Heap Priority Queue. Assume valid k.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint kthLargest(vector<int>& nums, int k) {\n    sort(nums.begin(), nums.end());\n    return nums[nums.size() - k];\n}"
+  },
+  {
+    "id": "eff-011",
+    "problem": "Kth Largest Element",
+    "group": "order-statistic-selection",
+    "approach": "Bounded Min Heap",
+    "label": 0,
+    "problemContext": "Find the kth largest element in an unsorted array using O(k) auxiliary space or less. Arrays Heap Priority Queue. Assume valid k.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint kthLargest(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq;\n\n    for (int x : nums) {\n        pq.push(x);\n\n        if (pq.size() > k) {\n            pq.pop();\n        }\n    }\n\n    return pq.top();\n}"
+  },
+  {
+    "id": "heap-002",
+    "problem": "Minimum Cost to Connect Ropes",
+    "group": "connect-ropes",
+    "approach": "Repeated Sorting",
+    "label": 7,
+    "problemContext": "Connect ropes with minimum total cost by repeatedly combining two smallest lengths. Heap Priority Queue Greedy. Nonnegative lengths.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long connectRopes(vector<long long> ropes) {\n    long long cost = 0;\n\n    while (ropes.size() > 1) {\n        sort(ropes.begin(), ropes.end());\n\n        long long sum = ropes[0] + ropes[1];\n        cost += sum;\n\n        ropes.erase(ropes.begin(), ropes.begin() + 2);\n        ropes.push_back(sum);\n    }\n\n    return cost;\n}"
+  },
+  {
+    "id": "eff-012",
+    "problem": "Minimum Cost to Connect Ropes",
+    "group": "connect-ropes",
+    "approach": "Min Heap",
+    "label": 0,
+    "problemContext": "Connect ropes with minimum total cost by repeatedly combining two smallest lengths. Heap Priority Queue Greedy. Nonnegative lengths.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long connectRopes(vector<long long> ropes) {\n    priority_queue<\n        long long,\n        vector<long long>,\n        greater<long long>\n    > pq(ropes.begin(), ropes.end());\n\n    long long cost = 0;\n\n    while (pq.size() > 1) {\n        long long a = pq.top();\n        pq.pop();\n\n        long long b = pq.top();\n        pq.pop();\n\n        cost += a + b;\n        pq.push(a + b);\n    }\n\n    return cost;\n}"
+  },
+  {
+    "id": "heap-003",
+    "problem": "Kth Smallest Element",
+    "group": "order-statistic-selection",
+    "approach": "Repeated Minimum Selection",
+    "label": 7,
+    "problemContext": "Find kth smallest element in an unsorted array. Arrays Heap Priority Queue. Assume valid k.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint kthSmallest(vector<int> nums, int k) {\n    int result = 0;\n\n    for (int i = 0; i < k; i++) {\n        auto it = min_element(\n            nums.begin(), nums.end()\n        );\n\n        result = *it;\n        nums.erase(it);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-013",
+    "problem": "Kth Smallest Element",
+    "group": "order-statistic-selection",
+    "approach": "Bounded Max Heap",
+    "label": 0,
+    "problemContext": "Find kth smallest element in an unsorted array. Arrays Heap Priority Queue. Assume valid k.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint kthSmallest(vector<int>& nums, int k) {\n    priority_queue<int> pq;\n\n    for (int x : nums) {\n        pq.push(x);\n\n        if (pq.size() > k) {\n            pq.pop();\n        }\n    }\n\n    return pq.top();\n}"
+  },
+  {
+    "id": "graph-001",
+    "problem": "Graph Path Exists",
+    "group": "unweighted-graph-search",
+    "approach": "Repeated Edge List Scanning",
+    "label": 8,
+    "problemContext": "Determine whether a path exists between source and destination in an undirected graph. Graph Traversal BFS DFS. Input is an edge list with valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool validPath(\n    int n,\n    vector<vector<int>>& edges,\n    int source,\n    int destination\n) {\n    vector<bool> visited(n, false);\n    queue<int> q;\n\n    q.push(source);\n    visited[source] = true;\n\n    while (!q.empty()) {\n        int node = q.front();\n        q.pop();\n\n        if (node == destination) return true;\n\n        for (auto& edge : edges) {\n            int next = -1;\n\n            if (edge[0] == node) next = edge[1];\n            else if (edge[1] == node) next = edge[0];\n\n            if (next != -1 && !visited[next]) {\n                visited[next] = true;\n                q.push(next);\n            }\n        }\n    }\n\n    return false;\n}"
+  },
+  {
+    "id": "eff-014",
+    "problem": "Graph Path Exists",
+    "group": "unweighted-graph-search",
+    "approach": "Adjacency List BFS",
+    "label": 0,
+    "problemContext": "Determine whether a path exists between source and destination in an undirected graph. Graph Traversal BFS DFS. Input is an edge list with valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool validPath(\n    int n,\n    vector<vector<int>>& edges,\n    int source,\n    int destination\n) {\n    vector<vector<int>> adj(n);\n\n    for (auto& edge : edges) {\n        adj[edge[0]].push_back(edge[1]);\n        adj[edge[1]].push_back(edge[0]);\n    }\n\n    vector<bool> visited(n, false);\n    queue<int> q;\n\n    q.push(source);\n    visited[source] = true;\n\n    while (!q.empty()) {\n        int node = q.front();\n        q.pop();\n\n        if (node == destination) return true;\n\n        for (int next : adj[node]) {\n            if (!visited[next]) {\n                visited[next] = true;\n                q.push(next);\n            }\n        }\n    }\n\n    return false;\n}"
+  },
+  {
+    "id": "graph-002",
+    "problem": "Unweighted Shortest Path",
+    "group": "unweighted-graph-search",
+    "approach": "Repeated Distance Relaxation",
+    "label": 8,
+    "problemContext": "Find shortest path distances from a source in an unweighted undirected graph. Graph Traversal BFS. Valid vertices. Return -1 for unreachable vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> shortestPath(\n    int n,\n    vector<vector<int>>& edges,\n    int source\n) {\n    vector<int> dist(n, INT_MAX);\n    dist[source] = 0;\n\n    for (int i = 0; i < n - 1; i++) {\n        for (auto& edge : edges) {\n            int u = edge[0];\n            int v = edge[1];\n\n            if (dist[u] != INT_MAX) {\n                dist[v] = min(dist[v], dist[u] + 1);\n            }\n\n            if (dist[v] != INT_MAX) {\n                dist[u] = min(dist[u], dist[v] + 1);\n            }\n        }\n    }\n\n    for (int& d : dist) {\n        if (d == INT_MAX) d = -1;\n    }\n\n    return dist;\n}"
+  },
+  {
+    "id": "eff-015",
+    "problem": "Unweighted Shortest Path",
+    "group": "unweighted-graph-search",
+    "approach": "Breadth First Search",
+    "label": 0,
+    "problemContext": "Find shortest path distances from a source in an unweighted undirected graph. Graph Traversal BFS. Valid vertices. Return -1 for unreachable vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> shortestPath(\n    int n,\n    vector<vector<int>>& edges,\n    int source\n) {\n    vector<vector<int>> adj(n);\n\n    for (auto& edge : edges) {\n        adj[edge[0]].push_back(edge[1]);\n        adj[edge[1]].push_back(edge[0]);\n    }\n\n    vector<int> dist(n, -1);\n    queue<int> q;\n\n    dist[source] = 0;\n    q.push(source);\n\n    while (!q.empty()) {\n        int node = q.front();\n        q.pop();\n\n        for (int next : adj[node]) {\n            if (dist[next] == -1) {\n                dist[next] = dist[node] + 1;\n                q.push(next);\n            }\n        }\n    }\n\n    return dist;\n}"
+  },
+  {
+    "id": "backtrack-001",
+    "problem": "Generate Parentheses",
+    "group": "generate-parentheses",
+    "approach": "Exhaustive Generation and Validation",
+    "label": 9,
+    "problemContext": "Generate all valid combinations of n pairs of parentheses. Strings Backtracking Recursion.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool isValid(string s) {\n    int balance = 0;\n\n    for (char c : s) {\n        balance += (c == '(' ? 1 : -1);\n        if (balance < 0) return false;\n    }\n\n    return balance == 0;\n}\n\nvoid generate(\n    string current,\n    int n,\n    vector<string>& result\n) {\n    if (current.size() == 2 * n) {\n        if (isValid(current)) {\n            result.push_back(current);\n        }\n        return;\n    }\n\n    generate(current + \"(\", n, result);\n    generate(current + \")\", n, result);\n}\n\nvector<string> generateParenthesis(int n) {\n    vector<string> result;\n    generate(\"\", n, result);\n    return result;\n}"
+  },
+  {
+    "id": "eff-016",
+    "problem": "Generate Parentheses",
+    "group": "generate-parentheses",
+    "approach": "Pruned Backtracking",
+    "label": 0,
+    "problemContext": "Generate all valid combinations of n pairs of parentheses. Strings Backtracking Recursion.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid backtrack(\n    string& current,\n    int open,\n    int close,\n    int n,\n    vector<string>& result\n) {\n    if (current.size() == 2 * n) {\n        result.push_back(current);\n        return;\n    }\n\n    if (open < n) {\n        current.push_back('(');\n        backtrack(current, open + 1, close, n, result);\n        current.pop_back();\n    }\n\n    if (close < open) {\n        current.push_back(')');\n        backtrack(current, open, close + 1, n, result);\n        current.pop_back();\n    }\n}\n\nvector<string> generateParenthesis(int n) {\n    vector<string> result;\n    string current;\n\n    backtrack(current, 0, 0, n, result);\n\n    return result;\n}"
+  },
+  {
+    "id": "backtrack-002",
+    "problem": "Generate Combinations",
+    "group": "generate-combinations",
+    "approach": "Exhaustive Subset Generation",
+    "label": 9,
+    "problemContext": "Generate all combinations of k distinct numbers selected from 1 to n. Backtracking Recursion. Assume 0 <= k <= n.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid generate(\n    int index,\n    int n,\n    int k,\n    vector<int>& current,\n    vector<vector<int>>& result\n) {\n    if (index > n) {\n        if (current.size() == k) {\n            result.push_back(current);\n        }\n        return;\n    }\n\n    current.push_back(index);\n    generate(index + 1, n, k, current, result);\n    current.pop_back();\n\n    generate(index + 1, n, k, current, result);\n}\n\nvector<vector<int>> combine(int n, int k) {\n    vector<vector<int>> result;\n    vector<int> current;\n\n    generate(1, n, k, current, result);\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-017",
+    "problem": "Generate Combinations",
+    "group": "generate-combinations",
+    "approach": "Pruned Combination Backtracking",
+    "label": 0,
+    "problemContext": "Generate all combinations of k distinct numbers selected from 1 to n. Backtracking Recursion. Assume 0 <= k <= n.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid backtrack(\n    int start,\n    int n,\n    int k,\n    vector<int>& current,\n    vector<vector<int>>& result\n) {\n    if (current.size() == k) {\n        result.push_back(current);\n        return;\n    }\n\n    int remaining = k - (int)current.size();\n\n    for (int i = start; i <= n - remaining + 1; i++) {\n        current.push_back(i);\n        backtrack(i + 1, n, k, current, result);\n        current.pop_back();\n    }\n}\n\nvector<vector<int>> combine(int n, int k) {\n    vector<vector<int>> result;\n    vector<int> current;\n\n    backtrack(1, n, k, current, result);\n\n    return result;\n}"
+  },
+  {
+    "id": "nested-002",
+    "problem": "Product Except Self",
+    "group": "product-except-self",
+    "approach": "Repeated Product Calculation",
+    "label": 3,
+    "problemContext": "Return product of all elements except the current element without division. Arrays Prefix Product. Assume products fit in int.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> productExceptSelf(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> result(n, 1);\n\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (i != j) result[i] *= nums[j];\n        }\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-018",
+    "problem": "Product Except Self",
+    "group": "product-except-self",
+    "approach": "Prefix and Suffix Products",
+    "label": 0,
+    "problemContext": "Return product of all elements except the current element without division. Arrays Prefix Product. Assume products fit in int.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> productExceptSelf(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> result(n, 1);\n\n    int prefix = 1;\n    for (int i = 0; i < n; i++) {\n        result[i] = prefix;\n        prefix *= nums[i];\n    }\n\n    int suffix = 1;\n    for (int i = n - 1; i >= 0; i--) {\n        result[i] *= suffix;\n        suffix *= nums[i];\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "nested-003",
+    "problem": "Running Sum",
+    "group": "running-sum",
+    "approach": "Repeated Prefix Calculation",
+    "label": 3,
+    "problemContext": "Calculate running prefix sums of an integer array. Arrays Prefix Sum.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> runningSum(vector<int>& nums) {\n    vector<long long> result(nums.size(), 0);\n\n    for (int i = 0; i < nums.size(); i++) {\n        for (int j = 0; j <= i; j++) {\n            result[i] += nums[j];\n        }\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-019",
+    "problem": "Running Sum",
+    "group": "running-sum",
+    "approach": "Single Pass Prefix Sum",
+    "label": 0,
+    "problemContext": "Calculate running prefix sums of an integer array. Arrays Prefix Sum.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> runningSum(vector<int>& nums) {\n    vector<long long> result;\n    long long sum = 0;\n\n    for (int x : nums) {\n        sum += x;\n        result.push_back(sum);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "sort-002",
+    "problem": "Sort Colors",
+    "group": "sort-colors",
+    "approach": "Comparison Sorting",
+    "label": 4,
+    "problemContext": "Sort an array containing only 0, 1 and 2 in ascending order. Arrays Sorting.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid sortColors(vector<int>& nums) {\n    sort(nums.begin(), nums.end());\n}"
+  },
+  {
+    "id": "eff-020",
+    "problem": "Sort Colors",
+    "group": "sort-colors",
+    "approach": "Counting Based Sorting",
+    "label": 0,
+    "problemContext": "Sort an array containing only 0, 1 and 2 in ascending order. Arrays Sorting.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid sortColors(vector<int>& nums) {\n    int count[3] = {0, 0, 0};\n\n    for (int x : nums) {\n        count[x]++;\n    }\n\n    int index = 0;\n\n    for (int color = 0; color < 3; color++) {\n        while (count[color] > 0) {\n            nums[index++] = color;\n            count[color]--;\n        }\n    }\n}"
+  },
+  {
+    "id": "sort-003",
+    "problem": "Maximum Element",
+    "group": "array-extrema",
+    "approach": "Sort Entire Array",
+    "label": 4,
+    "problemContext": "Find the maximum element in a nonempty unsorted integer array. Arrays.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint findMaximum(vector<int>& nums) {\n    sort(nums.begin(), nums.end());\n    return nums.back();\n}"
+  },
+  {
+    "id": "eff-021",
+    "problem": "Maximum Element",
+    "group": "array-extrema",
+    "approach": "Single Pass Maximum",
+    "label": 0,
+    "problemContext": "Find the maximum element in a nonempty unsorted integer array. Arrays.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint findMaximum(vector<int>& nums) {\n    int result = nums[0];\n\n    for (int x : nums) {\n        result = max(result, x);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "dp-002",
+    "problem": "House Robber",
+    "group": "house-robber",
+    "approach": "Exhaustive Recursive Decisions",
+    "label": 5,
+    "problemContext": "Find maximum sum of nonadjacent nonnegative house values. Dynamic Programming Memoization.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long robHelper(vector<int>& nums, int i) {\n    if (i >= nums.size()) return 0;\n\n    return max(\n        nums[i] + robHelper(nums, i + 2),\n        robHelper(nums, i + 1)\n    );\n}\n\nlong long rob(vector<int>& nums) {\n    return robHelper(nums, 0);\n}"
+  },
+  {
+    "id": "eff-022",
+    "problem": "House Robber",
+    "group": "house-robber",
+    "approach": "Space Optimized Dynamic Programming",
+    "label": 0,
+    "problemContext": "Find maximum sum of nonadjacent nonnegative house values. Dynamic Programming Memoization.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long rob(vector<int>& nums) {\n    long long prev1 = 0;\n    long long prev2 = 0;\n\n    for (int x : nums) {\n        long long current = max(prev1, prev2 + x);\n        prev2 = prev1;\n        prev1 = current;\n    }\n\n    return prev1;\n}"
+  },
+  {
+    "id": "dp-003",
+    "problem": "Longest Common Subsequence",
+    "group": "two-dimensional-string-dp",
+    "approach": "Repeated Recursive Subproblems",
+    "label": 5,
+    "problemContext": "Find the length of the longest common subsequence of two strings. Strings Dynamic Programming Memoization.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint lcsHelper(string& a, string& b, int i, int j) {\n    if (i == a.size() || j == b.size()) {\n        return 0;\n    }\n\n    if (a[i] == b[j]) {\n        return 1 + lcsHelper(a, b, i + 1, j + 1);\n    }\n\n    return max(\n        lcsHelper(a, b, i + 1, j),\n        lcsHelper(a, b, i, j + 1)\n    );\n}\n\nint longestCommonSubsequence(string a, string b) {\n    return lcsHelper(a, b, 0, 0);\n}"
+  },
+  {
+    "id": "eff-023",
+    "problem": "Longest Common Subsequence",
+    "group": "two-dimensional-string-dp",
+    "approach": "Bottom Up Dynamic Programming",
+    "label": 0,
+    "problemContext": "Find the length of the longest common subsequence of two strings. Strings Dynamic Programming Memoization.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint longestCommonSubsequence(string a, string b) {\n    int m = a.size();\n    int n = b.size();\n\n    vector<vector<int>> dp(\n        m + 1, vector<int>(n + 1, 0)\n    );\n\n    for (int i = 1; i <= m; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (a[i - 1] == b[j - 1]) {\n                dp[i][j] = 1 + dp[i - 1][j - 1];\n            } else {\n                dp[i][j] = max(\n                    dp[i - 1][j], dp[i][j - 1]\n                );\n            }\n        }\n    }\n\n    return dp[m][n];\n}"
+  },
+  {
+    "id": "window-002",
+    "problem": "Minimum Size Subarray Sum",
+    "group": "subarray-window",
+    "approach": "Repeated Subarray Enumeration",
+    "label": 6,
+    "problemContext": "Find minimum length of a contiguous subarray whose sum is at least a positive target. Positive integers. Arrays Sliding Window.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint minSubArrayLen(int target, vector<int>& nums) {\n    int n = nums.size();\n    int best = n + 1;\n\n    for (int i = 0; i < n; i++) {\n        long long sum = 0;\n\n        for (int j = i; j < n; j++) {\n            sum += nums[j];\n\n            if (sum >= target) {\n                best = min(best, j - i + 1);\n                break;\n            }\n        }\n    }\n\n    return best == n + 1 ? 0 : best;\n}"
+  },
+  {
+    "id": "eff-024",
+    "problem": "Minimum Size Subarray Sum",
+    "group": "subarray-window",
+    "approach": "Variable Sliding Window",
+    "label": 0,
+    "problemContext": "Find minimum length of a contiguous subarray whose sum is at least a positive target. Positive integers. Arrays Sliding Window.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint minSubArrayLen(int target, vector<int>& nums) {\n    int left = 0;\n    int n = nums.size();\n    int best = n + 1;\n    long long sum = 0;\n\n    for (int right = 0; right < n; right++) {\n        sum += nums[right];\n\n        while (sum >= target) {\n            best = min(best, right - left + 1);\n            sum -= nums[left++];\n        }\n    }\n\n    return best == n + 1 ? 0 : best;\n}"
+  },
+  {
+    "id": "window-003",
+    "problem": "Container With Most Water",
+    "group": "container-most-water",
+    "approach": "Exhaustive Pair Comparison",
+    "label": 6,
+    "problemContext": "Find two nonnegative vertical heights that form a container holding maximum water. Arrays Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long maxArea(vector<int>& height) {\n    long long best = 0;\n\n    for (int i = 0; i < height.size(); i++) {\n        for (int j = i + 1; j < height.size(); j++) {\n            long long area =\n                1LL * min(height[i], height[j]) * (j - i);\n\n            best = max(best, area);\n        }\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "eff-025",
+    "problem": "Container With Most Water",
+    "group": "container-most-water",
+    "approach": "Two Pointer Traversal",
+    "label": 0,
+    "problemContext": "Find two nonnegative vertical heights that form a container holding maximum water. Arrays Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long maxArea(vector<int>& height) {\n    int left = 0;\n    int right = (int)height.size() - 1;\n    long long best = 0;\n\n    while (left < right) {\n        long long area =\n            1LL * min(height[left], height[right])\n            * (right - left);\n\n        best = max(best, area);\n\n        if (height[left] < height[right]) {\n            left++;\n        } else {\n            right--;\n        }\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "hash-004",
+    "problem": "Count Pairs With Given Difference",
+    "group": "pair-difference",
+    "approach": "Brute Force Pair Comparison",
+    "label": 1,
+    "problemContext": "Count index pairs i < j such that a[j] - a[i] equals target. Arrays Hashing Frequency Map. Values are bounded.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a, int target) {\n    long long count = 0;\n\n    for (int i = 0; i < a.size(); i++) {\n        for (int j = i + 1; j < a.size(); j++) {\n            if (a[j] - a[i] == target) {\n                count++;\n            }\n        }\n    }\n\n    return count;\n}"
+  },
+  {
+    "id": "eff-026",
+    "problem": "Count Pairs With Given Difference",
+    "group": "pair-difference",
+    "approach": "Hash Map Complement Lookup",
+    "label": 0,
+    "problemContext": "Count index pairs i < j such that a[j] - a[i] equals target. Arrays Hashing Frequency Map. Values are bounded.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a, int target) {\n    unordered_map<int, int> freq;\n    long long count = 0;\n\n    for (int x : a) {\n        int complement = x - target;\n\n        if (freq.count(complement)) {\n            count += freq[complement];\n        }\n\n        freq[x]++;\n    }\n\n    return count;\n}"
+  },
+  {
+    "id": "graph-003",
+    "problem": "Count Connected Components",
+    "group": "unweighted-graph-search",
+    "approach": "DFS With Repeated Edge Scanning",
+    "label": 8,
+    "problemContext": "Count connected components in an undirected graph given an edge list. Graph Traversal DFS. Valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid dfs(int u, vector<vector<int>>& edges,\n         vector<int>& visited) {\n    visited[u] = 1;\n\n    for (auto& edge : edges) {\n        int v = -1;\n\n        if (edge[0] == u) v = edge[1];\n        else if (edge[1] == u) v = edge[0];\n\n        if (v != -1 && !visited[v]) {\n            dfs(v, edges, visited);\n        }\n    }\n}\n\nint solve(int n, vector<vector<int>>& edges) {\n    vector<int> visited(n, 0);\n    int count = 0;\n\n    for (int i = 0; i < n; i++) {\n        if (!visited[i]) {\n            dfs(i, edges, visited);\n            count++;\n        }\n    }\n\n    return count;\n}"
+  },
+  {
+    "id": "eff-027",
+    "problem": "Count Connected Components",
+    "group": "unweighted-graph-search",
+    "approach": "Adjacency List DFS",
+    "label": 0,
+    "problemContext": "Count connected components in an undirected graph given an edge list. Graph Traversal DFS. Valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid dfs(int u, vector<vector<int>>& adj,\n         vector<int>& visited) {\n    visited[u] = 1;\n\n    for (int v : adj[u]) {\n        if (!visited[v]) {\n            dfs(v, adj, visited);\n        }\n    }\n}\n\nint solve(int n, vector<vector<int>>& edges) {\n    vector<vector<int>> adj(n);\n\n    for (auto& edge : edges) {\n        adj[edge[0]].push_back(edge[1]);\n        adj[edge[1]].push_back(edge[0]);\n    }\n\n    vector<int> visited(n, 0);\n    int count = 0;\n\n    for (int i = 0; i < n; i++) {\n        if (!visited[i]) {\n            dfs(i, adj, visited);\n            count++;\n        }\n    }\n\n    return count;\n}"
+  },
+  {
+    "id": "sort-004",
+    "problem": "Target Membership",
+    "group": "unsorted-membership",
+    "approach": "Unnecessary Sorting Before Search",
+    "label": 4,
+    "problemContext": "Determine whether a target exists in an unsorted integer array for a single query. Arrays Searching.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(vector<int>& nums, int target) {\n    sort(nums.begin(), nums.end());\n\n    for (int i = 0; i < nums.size(); i++) {\n        if (nums[i] == target) {\n            return true;\n        }\n    }\n\n    return false;\n}"
+  },
+  {
+    "id": "eff-028",
+    "problem": "Target Membership",
+    "group": "unsorted-membership",
+    "approach": "Single Linear Search",
+    "label": 0,
+    "problemContext": "Determine whether a target exists in an unsorted integer array for a single query. Arrays Searching.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(vector<int>& nums, int target) {\n    for (int i = 0; i < nums.size(); i++) {\n        if (nums[i] == target) {\n            return true;\n        }\n    }\n\n    return false;\n}"
+  },
+  {
+    "id": "nested-004",
+    "problem": "Sum of Absolute Deviations",
+    "group": "absolute-deviation",
+    "approach": "Repeated Mean Computation",
+    "label": 3,
+    "problemContext": "Calculate the sum of absolute deviations from the integer mean of a nonempty array. Arrays Aggregation. Values and sums fit in long long.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& nums) {\n    long long result = 0;\n\n    for (int x : nums) {\n        const long long mean =\n            accumulate(nums.begin(), nums.end(), 0LL)\n            / static_cast<long long>(nums.size());\n\n        result += abs(x - mean);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-029",
+    "problem": "Sum of Absolute Deviations",
+    "group": "absolute-deviation",
+    "approach": "Precomputed Mean",
+    "label": 0,
+    "problemContext": "Calculate the sum of absolute deviations from the integer mean of a nonempty array. Arrays Aggregation. Values and sums fit in long long.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& nums) {\n    long long mean =\n        accumulate(nums.begin(), nums.end(), 0LL)\n        / static_cast<long long>(nums.size());\n\n    long long result = 0;\n\n    for (int x : nums) {\n        result += abs(x - mean);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "hash-005",
+    "problem": "Valid Anagram",
+    "group": "string-anagram",
+    "approach": "Repeated Character Search",
+    "label": 1,
+    "problemContext": "Determine whether two strings contain identical character frequencies. Strings Hashing Frequency Map.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(string a, string b) {\n    if (a.size() != b.size()) return false;\n    for (char c : a) {\n        size_t pos = b.find(c);\n        if (pos == string::npos) return false;\n        b.erase(pos, 1);\n    }\n    return true;\n}"
+  },
+  {
+    "id": "eff-030",
+    "problem": "Valid Anagram",
+    "group": "string-anagram",
+    "approach": "Frequency Map",
+    "label": 0,
+    "problemContext": "Determine whether two strings contain identical character frequencies. Strings Hashing Frequency Map.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(string a, string b) {\n    if (a.size() != b.size()) return false;\n    unordered_map<char, int> freq;\n    for (char c : a) freq[c]++;\n    for (char c : b) {\n        if (--freq[c] < 0) return false;\n    }\n    return true;\n}"
+  },
+  {
+    "id": "bin-004",
+    "problem": "Minimum Feasible Capacity",
+    "group": "capacity-search",
+    "approach": "Sequential Capacity Search",
+    "label": 2,
+    "problemContext": "Find minimum shipping capacity to ship a nonempty array of positive weights within d days preserving order. Binary Search on Answer. Valid d and total weight fits in int.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool feasible(vector<int>& a, int cap, int d) {\n    int days = 1, load = 0;\n    for (int x : a) {\n        if (load > cap - x) {\n            days++;\n            load = 0;\n        }\n        load += x;\n    }\n    return days <= d;\n}\nint solve(vector<int>& a, int d) {\n    int low = *max_element(a.begin(), a.end());\n    int high = accumulate(a.begin(), a.end(), 0);\n    for (int cap = low; cap < high; cap++) {\n        if (feasible(a, cap, d)) return cap;\n    }\n    return high;\n}"
+  },
+  {
+    "id": "eff-031",
+    "problem": "Minimum Feasible Capacity",
+    "group": "capacity-search",
+    "approach": "Binary Search on Answer",
+    "label": 0,
+    "problemContext": "Find minimum shipping capacity to ship a nonempty array of positive weights within d days preserving order. Binary Search on Answer. Valid d and total weight fits in int.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool feasible(vector<int>& a, int cap, int d) {\n    int days = 1, load = 0;\n    for (int x : a) {\n        if (load > cap - x) {\n            days++;\n            load = 0;\n        }\n        load += x;\n    }\n    return days <= d;\n}\nint solve(vector<int>& a, int d) {\n    int low = *max_element(a.begin(), a.end());\n    int high = accumulate(a.begin(), a.end(), 0);\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (feasible(a, mid, d)) high = mid;\n        else low = mid + 1;\n    }\n    return low;\n}"
+  },
+  {
+    "id": "nested-005",
+    "problem": "Equilibrium Index",
+    "group": "equilibrium-index",
+    "approach": "Repeated Left and Right Summation",
+    "label": 3,
+    "problemContext": "Find the first index whose left and right sums are equal. Arrays Prefix Sum. Sums fit in long long.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    for (int i = 0; i < a.size(); i++) {\n        long long left = 0, right = 0;\n        for (int j = 0; j < i; j++) left += a[j];\n        for (int j = i+1; j < a.size(); j++) right += a[j];\n        if (left == right) return i;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "eff-032",
+    "problem": "Equilibrium Index",
+    "group": "equilibrium-index",
+    "approach": "Running Prefix Sum",
+    "label": 0,
+    "problemContext": "Find the first index whose left and right sums are equal. Arrays Prefix Sum. Sums fit in long long.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    long long total = accumulate(a.begin(), a.end(), 0LL);\n    long long prefix = 0;\n    for (int i = 0; i < a.size(); i++) {\n        if (prefix == total-prefix-a[i]) return i;\n        prefix += a[i];\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "sort-005",
+    "problem": "Minimum Element",
+    "group": "array-extrema",
+    "approach": "Full Array Sorting",
+    "label": 4,
+    "problemContext": "Find the minimum element in a nonempty integer array. Arrays.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    sort(a.begin(), a.end());\n    return a.front();\n}"
+  },
+  {
+    "id": "eff-033",
+    "problem": "Minimum Element",
+    "group": "array-extrema",
+    "approach": "Single Pass Minimum",
+    "label": 0,
+    "problemContext": "Find the minimum element in a nonempty integer array. Arrays.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int answer = a[0];\n    for (int x : a) answer = min(answer, x);\n    return answer;\n}"
+  },
+  {
+    "id": "dp-004",
+    "problem": "Edit Distance",
+    "group": "two-dimensional-string-dp",
+    "approach": "Exponential Recursion",
+    "label": 5,
+    "problemContext": "Find minimum insertions, deletions and replacements to transform one string into another. Strings Dynamic Programming Memoization.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint helper(string& a, string& b, int i, int j) {\n    if (i == 0) return j;\n    if (j == 0) return i;\n    if (a[i-1] == b[j-1])\n        return helper(a,b,i-1,j-1);\n    return 1 + min({\n        helper(a,b,i-1,j),\n        helper(a,b,i,j-1),\n        helper(a,b,i-1,j-1)\n    });\n}\nint solve(string a, string b) {\n    return helper(a,b,a.size(),b.size());\n}"
+  },
+  {
+    "id": "eff-034",
+    "problem": "Edit Distance",
+    "group": "two-dimensional-string-dp",
+    "approach": "Bottom Up Dynamic Programming",
+    "label": 0,
+    "problemContext": "Find minimum insertions, deletions and replacements to transform one string into another. Strings Dynamic Programming Memoization.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(string a, string b) {\n    int m = a.size(), n = b.size();\n    vector<vector<int>> dp(m+1, vector<int>(n+1));\n    for (int i=0; i<=m; i++) dp[i][0]=i;\n    for (int j=0; j<=n; j++) dp[0][j]=j;\n    for (int i=1; i<=m; i++) {\n        for (int j=1; j<=n; j++) {\n            if (a[i-1]==b[j-1])\n                dp[i][j]=dp[i-1][j-1];\n            else\n                dp[i][j]=1+min({\n                    dp[i-1][j],\n                    dp[i][j-1],\n                    dp[i-1][j-1]\n                });\n        }\n    }\n    return dp[m][n];\n}"
+  },
+  {
+    "id": "window-004",
+    "problem": "Move Zeroes",
+    "group": "stable-array-compaction",
+    "approach": "Repeated Element Shifting",
+    "label": 6,
+    "problemContext": "Move all zeroes to the end preserving the relative order of nonzero elements. Arrays Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int> a) {\n    int end = a.size();\n    for (int i=0; i<end;) {\n        if (a[i]==0) {\n            for (int j=i; j+1<end; j++)\n                a[j]=a[j+1];\n            a[--end]=0;\n        } else {\n            i++;\n        }\n    }\n    return a;\n}"
+  },
+  {
+    "id": "eff-035",
+    "problem": "Move Zeroes",
+    "group": "stable-array-compaction",
+    "approach": "Two Pointer Compaction",
+    "label": 0,
+    "problemContext": "Move all zeroes to the end preserving the relative order of nonzero elements. Arrays Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int> a) {\n    int left=0;\n    for (int right=0; right<a.size(); right++) {\n        if (a[right]!=0) {\n            swap(a[left],a[right]);\n            left++;\n        }\n    }\n    return a;\n}"
+  },
+  {
+    "id": "heap-004",
+    "problem": "Last Stone Weight",
+    "group": "stone-smashing",
+    "approach": "Repeated Full Sorting",
+    "label": 7,
+    "problemContext": "Repeatedly remove the two heaviest stones and insert their positive weight difference until at most one remains. Positive weights. Heap Priority Queue.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int> stones) {\n    while (stones.size()>1) {\n        sort(stones.begin(),stones.end());\n        int x=stones.back();\n        stones.pop_back();\n        int y=stones.back();\n        stones.pop_back();\n        if (x!=y) stones.push_back(x-y);\n    }\n    return stones.empty()?0:stones[0];\n}"
+  },
+  {
+    "id": "eff-036",
+    "problem": "Last Stone Weight",
+    "group": "stone-smashing",
+    "approach": "Max Heap",
+    "label": 0,
+    "problemContext": "Repeatedly remove the two heaviest stones and insert their positive weight difference until at most one remains. Positive weights. Heap Priority Queue.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int> stones) {\n    priority_queue<int> pq(stones.begin(),stones.end());\n    while (pq.size()>1) {\n        int x=pq.top();\n        pq.pop();\n        int y=pq.top();\n        pq.pop();\n        if (x!=y) pq.push(x-y);\n    }\n    return pq.empty()?0:pq.top();\n}"
+  },
+  {
+    "id": "graph-004",
+    "problem": "Bipartite Graph Check",
+    "group": "unweighted-graph-search",
+    "approach": "BFS With Repeated Edge Scanning",
+    "label": 8,
+    "problemContext": "Determine whether an undirected graph given as an edge list can be colored using two colors. Graph Traversal BFS. Valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(int n, vector<vector<int>>& edges) {\n    vector<int> color(n,-1);\n    for (int i=0; i<n; i++) {\n        if (color[i]!=-1) continue;\n        queue<int> q;\n        q.push(i);\n        color[i]=0;\n        while (!q.empty()) {\n            int u=q.front();\n            q.pop();\n            for (auto& e:edges) {\n                int v=-1;\n                if (e[0]==u) v=e[1];\n                else if (e[1]==u) v=e[0];\n                if (v==-1) continue;\n                if (color[v]==-1) {\n                    color[v]=1-color[u];\n                    q.push(v);\n                } else if (color[v]==color[u]) {\n                    return false;\n                }\n            }\n        }\n    }\n    return true;\n}"
+  },
+  {
+    "id": "eff-037",
+    "problem": "Bipartite Graph Check",
+    "group": "unweighted-graph-search",
+    "approach": "Adjacency List BFS",
+    "label": 0,
+    "problemContext": "Determine whether an undirected graph given as an edge list can be colored using two colors. Graph Traversal BFS. Valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(int n, vector<vector<int>>& edges) {\n    vector<vector<int>> adj(n);\n    for (auto& e:edges) {\n        adj[e[0]].push_back(e[1]);\n        adj[e[1]].push_back(e[0]);\n    }\n    vector<int> color(n,-1);\n    for (int i=0; i<n; i++) {\n        if (color[i]!=-1) continue;\n        queue<int> q;\n        q.push(i);\n        color[i]=0;\n        while (!q.empty()) {\n            int u=q.front();\n            q.pop();\n            for (int v:adj[u]) {\n                if (color[v]==-1) {\n                    color[v]=1-color[u];\n                    q.push(v);\n                } else if (color[v]==color[u]) {\n                    return false;\n                }\n            }\n        }\n    }\n    return true;\n}"
+  },
+  {
+    "id": "backtrack-003",
+    "problem": "N Queens Count",
+    "group": "n-queens",
+    "approach": "Exhaustive Placement With Late Validation",
+    "label": 9,
+    "problemContext": "Count valid arrangements of n queens on an n by n chessboard. Backtracking Recursion. Assume 1 <= n <= 12.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid helper(int row,int n,vector<int>& cols,int& count) {\n    if (row==n) {\n        for (int i=0; i<n; i++) {\n            for (int j=i+1; j<n; j++) {\n                if (cols[i]==cols[j] ||\n                    abs(cols[i]-cols[j])==j-i)\n                    return;\n            }\n        }\n        count++;\n        return;\n    }\n    for (int c=0; c<n; c++) {\n        cols.push_back(c);\n        helper(row+1,n,cols,count);\n        cols.pop_back();\n    }\n}\nint solve(int n) {\n    vector<int> cols;\n    int count=0;\n    helper(0,n,cols,count);\n    return count;\n}"
+  },
+  {
+    "id": "eff-038",
+    "problem": "N Queens Count",
+    "group": "n-queens",
+    "approach": "Pruned Backtracking",
+    "label": 0,
+    "problemContext": "Count valid arrangements of n queens on an n by n chessboard. Backtracking Recursion. Assume 1 <= n <= 12.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvoid helper(int row,int n,vector<int>& cols,\n            vector<int>& diag1,vector<int>& diag2,int& count) {\n    if (row==n) {\n        count++;\n        return;\n    }\n    for (int c=0; c<n; c++) {\n        int d1=row+c;\n        int d2=row-c+n-1;\n        if (cols[c] || diag1[d1] || diag2[d2]) continue;\n        cols[c]=diag1[d1]=diag2[d2]=1;\n        helper(row+1,n,cols,diag1,diag2,count);\n        cols[c]=diag1[d1]=diag2[d2]=0;\n    }\n}\nint solve(int n) {\n    vector<int> cols(n,0);\n    vector<int> diag1(2*n-1,0);\n    vector<int> diag2(2*n-1,0);\n    int count=0;\n    helper(0,n,cols,diag1,diag2,count);\n    return count;\n}"
+  },
+  {
+    "id": "graph-005",
+    "problem": "Weighted Shortest Path",
+    "group": "weighted-shortest-path",
+    "approach": "Repeated Edge Relaxation",
+    "label": 8,
+    "problemContext": "Find shortest path distances from a source in a directed graph with nonnegative edge weights. Graph Shortest Path Dijkstra. Valid vertices and distances below 1e18. Return -1 for unreachable vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> solve(\n    int n, vector<vector<int>>& edges, int src\n) {\n    const long long INF = 1000000000000000000LL;\n    vector<long long> dist(n, INF);\n    dist[src] = 0;\n\n    for (int i = 0; i < n-1; i++) {\n        bool changed = false;\n\n        for (auto& e : edges) {\n            int u = e[0], v = e[1], w = e[2];\n\n            if (dist[u] != INF &&\n                dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                changed = true;\n            }\n        }\n\n        if (!changed) break;\n    }\n\n    for (long long& x : dist)\n        if (x == INF) x = -1;\n\n    return dist;\n}"
+  },
+  {
+    "id": "eff-039",
+    "problem": "Weighted Shortest Path",
+    "group": "weighted-shortest-path",
+    "approach": "Dijkstra With Min Heap",
+    "label": 0,
+    "problemContext": "Find shortest path distances from a source in a directed graph with nonnegative edge weights. Graph Shortest Path Dijkstra. Valid vertices and distances below 1e18. Return -1 for unreachable vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<long long> solve(\n    int n, vector<vector<int>>& edges, int src\n) {\n    const long long INF = 1000000000000000000LL;\n\n    vector<vector<pair<int,int>>> adj(n);\n\n    for (auto& e : edges)\n        adj[e[0]].push_back({e[1], e[2]});\n\n    vector<long long> dist(n, INF);\n\n    typedef pair<long long,int> State;\n\n    priority_queue<\n        State, vector<State>, greater<State>\n    > pq;\n\n    dist[src] = 0;\n    pq.push({0, src});\n\n    while (!pq.empty()) {\n        State cur = pq.top();\n        pq.pop();\n\n        long long d = cur.first;\n        int u = cur.second;\n\n        if (d != dist[u]) continue;\n\n        for (auto& e : adj[u]) {\n            int v = e.first;\n            int w = e.second;\n\n            if (d + w < dist[v]) {\n                dist[v] = d + w;\n                pq.push({dist[v], v});\n            }\n        }\n    }\n\n    for (long long& x : dist)\n        if (x == INF) x = -1;\n\n    return dist;\n}"
+  },
+  {
+    "id": "graph-006",
+    "problem": "Course Schedule Feasibility",
+    "group": "topological-sorting",
+    "approach": "Repeated Prerequisite Scanning",
+    "label": 8,
+    "problemContext": "Determine whether all courses can be completed given directed prerequisite edges from prerequisite to dependent course. Graph Topological Sorting. Valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(int n, vector<vector<int>>& edges) {\n    vector<int> done(n, 0);\n\n    for (int step = 0; step < n; step++) {\n        int selected = -1;\n\n        for (int v = 0; v < n; v++) {\n            if (done[v]) continue;\n\n            bool ready = true;\n\n            for (auto& e : edges) {\n                if (e[1] == v && !done[e[0]]) {\n                    ready = false;\n                    break;\n                }\n            }\n\n            if (ready) {\n                selected = v;\n                break;\n            }\n        }\n\n        if (selected == -1) return false;\n        done[selected] = 1;\n    }\n\n    return true;\n}"
+  },
+  {
+    "id": "eff-040",
+    "problem": "Course Schedule Feasibility",
+    "group": "topological-sorting",
+    "approach": "Kahn Topological Sorting",
+    "label": 0,
+    "problemContext": "Determine whether all courses can be completed given directed prerequisite edges from prerequisite to dependent course. Graph Topological Sorting. Valid vertices.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(int n, vector<vector<int>>& edges) {\n    vector<vector<int>> adj(n);\n    vector<int> indegree(n, 0);\n\n    for (auto& e : edges) {\n        adj[e[0]].push_back(e[1]);\n        indegree[e[1]]++;\n    }\n\n    queue<int> q;\n\n    for (int i = 0; i < n; i++)\n        if (indegree[i] == 0) q.push(i);\n\n    int completed = 0;\n\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n\n        completed++;\n\n        for (int v : adj[u]) {\n            if (--indegree[v] == 0)\n                q.push(v);\n        }\n    }\n\n    return completed == n;\n}"
+  },
+  {
+    "id": "graph-007",
+    "problem": "First Redundant Connection",
+    "group": "union-find-graph",
+    "approach": "Repeated DFS Connectivity Check",
+    "label": 8,
+    "problemContext": "Process undirected edges in order and return the first edge whose endpoints are already connected. Return an empty vector if none exists. Graph Disjoint Set Union. Vertices from 0 to n-1.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool dfs(int u, int target,\n         vector<vector<int>>& adj,\n         vector<int>& visited) {\n    if (u == target) return true;\n\n    visited[u] = 1;\n\n    for (int v : adj[u]) {\n        if (!visited[v] &&\n            dfs(v, target, adj, visited))\n            return true;\n    }\n\n    return false;\n}\n\nvector<int> solve(\n    int n, vector<vector<int>>& edges\n) {\n    vector<vector<int>> adj(n);\n\n    for (auto& e : edges) {\n        int u = e[0], v = e[1];\n        vector<int> visited(n, 0);\n\n        if (dfs(u, v, adj, visited))\n            return e;\n\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n\n    return {};\n}"
+  },
+  {
+    "id": "eff-041",
+    "problem": "First Redundant Connection",
+    "group": "union-find-graph",
+    "approach": "Union Find With Path Compression",
+    "label": 0,
+    "problemContext": "Process undirected edges in order and return the first edge whose endpoints are already connected. Return an empty vector if none exists. Graph Disjoint Set Union. Vertices from 0 to n-1.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint findRoot(int x, vector<int>& parent) {\n    if (parent[x] != x)\n        parent[x] = findRoot(parent[x], parent);\n\n    return parent[x];\n}\n\nvector<int> solve(\n    int n, vector<vector<int>>& edges\n) {\n    vector<int> parent(n), sz(n, 1);\n    iota(parent.begin(), parent.end(), 0);\n\n    for (auto& e : edges) {\n        int u = findRoot(e[0], parent);\n        int v = findRoot(e[1], parent);\n\n        if (u == v) return e;\n\n        if (sz[u] < sz[v]) swap(u, v);\n\n        parent[v] = u;\n        sz[u] += sz[v];\n    }\n\n    return {};\n}"
+  },
+  {
+    "id": "graph-008",
+    "problem": "Minimum Spanning Tree Cost",
+    "group": "union-find-graph",
+    "approach": "Kruskal With Component Relabeling",
+    "label": 8,
+    "problemContext": "Find the minimum spanning tree cost of a connected undirected weighted graph with n >= 1. Graph Minimum Spanning Tree Kruskal Disjoint Set Union. Valid vertices and total cost fits in long long.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(\n    int n, vector<vector<int>> edges\n) {\n    sort(edges.begin(), edges.end(),\n        [](const vector<int>& a,\n           const vector<int>& b) {\n            return a[2] < b[2];\n        });\n\n    vector<int> component(n);\n    iota(component.begin(), component.end(), 0);\n\n    long long cost = 0;\n    int used = 0;\n\n    for (auto& e : edges) {\n        int a = component[e[0]];\n        int b = component[e[1]];\n\n        if (a == b) continue;\n\n        for (int i = 0; i < n; i++) {\n            if (component[i] == b)\n                component[i] = a;\n        }\n\n        cost += e[2];\n\n        if (++used == n-1) break;\n    }\n\n    return cost;\n}"
+  },
+  {
+    "id": "eff-042",
+    "problem": "Minimum Spanning Tree Cost",
+    "group": "union-find-graph",
+    "approach": "Kruskal With Union Find",
+    "label": 0,
+    "problemContext": "Find the minimum spanning tree cost of a connected undirected weighted graph with n >= 1. Graph Minimum Spanning Tree Kruskal Disjoint Set Union. Valid vertices and total cost fits in long long.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint findRoot(int x, vector<int>& parent) {\n    if (parent[x] != x)\n        parent[x] = findRoot(parent[x], parent);\n\n    return parent[x];\n}\n\nlong long solve(\n    int n, vector<vector<int>> edges\n) {\n    sort(edges.begin(), edges.end(),\n        [](const vector<int>& a,\n           const vector<int>& b) {\n            return a[2] < b[2];\n        });\n\n    vector<int> parent(n), sz(n, 1);\n    iota(parent.begin(), parent.end(), 0);\n\n    long long cost = 0;\n    int used = 0;\n\n    for (auto& e : edges) {\n        int u = findRoot(e[0], parent);\n        int v = findRoot(e[1], parent);\n\n        if (u == v) continue;\n\n        if (sz[u] < sz[v]) swap(u, v);\n\n        parent[v] = u;\n        sz[u] += sz[v];\n\n        cost += e[2];\n\n        if (++used == n-1) break;\n    }\n\n    return cost;\n}"
+  },
+  {
+    "id": "bin-005",
+    "problem": "Find Peak Element",
+    "group": "peak-element",
+    "approach": "Sequential Peak Search",
+    "label": 2,
+    "problemContext": "Find any peak index in a nonempty array with unequal adjacent elements. Outside boundaries are negative infinity. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        if ((i == 0 || a[i] > a[i-1]) &&\n            (i == n-1 || a[i] > a[i+1]))\n            return i;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "eff-043",
+    "problem": "Find Peak Element",
+    "group": "peak-element",
+    "approach": "Binary Search on Slope",
+    "label": 0,
+    "problemContext": "Find any peak index in a nonempty array with unequal adjacent elements. Outside boundaries are negative infinity. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int left = 0, right = a.size()-1;\n    while (left < right) {\n        int mid = left + (right-left)/2;\n        if (a[mid] < a[mid+1])\n            left = mid+1;\n        else\n            right = mid;\n    }\n    return left;\n}"
+  },
+  {
+    "id": "bin-006",
+    "problem": "Search Rotated Sorted Array",
+    "group": "sorted-array-search",
+    "approach": "Linear Search",
+    "label": 2,
+    "problemContext": "Find target index or return -1 in a rotated ascending array of distinct integers. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a, int target) {\n    for (int i = 0; i < (int)a.size(); i++) {\n        if (a[i] == target) return i;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "eff-044",
+    "problem": "Search Rotated Sorted Array",
+    "group": "sorted-array-search",
+    "approach": "Modified Binary Search",
+    "label": 0,
+    "problemContext": "Find target index or return -1 in a rotated ascending array of distinct integers. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a, int target) {\n    int left = 0, right = (int)a.size()-1;\n    while (left <= right) {\n        int mid = left + (right-left)/2;\n        if (a[mid] == target) return mid;\n        if (a[left] <= a[mid]) {\n            if (a[left] <= target && target < a[mid])\n                right = mid-1;\n            else\n                left = mid+1;\n        } else {\n            if (a[mid] < target && target <= a[right])\n                left = mid+1;\n            else\n                right = mid-1;\n        }\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "bin-007",
+    "problem": "Search Sorted Matrix",
+    "group": "sorted-matrix-search",
+    "approach": "Full Matrix Scan",
+    "label": 2,
+    "problemContext": "Search a nonempty rectangular matrix sorted in row-major order. Total element count fits int. Arrays Matrix Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(vector<vector<int>>& a, int target) {\n    for (int i = 0; i < (int)a.size(); i++) {\n        for (int j = 0; j < (int)a[i].size(); j++) {\n            if (a[i][j] == target) return true;\n        }\n    }\n    return false;\n}"
+  },
+  {
+    "id": "eff-045",
+    "problem": "Search Sorted Matrix",
+    "group": "sorted-matrix-search",
+    "approach": "Flattened Binary Search",
+    "label": 0,
+    "problemContext": "Search a nonempty rectangular matrix sorted in row-major order. Total element count fits int. Arrays Matrix Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(vector<vector<int>>& a, int target) {\n    int cols = a[0].size();\n    int left = 0, right = a.size()*cols-1;\n    while (left <= right) {\n        int mid = left + (right-left)/2;\n        int value = a[mid/cols][mid%cols];\n        if (value == target) return true;\n        if (value < target)\n            left = mid+1;\n        else\n            right = mid-1;\n    }\n    return false;\n}"
+  },
+  {
+    "id": "bin-008",
+    "problem": "Missing Number in Sorted Array",
+    "group": "sorted-missing-number",
+    "approach": "Sequential Index Comparison",
+    "label": 2,
+    "problemContext": "An ascending array of n distinct integers from 0 through n contains exactly one missing number. Return the missing value. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    for (int i = 0; i < (int)a.size(); i++) {\n        if (a[i] != i) return i;\n    }\n    return a.size();\n}"
+  },
+  {
+    "id": "eff-046",
+    "problem": "Missing Number in Sorted Array",
+    "group": "sorted-missing-number",
+    "approach": "Binary Search on Index",
+    "label": 0,
+    "problemContext": "An ascending array of n distinct integers from 0 through n contains exactly one missing number. Return the missing value. Arrays Binary Search.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int left = 0, right = a.size();\n    while (left < right) {\n        int mid = left + (right-left)/2;\n        if (a[mid] == mid)\n            left = mid+1;\n        else\n            right = mid;\n    }\n    return left;\n}"
+  },
+  {
+    "id": "bin-009",
+    "problem": "Minimum Processing Speed",
+    "group": "capacity-search",
+    "approach": "Sequential Speed Enumeration",
+    "label": 2,
+    "problemContext": "Find minimum integer processing speed to finish positive workloads within h hours. Each workload requires ceil(workload/speed) hours. Nonempty workloads, h at least workload count. Binary Search on Answer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool feasible(vector<int>& a, int speed, int h) {\n    long long hours = 0;\n    for (int x : a)\n        hours += (x-1)/speed+1;\n    return hours <= h;\n}\n\nint solve(vector<int>& a, int h) {\n    int limit = *max_element(a.begin(), a.end());\n    for (int speed = 1; speed < limit; speed++) {\n        if (feasible(a, speed, h)) return speed;\n    }\n    return limit;\n}"
+  },
+  {
+    "id": "eff-047",
+    "problem": "Minimum Processing Speed",
+    "group": "capacity-search",
+    "approach": "Binary Search on Speed",
+    "label": 0,
+    "problemContext": "Find minimum integer processing speed to finish positive workloads within h hours. Each workload requires ceil(workload/speed) hours. Nonempty workloads, h at least workload count. Binary Search on Answer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool feasible(vector<int>& a, int speed, int h) {\n    long long hours = 0;\n    for (int x : a)\n        hours += (x-1)/speed+1;\n    return hours <= h;\n}\n\nint solve(vector<int>& a, int h) {\n    int left = 1;\n    int right = *max_element(a.begin(), a.end());\n    while (left < right) {\n        int mid = left + (right-left)/2;\n        if (feasible(a, mid, h))\n            right = mid;\n        else\n            left = mid+1;\n    }\n    return left;\n}"
+  },
+  {
+    "id": "bin-010",
+    "problem": "Maximum Equal Allocation",
+    "group": "capacity-search",
+    "approach": "Sequential Portion Enumeration",
+    "label": 2,
+    "problemContext": "Given positive pile sizes, split piles into equal-sized portions for k recipients. Portions cannot combine different piles. Return maximum feasible portion size or zero. Nonempty piles, k positive. Binary Search on Answer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool feasible(vector<int>& a, int size, long long k) {\n    long long count = 0;\n    for (int x : a) {\n        count += x/size;\n        if (count >= k) return true;\n    }\n    return false;\n}\n\nint solve(vector<int>& a, long long k) {\n    int limit = *max_element(a.begin(), a.end());\n    for (int size = limit; size >= 1; size--) {\n        if (feasible(a, size, k)) return size;\n    }\n    return 0;\n}"
+  },
+  {
+    "id": "eff-048",
+    "problem": "Maximum Equal Allocation",
+    "group": "capacity-search",
+    "approach": "Binary Search on Allocation",
+    "label": 0,
+    "problemContext": "Given positive pile sizes, split piles into equal-sized portions for k recipients. Portions cannot combine different piles. Return maximum feasible portion size or zero. Nonempty piles, k positive. Binary Search on Answer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool feasible(vector<int>& a, int size, long long k) {\n    long long count = 0;\n    for (int x : a) {\n        count += x/size;\n        if (count >= k) return true;\n    }\n    return false;\n}\n\nint solve(vector<int>& a, long long k) {\n    int left = 1;\n    int right = *max_element(a.begin(), a.end());\n    int answer = 0;\n    while (left <= right) {\n        int mid = left + (right-left)/2;\n        if (feasible(a, mid, k)) {\n            answer = mid;\n            if (mid == right) break;\n            left = mid+1;\n        } else {\n            right = mid-1;\n        }\n    }\n    return answer;\n}"
+  },
+  {
+    "id": "window-005",
+    "problem": "Longest Unique Substring",
+    "group": "unique-substring",
+    "approach": "Repeated Substring Exploration",
+    "label": 6,
+    "problemContext": "Find the maximum length of a substring without repeated characters. Input contains ASCII characters. Strings Sliding Window Hashing.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(string s) {\n    int best = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        unordered_set<char> seen;\n        for (int j = i; j < (int)s.size(); j++) {\n            if (seen.count(s[j])) break;\n            seen.insert(s[j]);\n            best = max(best, j-i+1);\n        }\n    }\n    return best;\n}"
+  },
+  {
+    "id": "eff-049",
+    "problem": "Longest Unique Substring",
+    "group": "unique-substring",
+    "approach": "Variable Sliding Window",
+    "label": 0,
+    "problemContext": "Find the maximum length of a substring without repeated characters. Input contains ASCII characters. Strings Sliding Window Hashing.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(string s) {\n    unordered_map<char,int> freq;\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        freq[s[right]]++;\n        while (freq[s[right]] > 1) {\n            freq[s[left]]--;\n            left++;\n        }\n        best = max(best, right-left+1);\n    }\n    return best;\n}"
+  },
+  {
+    "id": "window-006",
+    "problem": "Maximum Consecutive Ones III",
+    "group": "subarray-window",
+    "approach": "Nested Subarray Enumeration",
+    "label": 6,
+    "problemContext": "Find longest contiguous subarray of a binary array containing at most k zeros. k is nonnegative. Arrays Sliding Window Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a, int k) {\n    int best = 0;\n    for (int i = 0; i < (int)a.size(); i++) {\n        int zeros = 0;\n        for (int j = i; j < (int)a.size(); j++) {\n            if (a[j] == 0) zeros++;\n            if (zeros > k) break;\n            best = max(best, j-i+1);\n        }\n    }\n    return best;\n}"
+  },
+  {
+    "id": "eff-050",
+    "problem": "Maximum Consecutive Ones III",
+    "group": "subarray-window",
+    "approach": "Variable Sliding Window",
+    "label": 0,
+    "problemContext": "Find longest contiguous subarray of a binary array containing at most k zeros. k is nonnegative. Arrays Sliding Window Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a, int k) {\n    int left = 0, zeros = 0, best = 0;\n    for (int right = 0; right < (int)a.size(); right++) {\n        if (a[right] == 0) zeros++;\n        while (zeros > k) {\n            if (a[left] == 0) zeros--;\n            left++;\n        }\n        best = max(best, right-left+1);\n    }\n    return best;\n}"
+  },
+  {
+    "id": "window-007",
+    "problem": "Squares of Sorted Array",
+    "group": "sorted-squares",
+    "approach": "Square and Sort",
+    "label": 6,
+    "problemContext": "Return squares of an ascending array in ascending order. Absolute values at most 10000. Arrays Sorting Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int>& a) {\n    vector<int> result;\n    for (int x : a)\n        result.push_back(x*x);\n    sort(result.begin(), result.end());\n    return result;\n}"
+  },
+  {
+    "id": "eff-051",
+    "problem": "Squares of Sorted Array",
+    "group": "sorted-squares",
+    "approach": "Opposite End Two Pointers",
+    "label": 0,
+    "problemContext": "Return squares of an ascending array in ascending order. Absolute values at most 10000. Arrays Sorting Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int>& a) {\n    int n = a.size();\n    vector<int> result(n);\n    int left = 0, right = n-1;\n    for (int pos = n-1; pos >= 0; pos--) {\n        int x = a[left]*a[left];\n        int y = a[right]*a[right];\n        if (x > y) {\n            result[pos] = x;\n            left++;\n        } else {\n            result[pos] = y;\n            right--;\n        }\n    }\n    return result;\n}"
+  },
+  {
+    "id": "window-008",
+    "problem": "Subsequence Matching",
+    "group": "subsequence-matching",
+    "approach": "Repeated Prefix Removal",
+    "label": 6,
+    "problemContext": "Determine whether string s is a subsequence of string t. Strings Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(string s, string t) {\n    while (!s.empty() && !t.empty()) {\n        if (s[0] == t[0])\n            s.erase(s.begin());\n        t.erase(t.begin());\n    }\n    return s.empty();\n}"
+  },
+  {
+    "id": "eff-052",
+    "problem": "Subsequence Matching",
+    "group": "subsequence-matching",
+    "approach": "Forward Two Pointers",
+    "label": 0,
+    "problemContext": "Determine whether string s is a subsequence of string t. Strings Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(string s, string t) {\n    int i = 0, j = 0;\n    while (i < (int)s.size() && j < (int)t.size()) {\n        if (s[i] == t[j]) i++;\n        j++;\n    }\n    return i == (int)s.size();\n}"
+  },
+  {
+    "id": "window-009",
+    "problem": "Valid Palindrome",
+    "group": "palindrome-check",
+    "approach": "Repeated Character Removal",
+    "label": 6,
+    "problemContext": "Determine whether a string reads identically forward and backward. Compare all characters exactly. Strings Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(string s) {\n    while (s.size() > 1) {\n        if (s.front() != s.back())\n            return false;\n        s.erase(s.begin());\n        s.pop_back();\n    }\n    return true;\n}"
+  },
+  {
+    "id": "eff-053",
+    "problem": "Valid Palindrome",
+    "group": "palindrome-check",
+    "approach": "Opposite End Two Pointers",
+    "label": 0,
+    "problemContext": "Determine whether a string reads identically forward and backward. Compare all characters exactly. Strings Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(string s) {\n    int left = 0, right = (int)s.size()-1;\n    while (left < right) {\n        if (s[left] != s[right])\n            return false;\n        left++;\n        right--;\n    }\n    return true;\n}"
+  },
+  {
+    "id": "window-010",
+    "problem": "Minimum Difference Pair",
+    "group": "sorted-pair-difference",
+    "approach": "Exhaustive Pair Comparison",
+    "label": 6,
+    "problemContext": "Find minimum absolute difference between one element from each of two nonempty ascending arrays. Arrays Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a, vector<int>& b) {\n    long long best = LLONG_MAX;\n    for (int i = 0; i < (int)a.size(); i++) {\n        for (int j = 0; j < (int)b.size(); j++) {\n            long long diff = abs((long long)a[i]-b[j]);\n            best = min(best, diff);\n        }\n    }\n    return best;\n}"
+  },
+  {
+    "id": "eff-054",
+    "problem": "Minimum Difference Pair",
+    "group": "sorted-pair-difference",
+    "approach": "Sorted Two Pointer Traversal",
+    "label": 0,
+    "problemContext": "Find minimum absolute difference between one element from each of two nonempty ascending arrays. Arrays Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a, vector<int>& b) {\n    int i = 0, j = 0;\n    long long best = LLONG_MAX;\n    while (i < (int)a.size() && j < (int)b.size()) {\n        long long diff = abs((long long)a[i]-b[j]);\n        best = min(best, diff);\n        if (diff == 0) return 0;\n        if (a[i] < b[j])\n            i++;\n        else\n            j++;\n    }\n    return best;\n}"
+  },
+  {
+    "id": "window-011",
+    "problem": "Triplet Sum Existence",
+    "group": "triplet-sum",
+    "approach": "Triple Nested Enumeration",
+    "label": 6,
+    "problemContext": "Determine whether three distinct array indices have values summing to target. Arrays Sorting Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(vector<int> a, int target) {\n    int n = a.size();\n    for (int i = 0; i < n; i++) {\n        for (int j = i+1; j < n; j++) {\n            for (int k = j+1; k < n; k++) {\n                long long sum = (long long)a[i]+a[j]+a[k];\n                if (sum == target) return true;\n            }\n        }\n    }\n    return false;\n}"
+  },
+  {
+    "id": "eff-055",
+    "problem": "Triplet Sum Existence",
+    "group": "triplet-sum",
+    "approach": "Sorting and Two Pointers",
+    "label": 0,
+    "problemContext": "Determine whether three distinct array indices have values summing to target. Arrays Sorting Two Pointer.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool solve(vector<int> a, int target) {\n    sort(a.begin(), a.end());\n    int n = a.size();\n    for (int i = 0; i < n-2; i++) {\n        int left = i+1, right = n-1;\n        while (left < right) {\n            long long sum = (long long)a[i]+a[left]+a[right];\n            if (sum == target) return true;\n            if (sum < target)\n                left++;\n            else\n                right--;\n        }\n    }\n    return false;\n}"
+  },
+  {
+    "id": "window-012",
+    "problem": "Longest Bounded Frequency Substring",
+    "group": "unique-substring",
+    "approach": "Repeated Frequency Counting",
+    "label": 6,
+    "problemContext": "Find longest substring in which each character occurs at most k times. ASCII input and positive k. Strings Hashing Sliding Window.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(string s, int k) {\n    int best = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        unordered_map<char,int> freq;\n        for (int j = i; j < (int)s.size(); j++) {\n            freq[s[j]]++;\n            if (freq[s[j]] > k) break;\n            best = max(best, j-i+1);\n        }\n    }\n    return best;\n}"
+  },
+  {
+    "id": "eff-056",
+    "problem": "Longest Bounded Frequency Substring",
+    "group": "unique-substring",
+    "approach": "Frequency Based Sliding Window",
+    "label": 0,
+    "problemContext": "Find longest substring in which each character occurs at most k times. ASCII input and positive k. Strings Hashing Sliding Window.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(string s, int k) {\n    unordered_map<char,int> freq;\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        freq[s[right]]++;\n        while (freq[s[right]] > k) {\n            freq[s[left]]--;\n            left++;\n        }\n        best = max(best, right-left+1);\n    }\n    return best;\n}"
+  },
+  {
+    "id": "backtrack-004",
+    "problem": "Palindrome Partition Count",
+    "group": "palindrome-partitioning",
+    "approach": "Validate Complete Partitions",
+    "label": 9,
+    "problemContext": "Count partitions of a nonempty string into palindromic substrings. String length at most 20. Backtracking Recursion Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool palindrome(string s) {\n    string t = s;\n    reverse(t.begin(), t.end());\n    return s == t;\n}\n\nint explore(string& s, int pos, vector<string>& parts) {\n    if (pos == (int)s.size()) {\n        for (string p : parts) {\n            if (!palindrome(p)) return 0;\n        }\n        return 1;\n    }\n\n    int total = 0;\n    for (int end = pos; end < (int)s.size(); end++) {\n        parts.push_back(s.substr(pos, end-pos+1));\n        total += explore(s, end+1, parts);\n        parts.pop_back();\n    }\n    return total;\n}\n\nint solve(string s) {\n    vector<string> parts;\n    return explore(s, 0, parts);\n}"
+  },
+  {
+    "id": "eff-057",
+    "problem": "Palindrome Partition Count",
+    "group": "palindrome-partitioning",
+    "approach": "Early Palindrome Pruning",
+    "label": 0,
+    "problemContext": "Count partitions of a nonempty string into palindromic substrings. String length at most 20. Backtracking Recursion Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool palindrome(string& s, int left, int right) {\n    while (left < right) {\n        if (s[left++] != s[right--]) return false;\n    }\n    return true;\n}\n\nint explore(string& s, int pos) {\n    if (pos == (int)s.size()) return 1;\n\n    int total = 0;\n    for (int end = pos; end < (int)s.size(); end++) {\n        if (!palindrome(s, pos, end)) continue;\n        total += explore(s, end+1);\n    }\n    return total;\n}\n\nint solve(string s) {\n    return explore(s, 0);\n}"
+  },
+  {
+    "id": "backtrack-005",
+    "problem": "Combination Sum Count",
+    "group": "positive-subset-search",
+    "approach": "Exhaustive Subset Enumeration",
+    "label": 9,
+    "problemContext": "Count index subsets whose values sum to target. Each positive integer can be selected once. Duplicate values represent distinct indices. At most 25 elements, target nonnegative, total sum fits int. Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint explore(vector<int>& a, int i, int sum, int target) {\n    if (i == (int)a.size())\n        return sum == target;\n\n    return explore(a, i+1, sum+a[i], target)\n         + explore(a, i+1, sum, target);\n}\n\nint solve(vector<int>& a, int target) {\n    return explore(a, 0, 0, target);\n}"
+  },
+  {
+    "id": "eff-058",
+    "problem": "Combination Sum Count",
+    "group": "positive-subset-search",
+    "approach": "Target Based Pruning",
+    "label": 0,
+    "problemContext": "Count index subsets whose values sum to target. Each positive integer can be selected once. Duplicate values represent distinct indices. At most 25 elements, target nonnegative, total sum fits int. Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint explore(vector<int>& a, int start, int remaining) {\n    if (remaining == 0) return 1;\n\n    int total = 0;\n    for (int i = start; i < (int)a.size(); i++) {\n        if (a[i] > remaining) break;\n        total += explore(a, i+1, remaining-a[i]);\n    }\n    return total;\n}\n\nint solve(vector<int> a, int target) {\n    sort(a.begin(), a.end());\n    return explore(a, 0, target);\n}"
+  },
+  {
+    "id": "backtrack-006",
+    "problem": "Word Search",
+    "group": "grid-word-search",
+    "approach": "Exhaustive Path Construction",
+    "label": 9,
+    "problemContext": "Determine whether a nonempty word exists along orthogonally adjacent cells of a nonempty rectangular character grid without reusing cells. Backtracking DFS Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool explore(vector<vector<char>>& board,\n             vector<vector<int>>& used,\n             int r, int c, string path, string& word) {\n\n    int m = board.size(), n = board[0].size();\n\n    if (r < 0 || c < 0 || r >= m || c >= n)\n        return false;\n    if (used[r][c]) return false;\n\n    path += board[r][c];\n\n    if (path.size() == word.size())\n        return path == word;\n\n    used[r][c] = 1;\n\n    bool found =\n        explore(board, used, r+1, c, path, word) ||\n        explore(board, used, r-1, c, path, word) ||\n        explore(board, used, r, c+1, path, word) ||\n        explore(board, used, r, c-1, path, word);\n\n    used[r][c] = 0;\n    return found;\n}\n\nbool solve(vector<vector<char>>& board, string word) {\n    int m = board.size(), n = board[0].size();\n    vector<vector<int>> used(m, vector<int>(n, 0));\n\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (explore(board, used, r, c, \"\", word))\n                return true;\n        }\n    }\n    return false;\n}"
+  },
+  {
+    "id": "eff-059",
+    "problem": "Word Search",
+    "group": "grid-word-search",
+    "approach": "Character Based Pruning",
+    "label": 0,
+    "problemContext": "Determine whether a nonempty word exists along orthogonally adjacent cells of a nonempty rectangular character grid without reusing cells. Backtracking DFS Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool explore(vector<vector<char>>& board,\n             vector<vector<int>>& used,\n             int r, int c, int pos, string& word) {\n\n    int m = board.size(), n = board[0].size();\n\n    if (r < 0 || c < 0 || r >= m || c >= n)\n        return false;\n    if (used[r][c] || board[r][c] != word[pos])\n        return false;\n\n    if (pos == (int)word.size()-1)\n        return true;\n\n    used[r][c] = 1;\n\n    bool found =\n        explore(board, used, r+1, c, pos+1, word) ||\n        explore(board, used, r-1, c, pos+1, word) ||\n        explore(board, used, r, c+1, pos+1, word) ||\n        explore(board, used, r, c-1, pos+1, word);\n\n    used[r][c] = 0;\n    return found;\n}\n\nbool solve(vector<vector<char>>& board, string word) {\n    int m = board.size(), n = board[0].size();\n    vector<vector<int>> used(m, vector<int>(n, 0));\n\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (explore(board, used, r, c, 0, word))\n                return true;\n        }\n    }\n    return false;\n}"
+  },
+  {
+    "id": "backtrack-007",
+    "problem": "Subset Sum Feasibility",
+    "group": "positive-subset-search",
+    "approach": "Exhaustive Include Exclude",
+    "label": 9,
+    "problemContext": "Determine whether a subset of positive integers sums to a nonnegative target. Each element may be used once. Total sum fits int. Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool explore(vector<int>& a, int i, int sum, int target) {\n    if (i == (int)a.size())\n        return sum == target;\n\n    return explore(a, i+1, sum+a[i], target)\n        || explore(a, i+1, sum, target);\n}\n\nbool solve(vector<int>& a, int target) {\n    return explore(a, 0, 0, target);\n}"
+  },
+  {
+    "id": "eff-060",
+    "problem": "Subset Sum Feasibility",
+    "group": "positive-subset-search",
+    "approach": "Remaining Sum Pruning",
+    "label": 0,
+    "problemContext": "Determine whether a subset of positive integers sums to a nonnegative target. Each element may be used once. Total sum fits int. Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool explore(vector<int>& a, vector<int>& suffix,\n             int i, int remaining) {\n\n    if (remaining == 0) return true;\n\n    if (i == (int)a.size() ||\n        remaining < 0 ||\n        suffix[i] < remaining)\n        return false;\n\n    return explore(a, suffix, i+1, remaining-a[i])\n        || explore(a, suffix, i+1, remaining);\n}\n\nbool solve(vector<int>& a, int target) {\n    int n = a.size();\n    vector<int> suffix(n+1, 0);\n\n    for (int i = n-1; i >= 0; i--)\n        suffix[i] = suffix[i+1]+a[i];\n\n    return explore(a, suffix, 0, target);\n}"
+  },
+  {
+    "id": "backtrack-008",
+    "problem": "Graph Coloring Feasibility",
+    "group": "graph-coloring",
+    "approach": "Exhaustive Color Assignment",
+    "label": 9,
+    "problemContext": "Determine whether a simple undirected graph represented by a symmetric adjacency matrix can be colored using at most k colors. Adjacent vertices must have different colors. No self loops, k positive. Graph Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool explore(vector<vector<int>>& graph,\n             vector<int>& color, int v, int k) {\n\n    int n = graph.size();\n\n    if (v == n) {\n        for (int i = 0; i < n; i++) {\n            for (int j = i+1; j < n; j++) {\n                if (graph[i][j] && color[i] == color[j])\n                    return false;\n            }\n        }\n        return true;\n    }\n\n    for (int c = 1; c <= k; c++) {\n        color[v] = c;\n        if (explore(graph, color, v+1, k))\n            return true;\n    }\n    return false;\n}\n\nbool solve(vector<vector<int>>& graph, int k) {\n    vector<int> color(graph.size(), 0);\n    return explore(graph, color, 0, k);\n}"
+  },
+  {
+    "id": "eff-061",
+    "problem": "Graph Coloring Feasibility",
+    "group": "graph-coloring",
+    "approach": "Incremental Conflict Checking",
+    "label": 0,
+    "problemContext": "Determine whether a simple undirected graph represented by a symmetric adjacency matrix can be colored using at most k colors. Adjacent vertices must have different colors. No self loops, k positive. Graph Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool explore(vector<vector<int>>& graph,\n             vector<int>& color, int v, int k) {\n\n    int n = graph.size();\n    if (v == n) return true;\n\n    for (int c = 1; c <= k; c++) {\n        bool valid = true;\n\n        for (int u = 0; u < v; u++) {\n            if (graph[v][u] && color[u] == c) {\n                valid = false;\n                break;\n            }\n        }\n\n        if (!valid) continue;\n\n        color[v] = c;\n\n        if (explore(graph, color, v+1, k))\n            return true;\n\n        color[v] = 0;\n    }\n    return false;\n}\n\nbool solve(vector<vector<int>>& graph, int k) {\n    vector<int> color(graph.size(), 0);\n    return explore(graph, color, 0, k);\n}"
+  },
+  {
+    "id": "backtrack-009",
+    "problem": "Restore IP Address Count",
+    "group": "ip-address-partitioning",
+    "approach": "Exhaustive Segment Partitioning",
+    "label": 9,
+    "problemContext": "Count valid IPv4 addresses obtainable by inserting three dots into a digit string of length at most 12. Each segment is 0 to 255 without leading zeros except zero itself. Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nbool valid(string part) {\n    if (part.empty() || part.size() > 3)\n        return false;\n    if (part.size() > 1 && part[0] == '0')\n        return false;\n    return stoi(part) <= 255;\n}\n\nint explore(string& s, int pos, vector<string>& parts) {\n    if (pos == (int)s.size()) {\n        if (parts.size() != 4) return 0;\n\n        for (string part : parts) {\n            if (!valid(part)) return 0;\n        }\n        return 1;\n    }\n\n    int total = 0;\n\n    for (int end = pos; end < (int)s.size(); end++) {\n        parts.push_back(s.substr(pos, end-pos+1));\n        total += explore(s, end+1, parts);\n        parts.pop_back();\n    }\n    return total;\n}\n\nint solve(string s) {\n    vector<string> parts;\n    return explore(s, 0, parts);\n}"
+  },
+  {
+    "id": "eff-062",
+    "problem": "Restore IP Address Count",
+    "group": "ip-address-partitioning",
+    "approach": "Segment Validation Pruning",
+    "label": 0,
+    "problemContext": "Count valid IPv4 addresses obtainable by inserting three dots into a digit string of length at most 12. Each segment is 0 to 255 without leading zeros except zero itself. Backtracking Pruning.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint explore(string& s, int pos, int segments) {\n    int remaining = (int)s.size()-pos;\n    int needed = 4-segments;\n\n    if (remaining < needed || remaining > 3*needed)\n        return 0;\n\n    if (segments == 4)\n        return pos == (int)s.size();\n\n    int total = 0, value = 0;\n\n    for (int len = 1;\n         len <= 3 && pos+len <= (int)s.size();\n         len++) {\n\n        if (len > 1 && s[pos] == '0') break;\n\n        value = value*10 + s[pos+len-1]-'0';\n\n        if (value > 255) break;\n\n        total += explore(s, pos+len, segments+1);\n    }\n    return total;\n}\n\nint solve(string s) {\n    return explore(s, 0, 0);\n}"
+  },
+  {
+    "id": "heap-005",
+    "problem": "Merge K Sorted Arrays",
+    "group": "k-way-merge",
+    "approach": "Repeated Minimum Search",
+    "label": 7,
+    "problemContext": "Merge k ascending arrays into one ascending array. Individual arrays may be empty. Arrays Heap Priority Queue.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<vector<int>>& a) {\n    int k = a.size();\n    vector<int> pos(k, 0);\n    vector<int> result;\n\n    while (true) {\n        int best = -1;\n\n        for (int i = 0; i < k; i++) {\n            if (pos[i] == (int)a[i].size())\n                continue;\n\n            if (best == -1 ||\n                a[i][pos[i]] < a[best][pos[best]])\n                best = i;\n        }\n\n        if (best == -1) break;\n\n        result.push_back(a[best][pos[best]]);\n        pos[best]++;\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-063",
+    "problem": "Merge K Sorted Arrays",
+    "group": "k-way-merge",
+    "approach": "Min Heap K Way Merge",
+    "label": 0,
+    "problemContext": "Merge k ascending arrays into one ascending array. Individual arrays may be empty. Arrays Heap Priority Queue.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<vector<int>>& a) {\n    typedef tuple<int,int,int> Item;\n\n    priority_queue<Item, vector<Item>, greater<Item>> pq;\n\n    for (int i = 0; i < (int)a.size(); i++) {\n        if (!a[i].empty())\n            pq.push(make_tuple(a[i][0], i, 0));\n    }\n\n    vector<int> result;\n\n    while (!pq.empty()) {\n        Item item = pq.top();\n        pq.pop();\n\n        int value = get<0>(item);\n        int row = get<1>(item);\n        int col = get<2>(item);\n\n        result.push_back(value);\n\n        if (col+1 < (int)a[row].size()) {\n            pq.push(make_tuple(\n                a[row][col+1], row, col+1\n            ));\n        }\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "heap-006",
+    "problem": "Top K Frequent Elements",
+    "group": "frequency-selection",
+    "approach": "Repeated Maximum Frequency Search",
+    "label": 7,
+    "problemContext": "Return the k most frequent distinct integers in descending frequency order. Break ties by larger integer first. k is positive and at most the distinct element count. Hashing Heap.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int>& a, int k) {\n    unordered_map<int,int> freq;\n\n    for (int x : a)\n        freq[x]++;\n\n    vector<int> result;\n\n    for (int i = 0; i < k; i++) {\n        pair<int,int> best = make_pair(-1, 0);\n\n        for (auto p : freq) {\n            pair<int,int> candidate =\n                make_pair(p.second, p.first);\n\n            if (candidate > best)\n                best = candidate;\n        }\n\n        result.push_back(best.second);\n        freq.erase(best.second);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-064",
+    "problem": "Top K Frequent Elements",
+    "group": "frequency-selection",
+    "approach": "Bounded Min Heap",
+    "label": 0,
+    "problemContext": "Return the k most frequent distinct integers in descending frequency order. Break ties by larger integer first. k is positive and at most the distinct element count. Hashing Heap.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int>& a, int k) {\n    unordered_map<int,int> freq;\n\n    for (int x : a)\n        freq[x]++;\n\n    typedef pair<int,int> Item;\n\n    priority_queue<Item, vector<Item>, greater<Item>> pq;\n\n    for (auto p : freq) {\n        pq.push(make_pair(p.second, p.first));\n\n        if ((int)pq.size() > k)\n            pq.pop();\n    }\n\n    vector<int> result;\n\n    while (!pq.empty()) {\n        result.push_back(pq.top().second);\n        pq.pop();\n    }\n\n    reverse(result.begin(), result.end());\n    return result;\n}"
+  },
+  {
+    "id": "heap-007",
+    "problem": "Running Median",
+    "group": "streaming-median",
+    "approach": "Repeated Prefix Sorting",
+    "label": 7,
+    "problemContext": "Return the median after each integer insertion into a stream. For even counts use the arithmetic mean of the middle two elements. Heap Priority Queue.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<double> solve(vector<int>& a) {\n    vector<int> seen;\n    vector<double> result;\n\n    for (int x : a) {\n        seen.push_back(x);\n        sort(seen.begin(), seen.end());\n\n        int n = seen.size();\n\n        if (n % 2)\n            result.push_back(seen[n/2]);\n        else\n            result.push_back(\n                ((double)seen[n/2-1]+seen[n/2])/2.0\n            );\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-065",
+    "problem": "Running Median",
+    "group": "streaming-median",
+    "approach": "Balanced Two Heaps",
+    "label": 0,
+    "problemContext": "Return the median after each integer insertion into a stream. For even counts use the arithmetic mean of the middle two elements. Heap Priority Queue.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<double> solve(vector<int>& a) {\n    priority_queue<int> lower;\n\n    priority_queue<int, vector<int>, greater<int>> upper;\n\n    vector<double> result;\n\n    for (int x : a) {\n        if (lower.empty() || x <= lower.top())\n            lower.push(x);\n        else\n            upper.push(x);\n\n        if (lower.size() > upper.size()+1) {\n            upper.push(lower.top());\n            lower.pop();\n        }\n\n        if (upper.size() > lower.size()) {\n            lower.push(upper.top());\n            upper.pop();\n        }\n\n        if (lower.size() == upper.size()) {\n            result.push_back(\n                ((double)lower.top()+upper.top())/2.0\n            );\n        } else {\n            result.push_back(lower.top());\n        }\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "heap-008",
+    "problem": "K Closest Points",
+    "group": "order-statistic-selection",
+    "approach": "Full Sorting",
+    "label": 7,
+    "problemContext": "Return k points closest to the origin, ordered by squared distance then x then y ascending. Each point has two coordinates with absolute values at most one million. k positive and at most n. Prefer bounded selection storage for small k. Heap.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> solve(vector<vector<int>>& points,\n                          int k) {\n\n    typedef tuple<long long,int,int> Item;\n    vector<Item> items;\n\n    for (auto& p : points) {\n        long long d =\n            1LL*p[0]*p[0] + 1LL*p[1]*p[1];\n\n        items.push_back(make_tuple(d, p[0], p[1]));\n    }\n\n    sort(items.begin(), items.end());\n\n    vector<vector<int>> result;\n\n    for (int i = 0; i < k; i++) {\n        result.push_back({\n            get<1>(items[i]),\n            get<2>(items[i])\n        });\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eff-066",
+    "problem": "K Closest Points",
+    "group": "order-statistic-selection",
+    "approach": "Bounded Max Heap",
+    "label": 0,
+    "problemContext": "Return k points closest to the origin, ordered by squared distance then x then y ascending. Each point has two coordinates with absolute values at most one million. k positive and at most n. Prefer bounded selection storage for small k. Heap.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> solve(vector<vector<int>>& points,\n                          int k) {\n\n    typedef tuple<long long,int,int> Item;\n    priority_queue<Item> pq;\n\n    for (auto& p : points) {\n        long long d =\n            1LL*p[0]*p[0] + 1LL*p[1]*p[1];\n\n        pq.push(make_tuple(d, p[0], p[1]));\n\n        if ((int)pq.size() > k)\n            pq.pop();\n    }\n\n    vector<vector<int>> result;\n\n    while (!pq.empty()) {\n        Item item = pq.top();\n        pq.pop();\n\n        result.push_back({\n            get<1>(item),\n            get<2>(item)\n        });\n    }\n\n    reverse(result.begin(), result.end());\n    return result;\n}"
+  },
+  {
+    "id": "heap-009",
+    "problem": "Minimum Meeting Rooms",
+    "group": "interval-resource-allocation",
+    "approach": "Repeated Room Availability Scan",
+    "label": 7,
+    "problemContext": "Find the minimum number of rooms needed for meetings represented by start and end times. Each start is strictly less than end. A room can be reused when its previous meeting ends at or before the next start. Sorting Heap Greedy.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<vector<int>> meetings) {\n    sort(meetings.begin(), meetings.end());\n\n    vector<int> rooms;\n\n    for (auto& meeting : meetings) {\n        int start = meeting[0];\n        int end = meeting[1];\n        bool assigned = false;\n\n        for (int i = 0; i < (int)rooms.size(); i++) {\n            if (rooms[i] <= start) {\n                rooms[i] = end;\n                assigned = true;\n                break;\n            }\n        }\n\n        if (!assigned)\n            rooms.push_back(end);\n    }\n\n    return rooms.size();\n}"
+  },
+  {
+    "id": "eff-067",
+    "problem": "Minimum Meeting Rooms",
+    "group": "interval-resource-allocation",
+    "approach": "Min Heap Room Scheduling",
+    "label": 0,
+    "problemContext": "Find the minimum number of rooms needed for meetings represented by start and end times. Each start is strictly less than end. A room can be reused when its previous meeting ends at or before the next start. Sorting Heap Greedy.",
+    "code": "\n#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<vector<int>> meetings) {\n    sort(meetings.begin(), meetings.end());\n\n    priority_queue<int, vector<int>, greater<int>> pq;\n\n    for (auto& meeting : meetings) {\n        int start = meeting[0];\n        int end = meeting[1];\n\n        if (!pq.empty() && pq.top() <= start)\n            pq.pop();\n\n        pq.push(end);\n    }\n\n    return pq.size();\n}"
+  }
+]

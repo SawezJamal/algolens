@@ -1,0 +1,398 @@
+{
+  "modelVersion": "2.0",
+  "featureExtractorVersion": "5.0",
+  "status": "frozen_development_candidate",
+  "featureCount": 73,
+  "featureNames": [
+    "loopCount",
+    "nestedLoops",
+    "hasHashMap",
+    "hasHashSet",
+    "hasSorting",
+    "hasBinarySearch",
+    "arrayAccesses",
+    "returnVector",
+    "hasLinearSearch",
+    "hasRecursion",
+    "hasMemoization",
+    "hasDPArray",
+    "hasTwoPointers",
+    "hasSlidingWindow",
+    "hasPrefixSum",
+    "hasHeap",
+    "hasGraphTraversal",
+    "hasDFS",
+    "hasBFS",
+    "hasBacktracking",
+    "hasSortingInsideLoop",
+    "hasRepeatedTraversal",
+    "hasLoopInvariantCandidate",
+    "hasQuadraticSignal",
+    "hasLinearStructure",
+    "vectorDeclarations",
+    "arraySizeCalls",
+    "problemHashing",
+    "problemBinarySearch",
+    "problemSorting",
+    "problemDynamicProgramming",
+    "problemTwoPointer",
+    "problemSlidingWindow",
+    "problemHeap",
+    "problemGraph",
+    "problemBacktracking",
+    "problemDuplicateDetection",
+    "problemSearch",
+    "hasFrequencyMap",
+    "hasPairComparison",
+    "hasExplicitHashing",
+    "hasComplementLookup",
+    "hasDuplicateComparison",
+    "hasSortThenSearch",
+    "hasIndexTracking",
+    "hasSinglePassAggregation",
+    "hasSearchSpaceReduction",
+    "hasRollingWindowUpdate",
+    "hasAdjacencyList",
+    "hasExpensiveCallInsideLoop",
+    "hasPathCompression",
+    "hasFrontEraseInsideLoop",
+    "hasFrequencyWindowUpdate",
+    "hasCounterWindowUpdate",
+    "hasMonotonicPointerMovement",
+    "hasReadWritePointers",
+    "hasDirectRecursion",
+    "hasBoundedOuterLoop",
+    "hasNeighborTraversal",
+    "hasRepeatedEdgeScan",
+    "hasRepeatedSelection",
+    "hasSequenceStartGuard",
+    "hasSearchAndEraseInsideLoop",
+    "problemBoundedValueDomain",
+    "problemPartialSelection",
+    "problemFullOrdering",
+    "problemSortedInput",
+    "problemContiguousRange",
+    "problemRepeatedQueries",
+    "hasAmortizedWindowTraversal",
+    "hasRecursivePruning",
+    "hasRepeatedTraversalCall",
+    "hasQueryResultCache"
+  ],
+  "trainingSamples": 184,
+  "problemGroups": 63,
+  "stage1": {
+    "algorithm": "LogisticRegression",
+    "preprocessing": "StandardScaler",
+    "C": 0.3,
+    "class_weight": "balanced",
+    "max_iter": 3000,
+    "random_state": 42,
+    "threshold": 0.55,
+    "thresholdOperator": ">"
+  },
+  "stage2": {
+    "algorithm": "GradientBoostingClassifier",
+    "n_estimators": 150,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "random_state": 42,
+    "sample_weight": "balanced"
+  },
+  "evaluation": {
+    "type": "development_cross_validation",
+    "splitter": "StratifiedGroupKFold",
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state": 42,
+    "independentEvaluationCompleted": false,
+    "probabilityCalibrationCompleted": false,
+    "metrics": {
+      "stage1": "Logistic Regression",
+      "stage2": "Gradient Boosting",
+      "C": 0.3,
+      "threshold": 0.55,
+      "correct": 167,
+      "accuracy": 0.907608695652174,
+      "macroF1": 0.8918397328533857,
+      "weightedF1": 0.906999253434121,
+      "efficientRecall": 0.9239130434782609,
+      "falsePositiveRate": 0.07608695652173914,
+      "optimizationRecall": 0.9347826086956522,
+      "optimizationCategoryAccuracy": 0.8913043478260869,
+      "meanConfidence": 0.8427528578670824,
+      "logLoss": 0.36218738189399624,
+      "falsePositives": 7,
+      "falseNegatives": 6,
+      "categoryErrors": 4,
+      "foldAccuracies": [
+        0.921875,
+        0.9,
+        0.9
+      ],
+      "classRecalls": [
+        0.9239130434782609,
+        0.8888888888888888,
+        1.0,
+        0.9166666666666666,
+        0.7,
+        1.0,
+        1.0,
+        0.8888888888888888,
+        0.6666666666666666,
+        1.0
+      ],
+      "confusionMatrix": [
+        [
+          85,
+          1,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "errors": [
+        {
+          "id": "sort-001",
+          "problem": "Sort Integer Array",
+          "actual": 4,
+          "predicted": 3,
+          "confidence": 85.10272029254682
+        },
+        {
+          "id": "eff-005",
+          "problem": "Sort Integer Array",
+          "actual": 0,
+          "predicted": 4,
+          "confidence": 86.26523280306182
+        },
+        {
+          "id": "nested-004",
+          "problem": "Sum of Absolute Deviations",
+          "actual": 3,
+          "predicted": 0,
+          "confidence": 50.987961083566745
+        },
+        {
+          "id": "hash-005",
+          "problem": "Valid Anagram",
+          "actual": 1,
+          "predicted": 0,
+          "confidence": 53.65679300641049
+        },
+        {
+          "id": "graph-006",
+          "problem": "Course Schedule Feasibility",
+          "actual": 8,
+          "predicted": 3,
+          "confidence": 92.18317655999803
+        },
+        {
+          "id": "graph-008",
+          "problem": "Minimum Spanning Tree Cost",
+          "actual": 8,
+          "predicted": 4,
+          "confidence": 49.75236358497458
+        },
+        {
+          "id": "eff-042",
+          "problem": "Minimum Spanning Tree Cost",
+          "actual": 0,
+          "predicted": 4,
+          "confidence": 94.07679276963842
+        },
+        {
+          "id": "eff-055",
+          "problem": "Triplet Sum Existence",
+          "actual": 0,
+          "predicted": 6,
+          "confidence": 46.6953145877604
+        },
+        {
+          "id": "eff-058",
+          "problem": "Combination Sum Count",
+          "actual": 0,
+          "predicted": 9,
+          "confidence": 73.93899012877152
+        },
+        {
+          "id": "eff-059",
+          "problem": "Word Search",
+          "actual": 0,
+          "predicted": 9,
+          "confidence": 70.38504587982224
+        },
+        {
+          "id": "heap-008",
+          "problem": "K Closest Points",
+          "actual": 7,
+          "predicted": 0,
+          "confidence": 69.69465313425651
+        },
+        {
+          "id": "eff-069",
+          "problem": "Longest Consecutive Sequence",
+          "actual": 0,
+          "predicted": 1,
+          "confidence": 85.15591013795671
+        },
+        {
+          "id": "eff-077",
+          "problem": "Count Strictly Increasing Subarrays",
+          "actual": 0,
+          "predicted": 3,
+          "confidence": 58.62450116137222
+        },
+        {
+          "id": "sort-006",
+          "problem": "Sort Binary Array",
+          "actual": 4,
+          "predicted": 0,
+          "confidence": 55.694717784965505
+        },
+        {
+          "id": "sort-007",
+          "problem": "Maximum Adjacent Gap",
+          "actual": 4,
+          "predicted": 0,
+          "confidence": 70.53140165831738
+        },
+        {
+          "id": "graph-011",
+          "problem": "Transitive Reachability Queries",
+          "actual": 8,
+          "predicted": 0,
+          "confidence": 45.37841844272658
+        },
+        {
+          "id": "graph-012",
+          "problem": "Find Town Judge",
+          "actual": 8,
+          "predicted": 1,
+          "confidence": 90.45760695458476
+        }
+      ]
+    }
+  },
+  "environment": {
+    "scikitLearn": "1.9.0",
+    "numpy": "2.3.3"
+  },
+  "integrity": {
+    "datasetSHA256": "24d98f84a6581b197ab05df3518445d3ec6c12ec35adbf792e87d60093bfd68f",
+    "extractorSHA256": "8cc8bc965a7aad3c6bf80bdd666980438c5c8d8cddfa437894c38a7a02cd2755",
+    "tuningReportSHA256": "3554aca733bcceeca67f3512cbb26ff65104ca53e35a87827bdc3b1a27c587ad"
+  }
+}

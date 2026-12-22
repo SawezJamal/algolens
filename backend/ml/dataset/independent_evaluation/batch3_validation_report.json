@@ -1,0 +1,200 @@
+[
+  {
+    "id": "eval-020-brute",
+    "problem": "Priority Based Task Scheduling",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-020-optimal",
+    "problem": "Priority Based Task Scheduling",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-021-brute",
+    "problem": "Maximize Capital With Limited Projects",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-021-optimal",
+    "problem": "Maximize Capital With Limited Projects",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-022-brute",
+    "problem": "Minimum Refueling Stops",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-022-optimal",
+    "problem": "Minimum Refueling Stops",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-023-brute",
+    "problem": "Critical Connections In Undirected Graph",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-023-optimal",
+    "problem": "Critical Connections In Undirected Graph",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-024-brute",
+    "problem": "Count Articulation Points",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-024-optimal",
+    "problem": "Count Articulation Points",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-025-brute",
+    "problem": "Count Strongly Connected Components",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-025-optimal",
+    "problem": "Count Strongly Connected Components",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-026-brute",
+    "problem": "Dense Graph All Pairs Shortest Paths",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-026-optimal",
+    "problem": "Dense Graph All Pairs Shortest Paths",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-027-brute",
+    "problem": "Construct Directed Eulerian Trail",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-027-optimal",
+    "problem": "Construct Directed Eulerian Trail",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-028-brute",
+    "problem": "Sudoku Solver",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 6,
+    "passedCases": 6,
+    "detail": ""
+  },
+  {
+    "id": "eval-028-optimal",
+    "problem": "Sudoku Solver",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 6,
+    "passedCases": 6,
+    "detail": ""
+  },
+  {
+    "id": "eval-029-brute",
+    "problem": "Generate Unique Permutations",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-029-optimal",
+    "problem": "Generate Unique Permutations",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-030-brute",
+    "problem": "Hamiltonian Path Existence",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-030-optimal",
+    "problem": "Hamiltonian Path Existence",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  }
+]

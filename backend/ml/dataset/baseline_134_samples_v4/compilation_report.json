@@ -1,0 +1,1081 @@
+{
+  "totalSamples": 134,
+  "passed": 134,
+  "failed": 0,
+  "passPercentage": 100.0,
+  "elapsedSeconds": 75.0,
+  "results": [
+    {
+      "id": "hash-001",
+      "problem": "Intersection of Two Arrays",
+      "approach": "Nested Loop Search",
+      "label": 1,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-001",
+      "problem": "Intersection of Two Arrays",
+      "approach": "Hash Set",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-001",
+      "problem": "First Occurrence",
+      "approach": "Linear Search",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-002",
+      "problem": "First Occurrence",
+      "approach": "Modified Binary Search",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "dp-001",
+      "problem": "Climbing Stairs",
+      "approach": "Repeated Recursive Computation",
+      "label": 5,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-003",
+      "problem": "Climbing Stairs",
+      "approach": "Space Optimized Dynamic Programming",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-001",
+      "problem": "Maximum Sum Subarray of Size K",
+      "approach": "Repeated Window Summation",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-004",
+      "problem": "Maximum Sum Subarray of Size K",
+      "approach": "Sliding Window",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "sort-001",
+      "problem": "Sort Integer Array",
+      "approach": "Bubble Sort",
+      "label": 4,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-005",
+      "problem": "Sort Integer Array",
+      "approach": "Standard Comparison Sort",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "hash-002",
+      "problem": "First Unique Character",
+      "approach": "Repeated Character Counting",
+      "label": 1,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-006",
+      "problem": "First Unique Character",
+      "approach": "Hash Frequency Map",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "hash-003",
+      "problem": "Count Distinct Elements",
+      "approach": "Repeated Duplicate Checking",
+      "label": 1,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-007",
+      "problem": "Count Distinct Elements",
+      "approach": "Hash Set",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-002",
+      "problem": "Last Occurrence",
+      "approach": "Sequential Search",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-008",
+      "problem": "Last Occurrence",
+      "approach": "Modified Binary Search",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-003",
+      "problem": "Integer Square Root",
+      "approach": "Sequential Candidate Search",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-009",
+      "problem": "Integer Square Root",
+      "approach": "Binary Search on Answer",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "nested-001",
+      "problem": "Maximum Stock Profit",
+      "approach": "Enumerate Buy and Sell Days",
+      "label": 3,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-010",
+      "problem": "Maximum Stock Profit",
+      "approach": "Running Minimum",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-001",
+      "problem": "Kth Largest Element",
+      "approach": "Full Array Sorting",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-011",
+      "problem": "Kth Largest Element",
+      "approach": "Bounded Min Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-002",
+      "problem": "Minimum Cost to Connect Ropes",
+      "approach": "Repeated Sorting",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-012",
+      "problem": "Minimum Cost to Connect Ropes",
+      "approach": "Min Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-003",
+      "problem": "Kth Smallest Element",
+      "approach": "Repeated Minimum Selection",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-013",
+      "problem": "Kth Smallest Element",
+      "approach": "Bounded Max Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-001",
+      "problem": "Graph Path Exists",
+      "approach": "Repeated Edge List Scanning",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-014",
+      "problem": "Graph Path Exists",
+      "approach": "Adjacency List BFS",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-002",
+      "problem": "Unweighted Shortest Path",
+      "approach": "Repeated Distance Relaxation",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-015",
+      "problem": "Unweighted Shortest Path",
+      "approach": "Breadth First Search",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-001",
+      "problem": "Generate Parentheses",
+      "approach": "Exhaustive Generation and Validation",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-016",
+      "problem": "Generate Parentheses",
+      "approach": "Pruned Backtracking",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-002",
+      "problem": "Generate Combinations",
+      "approach": "Exhaustive Subset Generation",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-017",
+      "problem": "Generate Combinations",
+      "approach": "Pruned Combination Backtracking",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "nested-002",
+      "problem": "Product Except Self",
+      "approach": "Repeated Product Calculation",
+      "label": 3,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-018",
+      "problem": "Product Except Self",
+      "approach": "Prefix and Suffix Products",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "nested-003",
+      "problem": "Running Sum",
+      "approach": "Repeated Prefix Calculation",
+      "label": 3,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-019",
+      "problem": "Running Sum",
+      "approach": "Single Pass Prefix Sum",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "sort-002",
+      "problem": "Sort Colors",
+      "approach": "Comparison Sorting",
+      "label": 4,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-020",
+      "problem": "Sort Colors",
+      "approach": "Counting Based Sorting",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "sort-003",
+      "problem": "Maximum Element",
+      "approach": "Sort Entire Array",
+      "label": 4,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-021",
+      "problem": "Maximum Element",
+      "approach": "Single Pass Maximum",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "dp-002",
+      "problem": "House Robber",
+      "approach": "Exhaustive Recursive Decisions",
+      "label": 5,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-022",
+      "problem": "House Robber",
+      "approach": "Space Optimized Dynamic Programming",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "dp-003",
+      "problem": "Longest Common Subsequence",
+      "approach": "Repeated Recursive Subproblems",
+      "label": 5,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-023",
+      "problem": "Longest Common Subsequence",
+      "approach": "Bottom Up Dynamic Programming",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-002",
+      "problem": "Minimum Size Subarray Sum",
+      "approach": "Repeated Subarray Enumeration",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-024",
+      "problem": "Minimum Size Subarray Sum",
+      "approach": "Variable Sliding Window",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-003",
+      "problem": "Container With Most Water",
+      "approach": "Exhaustive Pair Comparison",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-025",
+      "problem": "Container With Most Water",
+      "approach": "Two Pointer Traversal",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "hash-004",
+      "problem": "Count Pairs With Given Difference",
+      "approach": "Brute Force Pair Comparison",
+      "label": 1,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-026",
+      "problem": "Count Pairs With Given Difference",
+      "approach": "Hash Map Complement Lookup",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-003",
+      "problem": "Count Connected Components",
+      "approach": "DFS With Repeated Edge Scanning",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-027",
+      "problem": "Count Connected Components",
+      "approach": "Adjacency List DFS",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "sort-004",
+      "problem": "Target Membership",
+      "approach": "Unnecessary Sorting Before Search",
+      "label": 4,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-028",
+      "problem": "Target Membership",
+      "approach": "Single Linear Search",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "nested-004",
+      "problem": "Sum of Absolute Deviations",
+      "approach": "Repeated Mean Computation",
+      "label": 3,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-029",
+      "problem": "Sum of Absolute Deviations",
+      "approach": "Precomputed Mean",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "hash-005",
+      "problem": "Valid Anagram",
+      "approach": "Repeated Character Search",
+      "label": 1,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-030",
+      "problem": "Valid Anagram",
+      "approach": "Frequency Map",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-004",
+      "problem": "Minimum Feasible Capacity",
+      "approach": "Sequential Capacity Search",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-031",
+      "problem": "Minimum Feasible Capacity",
+      "approach": "Binary Search on Answer",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "nested-005",
+      "problem": "Equilibrium Index",
+      "approach": "Repeated Left and Right Summation",
+      "label": 3,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-032",
+      "problem": "Equilibrium Index",
+      "approach": "Running Prefix Sum",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "sort-005",
+      "problem": "Minimum Element",
+      "approach": "Full Array Sorting",
+      "label": 4,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-033",
+      "problem": "Minimum Element",
+      "approach": "Single Pass Minimum",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "dp-004",
+      "problem": "Edit Distance",
+      "approach": "Exponential Recursion",
+      "label": 5,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-034",
+      "problem": "Edit Distance",
+      "approach": "Bottom Up Dynamic Programming",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-004",
+      "problem": "Move Zeroes",
+      "approach": "Repeated Element Shifting",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-035",
+      "problem": "Move Zeroes",
+      "approach": "Two Pointer Compaction",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-004",
+      "problem": "Last Stone Weight",
+      "approach": "Repeated Full Sorting",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-036",
+      "problem": "Last Stone Weight",
+      "approach": "Max Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-004",
+      "problem": "Bipartite Graph Check",
+      "approach": "BFS With Repeated Edge Scanning",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-037",
+      "problem": "Bipartite Graph Check",
+      "approach": "Adjacency List BFS",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-003",
+      "problem": "N Queens Count",
+      "approach": "Exhaustive Placement With Late Validation",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-038",
+      "problem": "N Queens Count",
+      "approach": "Pruned Backtracking",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-005",
+      "problem": "Weighted Shortest Path",
+      "approach": "Repeated Edge Relaxation",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-039",
+      "problem": "Weighted Shortest Path",
+      "approach": "Dijkstra With Min Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-006",
+      "problem": "Course Schedule Feasibility",
+      "approach": "Repeated Prerequisite Scanning",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-040",
+      "problem": "Course Schedule Feasibility",
+      "approach": "Kahn Topological Sorting",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-007",
+      "problem": "First Redundant Connection",
+      "approach": "Repeated DFS Connectivity Check",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-041",
+      "problem": "First Redundant Connection",
+      "approach": "Union Find With Path Compression",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "graph-008",
+      "problem": "Minimum Spanning Tree Cost",
+      "approach": "Kruskal With Component Relabeling",
+      "label": 8,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-042",
+      "problem": "Minimum Spanning Tree Cost",
+      "approach": "Kruskal With Union Find",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-005",
+      "problem": "Find Peak Element",
+      "approach": "Sequential Peak Search",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-043",
+      "problem": "Find Peak Element",
+      "approach": "Binary Search on Slope",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-006",
+      "problem": "Search Rotated Sorted Array",
+      "approach": "Linear Search",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-044",
+      "problem": "Search Rotated Sorted Array",
+      "approach": "Modified Binary Search",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-007",
+      "problem": "Search Sorted Matrix",
+      "approach": "Full Matrix Scan",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-045",
+      "problem": "Search Sorted Matrix",
+      "approach": "Flattened Binary Search",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-008",
+      "problem": "Missing Number in Sorted Array",
+      "approach": "Sequential Index Comparison",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-046",
+      "problem": "Missing Number in Sorted Array",
+      "approach": "Binary Search on Index",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-009",
+      "problem": "Minimum Processing Speed",
+      "approach": "Sequential Speed Enumeration",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-047",
+      "problem": "Minimum Processing Speed",
+      "approach": "Binary Search on Speed",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "bin-010",
+      "problem": "Maximum Equal Allocation",
+      "approach": "Sequential Portion Enumeration",
+      "label": 2,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-048",
+      "problem": "Maximum Equal Allocation",
+      "approach": "Binary Search on Allocation",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-005",
+      "problem": "Longest Unique Substring",
+      "approach": "Repeated Substring Exploration",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-049",
+      "problem": "Longest Unique Substring",
+      "approach": "Variable Sliding Window",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-006",
+      "problem": "Maximum Consecutive Ones III",
+      "approach": "Nested Subarray Enumeration",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-050",
+      "problem": "Maximum Consecutive Ones III",
+      "approach": "Variable Sliding Window",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-007",
+      "problem": "Squares of Sorted Array",
+      "approach": "Square and Sort",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-051",
+      "problem": "Squares of Sorted Array",
+      "approach": "Opposite End Two Pointers",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-008",
+      "problem": "Subsequence Matching",
+      "approach": "Repeated Prefix Removal",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-052",
+      "problem": "Subsequence Matching",
+      "approach": "Forward Two Pointers",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-009",
+      "problem": "Valid Palindrome",
+      "approach": "Repeated Character Removal",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-053",
+      "problem": "Valid Palindrome",
+      "approach": "Opposite End Two Pointers",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-010",
+      "problem": "Minimum Difference Pair",
+      "approach": "Exhaustive Pair Comparison",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-054",
+      "problem": "Minimum Difference Pair",
+      "approach": "Sorted Two Pointer Traversal",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-011",
+      "problem": "Triplet Sum Existence",
+      "approach": "Triple Nested Enumeration",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-055",
+      "problem": "Triplet Sum Existence",
+      "approach": "Sorting and Two Pointers",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "window-012",
+      "problem": "Longest Bounded Frequency Substring",
+      "approach": "Repeated Frequency Counting",
+      "label": 6,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-056",
+      "problem": "Longest Bounded Frequency Substring",
+      "approach": "Frequency Based Sliding Window",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-004",
+      "problem": "Palindrome Partition Count",
+      "approach": "Validate Complete Partitions",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-057",
+      "problem": "Palindrome Partition Count",
+      "approach": "Early Palindrome Pruning",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-005",
+      "problem": "Combination Sum Count",
+      "approach": "Exhaustive Subset Enumeration",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-058",
+      "problem": "Combination Sum Count",
+      "approach": "Target Based Pruning",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-006",
+      "problem": "Word Search",
+      "approach": "Exhaustive Path Construction",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-059",
+      "problem": "Word Search",
+      "approach": "Character Based Pruning",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-007",
+      "problem": "Subset Sum Feasibility",
+      "approach": "Exhaustive Include Exclude",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-060",
+      "problem": "Subset Sum Feasibility",
+      "approach": "Remaining Sum Pruning",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-008",
+      "problem": "Graph Coloring Feasibility",
+      "approach": "Exhaustive Color Assignment",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-061",
+      "problem": "Graph Coloring Feasibility",
+      "approach": "Incremental Conflict Checking",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "backtrack-009",
+      "problem": "Restore IP Address Count",
+      "approach": "Exhaustive Segment Partitioning",
+      "label": 9,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-062",
+      "problem": "Restore IP Address Count",
+      "approach": "Segment Validation Pruning",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-005",
+      "problem": "Merge K Sorted Arrays",
+      "approach": "Repeated Minimum Search",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-063",
+      "problem": "Merge K Sorted Arrays",
+      "approach": "Min Heap K Way Merge",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-006",
+      "problem": "Top K Frequent Elements",
+      "approach": "Repeated Maximum Frequency Search",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-064",
+      "problem": "Top K Frequent Elements",
+      "approach": "Bounded Min Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-007",
+      "problem": "Running Median",
+      "approach": "Repeated Prefix Sorting",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-065",
+      "problem": "Running Median",
+      "approach": "Balanced Two Heaps",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-008",
+      "problem": "K Closest Points",
+      "approach": "Full Sorting",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-066",
+      "problem": "K Closest Points",
+      "approach": "Bounded Max Heap",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "heap-009",
+      "problem": "Minimum Meeting Rooms",
+      "approach": "Repeated Room Availability Scan",
+      "label": 7,
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "id": "eff-067",
+      "problem": "Minimum Meeting Rooms",
+      "approach": "Min Heap Room Scheduling",
+      "label": 0,
+      "status": "PASS",
+      "error": ""
+    }
+  ]
+}

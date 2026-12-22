@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hash-001",
+    "problem": "Intersection of Two Arrays",
+    "status": "PASS",
+    "cases": 4,
+    "detail": ""
+  },
+  {
+    "id": "eff-001",
+    "problem": "Intersection of Two Arrays",
+    "status": "PASS",
+    "cases": 4,
+    "detail": ""
+  },
+  {
+    "id": "bin-001",
+    "problem": "First Occurrence",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-002",
+    "problem": "First Occurrence",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "dp-001",
+    "problem": "Climbing Stairs",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-003",
+    "problem": "Climbing Stairs",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "window-001",
+    "problem": "Maximum Sum Subarray of Size K",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-004",
+    "problem": "Maximum Sum Subarray of Size K",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "sort-001",
+    "problem": "Sort Integer Array",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-005",
+    "problem": "Sort Integer Array",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  }
+]

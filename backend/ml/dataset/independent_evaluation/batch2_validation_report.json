@@ -1,0 +1,182 @@
+[
+  {
+    "id": "eval-010-brute",
+    "problem": "Sort Fixed Length Strings",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-010-optimal",
+    "problem": "Sort Fixed Length Strings",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-011-brute",
+    "problem": "Sort Linked List",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-011-optimal",
+    "problem": "Sort Linked List",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-012-brute",
+    "problem": "Sort Calendar Dates",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-012-optimal",
+    "problem": "Sort Calendar Dates",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-013-brute",
+    "problem": "Shortest Unsorted Continuous Subarray",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-013-optimal",
+    "problem": "Shortest Unsorted Continuous Subarray",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-014-brute",
+    "problem": "Matrix Chain Multiplication",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-014-optimal",
+    "problem": "Matrix Chain Multiplication",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-015-brute",
+    "problem": "Longest Increasing Subsequence",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-015-optimal",
+    "problem": "Longest Increasing Subsequence",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-016-brute",
+    "problem": "Boolean Parenthesization Count",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-016-optimal",
+    "problem": "Boolean Parenthesization Count",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-017-brute",
+    "problem": "Minimum Window Substring",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-017-optimal",
+    "problem": "Minimum Window Substring",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-018-brute",
+    "problem": "Trapping Rain Water",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-018-optimal",
+    "problem": "Trapping Rain Water",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-019-brute",
+    "problem": "Interval List Intersection",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-019-optimal",
+    "problem": "Interval List Intersection",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  }
+]

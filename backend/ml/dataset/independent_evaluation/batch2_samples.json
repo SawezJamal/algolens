@@ -1,0 +1,182 @@
+[
+  {
+    "id": "eval-010-brute",
+    "problem": "Sort Fixed Length Strings",
+    "group": "eval-fixed-string-radix",
+    "label": 4,
+    "problemContext": "Sort lowercase strings of equal length in lexicographic order. String lengths may be zero. Alphabet contains 26 letters.",
+    "approach": "Comparison sorting. O(n log n L) worst-case character work.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<string> solve(vector<string>& a) {\n    vector<string> result = a;\n    sort(result.begin(), result.end());\n    return result;\n}"
+  },
+  {
+    "id": "eval-010-optimal",
+    "problem": "Sort Fixed Length Strings",
+    "group": "eval-fixed-string-radix",
+    "label": 0,
+    "problemContext": "Sort lowercase strings of equal length in lexicographic order. String lengths may be zero. Alphabet contains 26 letters.",
+    "approach": "Stable radix sorting. O(L(n+26)) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<string> solve(vector<string>& a) {\n    vector<string> result = a;\n\n    if (result.empty()) return result;\n\n    int n = result.size();\n    int len = result[0].size();\n\n    vector<string> temp(n);\n\n    for (int pos = len - 1; pos >= 0; pos--) {\n        int count[26] = {};\n\n        for (const string& s : result) {\n            count[s[pos] - 'a']++;\n        }\n\n        for (int i = 1; i < 26; i++) {\n            count[i] += count[i - 1];\n        }\n\n        for (int i = n - 1; i >= 0; i--) {\n            int key = result[i][pos] - 'a';\n            temp[--count[key]] = move(result[i]);\n        }\n\n        result.swap(temp);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eval-011-brute",
+    "problem": "Sort Linked List",
+    "group": "eval-linked-list-merge-sort",
+    "label": 4,
+    "problemContext": "Sort a singly linked list of integers in ascending order. Duplicate values and empty lists are allowed.",
+    "approach": "Bubble sort by swapping adjacent node values. O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node {\n    int val;\n    Node* next;\n\n    Node(int x): val(x), next(nullptr) {}\n};\n\nNode* solve(Node* head) {\n    if (!head) return head;\n\n    bool changed;\n\n    do {\n        changed = false;\n        Node* p = head;\n\n        while (p && p->next) {\n            if (p->val > p->next->val) {\n                swap(p->val, p->next->val);\n                changed = true;\n            }\n\n            p = p->next;\n        }\n    } while (changed);\n\n    return head;\n}"
+  },
+  {
+    "id": "eval-011-optimal",
+    "problem": "Sort Linked List",
+    "group": "eval-linked-list-merge-sort",
+    "label": 0,
+    "problemContext": "Sort a singly linked list of integers in ascending order. Duplicate values and empty lists are allowed.",
+    "approach": "Merge sort by relinking nodes. O(n log n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node {\n    int val;\n    Node* next;\n\n    Node(int x): val(x), next(nullptr) {}\n};\n\nNode* mergeLists(Node* a, Node* b) {\n    Node dummy(0);\n    Node* tail = &dummy;\n\n    while (a && b) {\n        if (a->val <= b->val) {\n            tail->next = a;\n            a = a->next;\n        } else {\n            tail->next = b;\n            b = b->next;\n        }\n\n        tail = tail->next;\n    }\n\n    tail->next = a ? a : b;\n\n    return dummy.next;\n}\n\nNode* solve(Node* head) {\n    if (!head || !head->next) return head;\n\n    Node* slow = head;\n    Node* fast = head->next;\n\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n\n    Node* right = slow->next;\n    slow->next = nullptr;\n\n    Node* leftSorted = solve(head);\n    Node* rightSorted = solve(right);\n\n    return mergeLists(leftSorted, rightSorted);\n}"
+  },
+  {
+    "id": "eval-012-brute",
+    "problem": "Sort Calendar Dates",
+    "group": "eval-calendar-date-radix",
+    "label": 4,
+    "problemContext": "Sort valid calendar dates represented as integer triples year month day. Years range from 1900 to 2100 inclusive. Return chronological order.",
+    "approach": "Comparison sorting of date triples. O(n log n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> solve(vector<vector<int>>& dates) {\n    vector<vector<int>> result = dates;\n\n    sort(result.begin(), result.end());\n\n    return result;\n}"
+  },
+  {
+    "id": "eval-012-optimal",
+    "problem": "Sort Calendar Dates",
+    "group": "eval-calendar-date-radix",
+    "label": 0,
+    "problemContext": "Sort valid calendar dates represented as integer triples year month day. Years range from 1900 to 2100 inclusive. Return chronological order.",
+    "approach": "Three stable counting sort passes. O(n+201) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> solve(vector<vector<int>>& dates) {\n    vector<vector<int>> result = dates;\n    int n = result.size();\n\n    vector<vector<int>> temp(n);\n\n    for (int field = 2; field >= 0; field--) {\n        int offset = field == 0 ? 1900 : 1;\n\n        int range = field == 0 ? 201 :\n                    field == 1 ? 12 : 31;\n\n        vector<int> count(range, 0);\n\n        for (const auto& d : result) {\n            count[d[field] - offset]++;\n        }\n\n        for (int i = 1; i < range; i++) {\n            count[i] += count[i - 1];\n        }\n\n        for (int i = n - 1; i >= 0; i--) {\n            int key = result[i][field] - offset;\n\n            temp[--count[key]] = move(result[i]);\n        }\n\n        result.swap(temp);\n    }\n\n    return result;\n}"
+  },
+  {
+    "id": "eval-013-brute",
+    "problem": "Shortest Unsorted Continuous Subarray",
+    "group": "eval-unsorted-subarray-boundaries",
+    "label": 4,
+    "problemContext": "Return the length of the shortest contiguous integer subarray which must be sorted so that the entire array becomes nondecreasing. Return zero if already sorted.",
+    "approach": "Sort a copy and compare positions. O(n log n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    vector<int> b = a;\n    sort(b.begin(), b.end());\n\n    int n = a.size();\n    int left = 0;\n\n    while (left < n && a[left] == b[left]) {\n        left++;\n    }\n\n    if (left == n) return 0;\n\n    int right = n - 1;\n\n    while (a[right] == b[right]) {\n        right--;\n    }\n\n    return right - left + 1;\n}"
+  },
+  {
+    "id": "eval-013-optimal",
+    "problem": "Shortest Unsorted Continuous Subarray",
+    "group": "eval-unsorted-subarray-boundaries",
+    "label": 0,
+    "problemContext": "Return the length of the shortest contiguous integer subarray which must be sorted so that the entire array becomes nondecreasing. Return zero if already sorted.",
+    "approach": "Track running maximum and minimum boundaries. O(n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int n = a.size();\n\n    if (n < 2) return 0;\n\n    int maximum = a[0];\n    int minimum = a[n - 1];\n\n    int left = n;\n    int right = -1;\n\n    for (int i = 1; i < n; i++) {\n        if (a[i] < maximum) {\n            right = i;\n        }\n\n        maximum = max(maximum, a[i]);\n    }\n\n    for (int i = n - 2; i >= 0; i--) {\n        if (a[i] > minimum) {\n            left = i;\n        }\n\n        minimum = min(minimum, a[i]);\n    }\n\n    return right == -1 ? 0 : right - left + 1;\n}"
+  },
+  {
+    "id": "eval-014-brute",
+    "problem": "Matrix Chain Multiplication",
+    "group": "eval-matrix-chain-interval-dp",
+    "label": 5,
+    "problemContext": "Given positive matrix dimensions, find the minimum scalar multiplications needed to multiply the matrix chain. At least two dimensions are supplied. All costs fit long long.",
+    "approach": "Recursively enumerate every possible split. Exponential time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long cost(vector<int>& p, int i, int j) {\n    if (i == j) return 0;\n\n    long long best = LLONG_MAX;\n\n    for (int k = i; k < j; k++) {\n        long long value =\n            cost(p, i, k) +\n            cost(p, k + 1, j) +\n            1LL * p[i - 1] * p[k] * p[j];\n\n        best = min(best, value);\n    }\n\n    return best;\n}\n\nlong long solve(vector<int>& p) {\n    return cost(p, 1, p.size() - 1);\n}"
+  },
+  {
+    "id": "eval-014-optimal",
+    "problem": "Matrix Chain Multiplication",
+    "group": "eval-matrix-chain-interval-dp",
+    "label": 0,
+    "problemContext": "Given positive matrix dimensions, find the minimum scalar multiplications needed to multiply the matrix chain. At least two dimensions are supplied. All costs fit long long.",
+    "approach": "Tabulate optimal costs for every interval. O(n^3) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& p) {\n    int n = p.size() - 1;\n\n    vector<vector<long long>> dp(\n        n + 1,\n        vector<long long>(n + 1, 0)\n    );\n\n    for (int len = 2; len <= n; len++) {\n        for (int i = 1; i + len - 1 <= n; i++) {\n            int j = i + len - 1;\n\n            dp[i][j] = LLONG_MAX;\n\n            for (int k = i; k < j; k++) {\n                dp[i][j] = min(\n                    dp[i][j],\n                    dp[i][k] +\n                    dp[k + 1][j] +\n                    1LL * p[i - 1] * p[k] * p[j]\n                );\n            }\n        }\n    }\n\n    return dp[1][n];\n}"
+  },
+  {
+    "id": "eval-015-brute",
+    "problem": "Longest Increasing Subsequence",
+    "group": "eval-increasing-subsequence-dp",
+    "label": 5,
+    "problemContext": "Return the maximum length of a strictly increasing subsequence of an integer array. Elements need not be contiguous. Empty input returns zero.",
+    "approach": "Enumerate include and exclude choices recursively. O(2^n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint search(vector<int>& a, int i, int previous) {\n    if (i == (int)a.size()) return 0;\n\n    int best = search(a, i + 1, previous);\n\n    if (previous == -1 || a[i] > a[previous]) {\n        best = max(\n            best,\n            1 + search(a, i + 1, i)\n        );\n    }\n\n    return best;\n}\n\nint solve(vector<int>& a) {\n    return search(a, 0, -1);\n}"
+  },
+  {
+    "id": "eval-015-optimal",
+    "problem": "Longest Increasing Subsequence",
+    "group": "eval-increasing-subsequence-dp",
+    "label": 0,
+    "problemContext": "Return the maximum length of a strictly increasing subsequence of an integer array. Elements need not be contiguous. Empty input returns zero.",
+    "approach": "Use subsequence length tabulation. O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int n = a.size();\n\n    if (n == 0) return 0;\n\n    vector<int> dp(n, 1);\n\n    int best = 1;\n\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            if (a[j] < a[i]) {\n                dp[i] = max(dp[i], dp[j] + 1);\n            }\n        }\n\n        best = max(best, dp[i]);\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "eval-016-brute",
+    "problem": "Boolean Parenthesization Count",
+    "group": "eval-boolean-expression-interval-dp",
+    "label": 5,
+    "problemContext": "Given a valid alternating expression of T and F operands and binary operators ampersand vertical bar or caret, count parenthesizations evaluating to true modulo 1000000007. Expression is nonempty.",
+    "approach": "Repeated recursive evaluation of all split positions. Exponential time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nconst long long MOD = 1000000007;\n\nlong long ways(string& s, int i, int j, bool want) {\n    if (i == j) {\n        return (s[i] == 'T') == want;\n    }\n\n    long long answer = 0;\n\n    for (int k = i + 1; k < j; k += 2) {\n        for (int a = 0; a <= 1; a++) {\n            for (int b = 0; b <= 1; b++) {\n                bool result;\n\n                if (s[k] == '&') result = a & b;\n                else if (s[k] == '|') result = a | b;\n                else result = a ^ b;\n\n                if (result == want) {\n                    answer = (\n                        answer +\n                        ways(s, i, k - 1, a) *\n                        ways(s, k + 1, j, b)\n                    ) % MOD;\n                }\n            }\n        }\n    }\n\n    return answer;\n}\n\nlong long solve(string s) {\n    return ways(s, 0, s.size() - 1, true);\n}"
+  },
+  {
+    "id": "eval-016-optimal",
+    "problem": "Boolean Parenthesization Count",
+    "group": "eval-boolean-expression-interval-dp",
+    "label": 0,
+    "problemContext": "Given a valid alternating expression of T and F operands and binary operators ampersand vertical bar or caret, count parenthesizations evaluating to true modulo 1000000007. Expression is nonempty.",
+    "approach": "Memoize true and false counts for each interval. O(n^3) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nconst long long MOD = 1000000007;\n\nlong long ways(\n    string& s,\n    int i,\n    int j,\n    int want,\n    vector<vector<vector<long long>>>& memo\n) {\n    if (i == j) {\n        return (s[i] == 'T') == want;\n    }\n\n    long long& cached = memo[i][j][want];\n\n    if (cached != -1) return cached;\n\n    long long answer = 0;\n\n    for (int k = i + 1; k < j; k += 2) {\n        for (int a = 0; a <= 1; a++) {\n            for (int b = 0; b <= 1; b++) {\n                bool result;\n\n                if (s[k] == '&') result = a & b;\n                else if (s[k] == '|') result = a | b;\n                else result = a ^ b;\n\n                if (result == want) {\n                    answer = (\n                        answer +\n                        ways(s, i, k - 1, a, memo) *\n                        ways(s, k + 1, j, b, memo)\n                    ) % MOD;\n                }\n            }\n        }\n    }\n\n    return cached = answer;\n}\n\nlong long solve(string s) {\n    int n = s.size();\n\n    vector<vector<vector<long long>>> memo(\n        n,\n        vector<vector<long long>>(\n            n,\n            vector<long long>(2, -1)\n        )\n    );\n\n    return ways(s, 0, n - 1, 1, memo);\n}"
+  },
+  {
+    "id": "eval-017-brute",
+    "problem": "Minimum Window Substring",
+    "group": "eval-minimum-covering-window",
+    "label": 6,
+    "problemContext": "Given strings s and t, return the shortest contiguous substring of s containing every character of t with its required multiplicity. Return the earliest window on ties and an empty string if no window exists. Characters are ASCII.",
+    "approach": "Restart character counting at every possible left boundary. O(n^2+m) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nstring solve(string s, string t) {\n    if (t.empty()) return \"\";\n\n    int need[256] = {};\n\n    for (unsigned char c : t) need[c]++;\n\n    int best = INT_MAX;\n    int start = -1;\n\n    for (int i = 0; i < (int)s.size(); i++) {\n        int have[256] = {};\n        int missing = t.size();\n\n        for (int j = i; j < (int)s.size(); j++) {\n            unsigned char c = s[j];\n\n            if (have[c] < need[c]) missing--;\n\n            have[c]++;\n\n            if (missing == 0) {\n                int len = j - i + 1;\n\n                if (len < best) {\n                    best = len;\n                    start = i;\n                }\n\n                break;\n            }\n        }\n    }\n\n    return start == -1 ? \"\" : s.substr(start, best);\n}"
+  },
+  {
+    "id": "eval-017-optimal",
+    "problem": "Minimum Window Substring",
+    "group": "eval-minimum-covering-window",
+    "label": 0,
+    "problemContext": "Given strings s and t, return the shortest contiguous substring of s containing every character of t with its required multiplicity. Return the earliest window on ties and an empty string if no window exists. Characters are ASCII.",
+    "approach": "Maintain a sliding frequency window. O(n+m) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nstring solve(string s, string t) {\n    if (t.empty()) return \"\";\n\n    int need[256] = {};\n    int have[256] = {};\n\n    for (unsigned char c : t) need[c]++;\n\n    int missing = t.size();\n    int left = 0;\n    int start = -1;\n    int best = INT_MAX;\n\n    for (int right = 0; right < (int)s.size(); right++) {\n        unsigned char c = s[right];\n\n        if (have[c] < need[c]) missing--;\n\n        have[c]++;\n\n        while (missing == 0) {\n            int len = right - left + 1;\n\n            if (len < best) {\n                best = len;\n                start = left;\n            }\n\n            unsigned char removed = s[left];\n\n            have[removed]--;\n\n            if (have[removed] < need[removed]) {\n                missing++;\n            }\n\n            left++;\n        }\n    }\n\n    return start == -1 ? \"\" : s.substr(start, best);\n}"
+  },
+  {
+    "id": "eval-018-brute",
+    "problem": "Trapping Rain Water",
+    "group": "eval-rainwater-two-pointer",
+    "label": 6,
+    "problemContext": "Given nonnegative integer heights of unit width bars, calculate total trapped rain water. Empty input returns zero. The result fits long long.",
+    "approach": "Recompute left and right maximum for each position. O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a) {\n    int n = a.size();\n\n    long long answer = 0;\n\n    for (int i = 0; i < n; i++) {\n        int left = 0;\n        int right = 0;\n\n        for (int j = 0; j <= i; j++) {\n            left = max(left, a[j]);\n        }\n\n        for (int j = i; j < n; j++) {\n            right = max(right, a[j]);\n        }\n\n        answer += min(left, right) - a[i];\n    }\n\n    return answer;\n}"
+  },
+  {
+    "id": "eval-018-optimal",
+    "problem": "Trapping Rain Water",
+    "group": "eval-rainwater-two-pointer",
+    "label": 0,
+    "problemContext": "Given nonnegative integer heights of unit width bars, calculate total trapped rain water. Empty input returns zero. The result fits long long.",
+    "approach": "Maintain boundary maxima with two pointers. O(n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a) {\n    if (a.empty()) return 0;\n\n    int left = 0;\n    int right = a.size() - 1;\n\n    int leftMax = 0;\n    int rightMax = 0;\n\n    long long answer = 0;\n\n    while (left <= right) {\n        if (a[left] <= a[right]) {\n            leftMax = max(leftMax, a[left]);\n\n            answer += leftMax - a[left];\n\n            left++;\n        } else {\n            rightMax = max(rightMax, a[right]);\n\n            answer += rightMax - a[right];\n\n            right--;\n        }\n    }\n\n    return answer;\n}"
+  },
+  {
+    "id": "eval-019-brute",
+    "problem": "Interval List Intersection",
+    "group": "eval-interval-intersection-two-pointer",
+    "label": 6,
+    "problemContext": "Given two lists of closed intervals sorted by starting value, with pairwise disjoint intervals within each list, return their intersections in ascending order.",
+    "approach": "Compare every interval from both lists. O(nm) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> solve(\n    vector<vector<int>>& a,\n    vector<vector<int>>& b\n) {\n    vector<vector<int>> answer;\n\n    for (const auto& x : a) {\n        for (const auto& y : b) {\n            int left = max(x[0], y[0]);\n            int right = min(x[1], y[1]);\n\n            if (left <= right) {\n                answer.push_back({left, right});\n            }\n        }\n    }\n\n    return answer;\n}"
+  },
+  {
+    "id": "eval-019-optimal",
+    "problem": "Interval List Intersection",
+    "group": "eval-interval-intersection-two-pointer",
+    "label": 0,
+    "problemContext": "Given two lists of closed intervals sorted by starting value, with pairwise disjoint intervals within each list, return their intersections in ascending order.",
+    "approach": "Advance the pointer with the earlier ending interval. O(n+m) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> solve(\n    vector<vector<int>>& a,\n    vector<vector<int>>& b\n) {\n    vector<vector<int>> answer;\n\n    int i = 0;\n    int j = 0;\n\n    while (i < (int)a.size() &&\n           j < (int)b.size()) {\n\n        int left = max(a[i][0], b[j][0]);\n        int right = min(a[i][1], b[j][1]);\n\n        if (left <= right) {\n            answer.push_back({left, right});\n        }\n\n        if (a[i][1] < b[j][1]) {\n            i++;\n        } else if (a[i][1] > b[j][1]) {\n            j++;\n        } else {\n            i++;\n            j++;\n        }\n    }\n\n    return answer;\n}"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "hash-002",
+    "problem": "First Unique Character",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-006",
+    "problem": "First Unique Character",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "hash-003",
+    "problem": "Count Distinct Elements",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-007",
+    "problem": "Count Distinct Elements",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "hash-006",
+    "problem": "Majority Element",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-068",
+    "problem": "Majority Element",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "hash-007",
+    "problem": "Longest Consecutive Sequence",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "eff-069",
+    "problem": "Longest Consecutive Sequence",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "hash-008",
+    "problem": "Isomorphic Strings",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "eff-070",
+    "problem": "Isomorphic Strings",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "hash-009",
+    "problem": "Subarray Sum Equals K",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "eff-071",
+    "problem": "Subarray Sum Equals K",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "sort-010",
+    "problem": "Minimum Moves to Equal Elements",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "eff-083",
+    "problem": "Minimum Moves to Equal Elements",
+    "status": "PASS",
+    "cases": 5,
+    "detail": ""
+  },
+  {
+    "id": "graph-010",
+    "problem": "Connected Components Using Edge List",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  },
+  {
+    "id": "eff-090",
+    "problem": "Connected Components Using Edge List",
+    "status": "PASS",
+    "cases": 6,
+    "detail": ""
+  }
+]

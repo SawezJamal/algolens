@@ -1,0 +1,59 @@
+{
+  "status": "frozen_before_model_evaluation",
+  "evaluationDatasetSHA256": "45663597a7c9852135e55b6070642291d5e1b9e8f55428eb3631325e3d6daee5",
+  "trainingDatasetSHA256": "24d98f84a6581b197ab05df3518445d3ec6c12ec35adbf792e87d60093bfd68f",
+  "featureExtractorSHA256": "8cc8bc965a7aad3c6bf80bdd666980438c5c8d8cddfa437894c38a7a02cd2755",
+  "frozenModelConfigSHA256": "104ac93bdeaa38c8754adb803fc9d71ce3094091977babe4b4b231c0df78cc56",
+  "trainingSourceSHA256": "41a6967b2ad7e0e189a520864a60475a98d3e182ab4df5a991a85659898f8616",
+  "totalSamples": 60,
+  "totalProblems": 30,
+  "totalGroups": 26,
+  "classDistribution": [
+    30,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    5,
+    3
+  ],
+  "functionalTestsPassed": 438,
+  "batchIntegrity": [
+    {
+      "batch": 1,
+      "samples": 18,
+      "passedTests": 132,
+      "samplesSHA256": "1d09d37b2d7741a1722b7bd94342139c65c0404c0dff0c2f2df37e74fe6d2e2d",
+      "validationReportSHA256": "bb25efd99720ff313b017fd7da9d20bcc3d99cf2c72ce4797b12b74d16cf429c"
+    },
+    {
+      "batch": 2,
+      "samples": 20,
+      "passedTests": 152,
+      "samplesSHA256": "5c7ab09bdd07845840c538138c90f2d6b412765efa1d509e7eae5103154b74fc",
+      "validationReportSHA256": "a258ec7c009209aad4f3d93de0175c0c045357f0ad78c857f57d7f5234f6d01f"
+    },
+    {
+      "batch": 3,
+      "samples": 22,
+      "passedTests": 154,
+      "samplesSHA256": "3d19c8cacb1c46526bfb78506f960e23e995545373e092b0ca0bc3aa092c1352",
+      "validationReportSHA256": "9102617602575718f4386a90977ed38ff69e595a777d563f6c2368ff050aa766"
+    }
+  ],
+  "relatedGroupChanges": 16,
+  "exactTrainingProblemOverlaps": 0,
+  "exactTrainingGroupOverlaps": 0,
+  "exactTrainingCodeOverlaps": 0,
+  "modelPredictionsPerformed": false,
+  "limitations": [
+    "Manually authored held-out benchmark",
+    "Exact overlap checks do not prove semantic independence",
+    "Efficient labels represent selected improved approaches",
+    "Functional tests are not exhaustive",
+    "Validation reports are matched by sample ID and problem"
+  ]
+}

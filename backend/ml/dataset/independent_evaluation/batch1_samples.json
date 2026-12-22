@@ -1,0 +1,164 @@
+[
+  {
+    "id": "eval-001-brute",
+    "problem": "Count Equal Row Column Pairs",
+    "group": "eval-row-column-matching",
+    "label": 1,
+    "problemContext": "Given a square integer matrix, count pairs of rows and columns containing identical sequences. Values may be negative. Matrix dimensions are at most 200.",
+    "approach": "Compare every row with every column. O(n^3) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<vector<int>>& a) {\n    int n = a.size();\n    int ans = 0;\n\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            bool equal = true;\n\n            for (int k = 0; k < n; k++) {\n                if (a[i][k] != a[k][j]) {\n                    equal = false;\n                    break;\n                }\n            }\n\n            if (equal) ans++;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-001-optimal",
+    "problem": "Count Equal Row Column Pairs",
+    "group": "eval-row-column-matching",
+    "label": 0,
+    "problemContext": "Given a square integer matrix, count pairs of rows and columns containing identical sequences. Values may be negative. Matrix dimensions are at most 200.",
+    "approach": "Hash complete row signatures and look up column signatures. Expected O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<vector<int>>& a) {\n    int n = a.size();\n    unordered_map<string, int> freq;\n\n    for (int i = 0; i < n; i++) {\n        string key;\n\n        for (int x : a[i]) {\n            key += to_string(x) + \",\";\n        }\n\n        freq[key]++;\n    }\n\n    int ans = 0;\n\n    for (int j = 0; j < n; j++) {\n        string key;\n\n        for (int i = 0; i < n; i++) {\n            key += to_string(a[i][j]) + \",\";\n        }\n\n        auto it = freq.find(key);\n\n        if (it != freq.end()) {\n            ans += it->second;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-002-brute",
+    "problem": "Count Shift Equivalent String Pairs",
+    "group": "eval-shifted-string-signatures",
+    "label": 1,
+    "problemContext": "Count unordered pairs of lowercase strings that can be transformed into one another by applying the same cyclic alphabet shift to every character. Strings in a matching pair must have equal lengths.",
+    "approach": "Compare every pair of strings. O(n^2 L) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<string>& a) {\n    long long ans = 0;\n\n    for (int i = 0; i < (int)a.size(); i++) {\n        for (int j = i + 1; j < (int)a.size(); j++) {\n\n            if (a[i].size() != a[j].size())\n                continue;\n\n            if (a[i].empty()) {\n                ans++;\n                continue;\n            }\n\n            int shift = (a[j][0] - a[i][0] + 26) % 26;\n            bool valid = true;\n\n            for (int k = 0; k < (int)a[i].size(); k++) {\n                if ((a[j][k] - a[i][k] + 26) % 26 != shift) {\n                    valid = false;\n                    break;\n                }\n            }\n\n            if (valid) ans++;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-002-optimal",
+    "problem": "Count Shift Equivalent String Pairs",
+    "group": "eval-shifted-string-signatures",
+    "label": 0,
+    "problemContext": "Count unordered pairs of lowercase strings that can be transformed into one another by applying the same cyclic alphabet shift to every character. Strings in a matching pair must have equal lengths.",
+    "approach": "Hash normalized cyclic difference signatures. Expected O(nL) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<string>& a) {\n    unordered_map<string, long long> freq;\n    long long ans = 0;\n\n    for (const string& s : a) {\n        string key;\n\n        if (!s.empty()) {\n            for (char c : s) {\n                key += char('a' + (c - s[0] + 26) % 26);\n            }\n        }\n\n        ans += freq[key];\n        freq[key]++;\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-003-brute",
+    "problem": "Minimum Index Sum of Common Strings",
+    "group": "eval-common-string-index",
+    "label": 1,
+    "problemContext": "Given two lists of distinct strings, return the minimum sum of indices of a string appearing in both lists. Return minus one if no common string exists.",
+    "approach": "Nested comparison of both lists. O(nm) string comparisons.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<string>& a, vector<string>& b) {\n    int best = INT_MAX;\n\n    for (int i = 0; i < (int)a.size(); i++) {\n        for (int j = 0; j < (int)b.size(); j++) {\n            if (a[i] == b[j]) {\n                best = min(best, i + j);\n            }\n        }\n    }\n\n    return best == INT_MAX ? -1 : best;\n}"
+  },
+  {
+    "id": "eval-003-optimal",
+    "problem": "Minimum Index Sum of Common Strings",
+    "group": "eval-common-string-index",
+    "label": 0,
+    "problemContext": "Given two lists of distinct strings, return the minimum sum of indices of a string appearing in both lists. Return minus one if no common string exists.",
+    "approach": "Store indices in a hash map. Expected O(n+m) dictionary operations.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<string>& a, vector<string>& b) {\n    unordered_map<string, int> positions;\n\n    for (int i = 0; i < (int)a.size(); i++) {\n        positions[a[i]] = i;\n    }\n\n    int best = INT_MAX;\n\n    for (int j = 0; j < (int)b.size(); j++) {\n        auto it = positions.find(b[j]);\n\n        if (it != positions.end()) {\n            best = min(best, it->second + j);\n        }\n    }\n\n    return best == INT_MAX ? -1 : best;\n}"
+  },
+  {
+    "id": "eval-004-brute",
+    "problem": "Single Element in Paired Array",
+    "group": "eval-paired-array-parity",
+    "label": 2,
+    "problemContext": "A nonempty sorted integer array contains exactly one element appearing once. Every other element appears exactly twice. Return the unique element.",
+    "approach": "Scan adjacent pairs. O(n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int n = a.size();\n\n    for (int i = 0; i + 1 < n; i += 2) {\n        if (a[i] != a[i + 1]) {\n            return a[i];\n        }\n    }\n\n    return a.back();\n}"
+  },
+  {
+    "id": "eval-004-optimal",
+    "problem": "Single Element in Paired Array",
+    "group": "eval-paired-array-parity",
+    "label": 0,
+    "problemContext": "A nonempty sorted integer array contains exactly one element appearing once. Every other element appears exactly twice. Return the unique element.",
+    "approach": "Binary search using pair alignment. O(log n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint solve(vector<int>& a) {\n    int low = 0;\n    int high = a.size() - 1;\n\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n\n        if (mid % 2 == 1) mid--;\n\n        if (a[mid] == a[mid + 1]) {\n            low = mid + 2;\n        } else {\n            high = mid;\n        }\n    }\n\n    return a[low];\n}"
+  },
+  {
+    "id": "eval-005-brute",
+    "problem": "Search Unknown Length Sorted Array",
+    "group": "eval-exponential-search",
+    "label": 2,
+    "problemContext": "Search for a target in a strictly increasing integer sequence through an indexed reader. The sequence length is unavailable to the search algorithm. Reading outside the sequence returns LLONG_MAX. Return the index or minus one.",
+    "approach": "Read successive positions until the target or a greater value is found. O(n) worst case.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long readAt(const vector<int>& a, long long i) {\n    if (i >= (long long)a.size()) return LLONG_MAX;\n    return a[i];\n}\n\nint solve(vector<int>& a, int target) {\n    long long i = 0;\n\n    while (true) {\n        long long value = readAt(a, i);\n\n        if (value == target) return i;\n        if (value > target) return -1;\n\n        i++;\n    }\n}"
+  },
+  {
+    "id": "eval-005-optimal",
+    "problem": "Search Unknown Length Sorted Array",
+    "group": "eval-exponential-search",
+    "label": 0,
+    "problemContext": "Search for a target in a strictly increasing integer sequence through an indexed reader. The sequence length is unavailable to the search algorithm. Reading outside the sequence returns LLONG_MAX. Return the index or minus one.",
+    "approach": "Expand the search boundary exponentially and apply binary search. O(log n) worst case.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long readAt(const vector<int>& a, long long i) {\n    if (i >= (long long)a.size()) return LLONG_MAX;\n    return a[i];\n}\n\nint solve(vector<int>& a, int target) {\n    long long low = 0;\n    long long high = 1;\n\n    while (readAt(a, high) < target) {\n        low = high + 1;\n        high *= 2;\n    }\n\n    while (low <= high) {\n        long long mid = low + (high - low) / 2;\n        long long value = readAt(a, mid);\n\n        if (value == target) return mid;\n\n        if (value < target) {\n            low = mid + 1;\n        } else {\n            high = mid - 1;\n        }\n    }\n\n    return -1;\n}"
+  },
+  {
+    "id": "eval-006-brute",
+    "problem": "Find Right Interval",
+    "group": "eval-interval-successor",
+    "label": 2,
+    "problemContext": "Given intervals with distinct starting values, return for each interval the original index of the interval having the smallest start greater than or equal to its end. Return minus one when no such interval exists.",
+    "approach": "Scan every interval for each query. O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<vector<int>>& a) {\n    int n = a.size();\n    vector<int> ans(n, -1);\n\n    for (int i = 0; i < n; i++) {\n        long long best = LLONG_MAX;\n\n        for (int j = 0; j < n; j++) {\n            if (a[j][0] >= a[i][1] &&\n                a[j][0] < best) {\n\n                best = a[j][0];\n                ans[i] = j;\n            }\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-006-optimal",
+    "problem": "Find Right Interval",
+    "group": "eval-interval-successor",
+    "label": 0,
+    "problemContext": "Given intervals with distinct starting values, return for each interval the original index of the interval having the smallest start greater than or equal to its end. Return minus one when no such interval exists.",
+    "approach": "Sort starting values and use lower bound. O(n log n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<vector<int>>& a) {\n    int n = a.size();\n    vector<pair<int, int>> starts;\n\n    for (int i = 0; i < n; i++) {\n        starts.push_back({a[i][0], i});\n    }\n\n    sort(starts.begin(), starts.end());\n\n    vector<int> ans(n, -1);\n\n    for (int i = 0; i < n; i++) {\n        auto it = lower_bound(\n            starts.begin(),\n            starts.end(),\n            make_pair(a[i][1], INT_MIN)\n        );\n\n        if (it != starts.end()) {\n            ans[i] = it->second;\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-007-brute",
+    "problem": "Daily Temperatures",
+    "group": "eval-next-greater-monotonic-stack",
+    "label": 3,
+    "problemContext": "Given daily temperatures, return the number of days until a strictly warmer temperature for each day. Return zero if no warmer future day exists.",
+    "approach": "Scan subsequent days for each position. O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int>& a) {\n    int n = a.size();\n    vector<int> ans(n, 0);\n\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (a[j] > a[i]) {\n                ans[i] = j - i;\n                break;\n            }\n        }\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-007-optimal",
+    "problem": "Daily Temperatures",
+    "group": "eval-next-greater-monotonic-stack",
+    "label": 0,
+    "problemContext": "Given daily temperatures, return the number of days until a strictly warmer temperature for each day. Return zero if no warmer future day exists.",
+    "approach": "Maintain unresolved positions using a monotonic stack. O(n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> solve(vector<int>& a) {\n    int n = a.size();\n    vector<int> ans(n, 0);\n    stack<int> pending;\n\n    for (int i = 0; i < n; i++) {\n        while (!pending.empty() &&\n               a[i] > a[pending.top()]) {\n\n            int j = pending.top();\n            pending.pop();\n\n            ans[j] = i - j;\n        }\n\n        pending.push(i);\n    }\n\n    return ans;\n}"
+  },
+  {
+    "id": "eval-008-brute",
+    "problem": "Largest Rectangle in Histogram",
+    "group": "eval-histogram-monotonic-stack",
+    "label": 3,
+    "problemContext": "Given nonnegative histogram bar heights with unit width, return the maximum rectangular area formed by contiguous bars. Return zero for an empty histogram.",
+    "approach": "Enumerate all contiguous intervals. O(n^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a) {\n    long long best = 0;\n    int n = a.size();\n\n    for (int i = 0; i < n; i++) {\n        int minimum = INT_MAX;\n\n        for (int j = i; j < n; j++) {\n            minimum = min(minimum, a[j]);\n\n            best = max(\n                best,\n                1LL * minimum * (j - i + 1)\n            );\n        }\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "eval-008-optimal",
+    "problem": "Largest Rectangle in Histogram",
+    "group": "eval-histogram-monotonic-stack",
+    "label": 0,
+    "problemContext": "Given nonnegative histogram bar heights with unit width, return the maximum rectangular area formed by contiguous bars. Return zero for an empty histogram.",
+    "approach": "Use a monotonic stack to determine rectangle boundaries. O(n) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<int>& a) {\n    int n = a.size();\n    stack<int> st;\n    long long best = 0;\n\n    for (int i = 0; i <= n; i++) {\n        int current = i == n ? 0 : a[i];\n\n        while (!st.empty() &&\n               a[st.top()] > current) {\n\n            int height = a[st.top()];\n            st.pop();\n\n            int left = st.empty() ? -1 : st.top();\n\n            best = max(\n                best,\n                1LL * height * (i - left - 1)\n            );\n        }\n\n        if (i < n) st.push(i);\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "eval-009-brute",
+    "problem": "Maximum Sum Rectangle",
+    "group": "eval-matrix-rectangle-aggregation",
+    "label": 3,
+    "problemContext": "Given a nonempty rectangular integer matrix, return the maximum sum of a nonempty axis-aligned rectangular region. Negative values are allowed. Intermediate sums fit long long.",
+    "approach": "Enumerate all rectangles using a two-dimensional prefix sum. O(r^2 c^2) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<vector<int>>& a) {\n    int r = a.size();\n    int c = a[0].size();\n\n    vector<vector<long long>> prefix(\n        r + 1,\n        vector<long long>(c + 1, 0)\n    );\n\n    for (int i = 1; i <= r; i++) {\n        for (int j = 1; j <= c; j++) {\n            prefix[i][j] =\n                a[i - 1][j - 1] +\n                prefix[i - 1][j] +\n                prefix[i][j - 1] -\n                prefix[i - 1][j - 1];\n        }\n    }\n\n    long long best = LLONG_MIN;\n\n    for (int top = 0; top < r; top++) {\n        for (int bottom = top + 1; bottom <= r; bottom++) {\n            for (int left = 0; left < c; left++) {\n                for (int right = left + 1; right <= c; right++) {\n\n                    long long sum =\n                        prefix[bottom][right] -\n                        prefix[top][right] -\n                        prefix[bottom][left] +\n                        prefix[top][left];\n\n                    best = max(best, sum);\n                }\n            }\n        }\n    }\n\n    return best;\n}"
+  },
+  {
+    "id": "eval-009-optimal",
+    "problem": "Maximum Sum Rectangle",
+    "group": "eval-matrix-rectangle-aggregation",
+    "label": 0,
+    "problemContext": "Given a nonempty rectangular integer matrix, return the maximum sum of a nonempty axis-aligned rectangular region. Negative values are allowed. Intermediate sums fit long long.",
+    "approach": "Compress row ranges and apply a linear maximum subarray scan. O(r^2 c) time.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\nlong long solve(vector<vector<int>>& a) {\n    int r = a.size();\n    int c = a[0].size();\n\n    long long best = LLONG_MIN;\n\n    for (int top = 0; top < r; top++) {\n        vector<long long> sums(c, 0);\n\n        for (int bottom = top; bottom < r; bottom++) {\n\n            for (int j = 0; j < c; j++) {\n                sums[j] += a[bottom][j];\n            }\n\n            long long current = sums[0];\n            best = max(best, current);\n\n            for (int j = 1; j < c; j++) {\n                current = max(\n                    sums[j],\n                    current + sums[j]\n                );\n\n                best = max(best, current);\n            }\n        }\n    }\n\n    return best;\n}"
+  }
+]

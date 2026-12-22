@@ -1,0 +1,164 @@
+[
+  {
+    "id": "eval-001-brute",
+    "problem": "Count Equal Row Column Pairs",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-001-optimal",
+    "problem": "Count Equal Row Column Pairs",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-002-brute",
+    "problem": "Count Shift Equivalent String Pairs",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-002-optimal",
+    "problem": "Count Shift Equivalent String Pairs",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-003-brute",
+    "problem": "Minimum Index Sum of Common Strings",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-003-optimal",
+    "problem": "Minimum Index Sum of Common Strings",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-004-brute",
+    "problem": "Single Element in Paired Array",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-004-optimal",
+    "problem": "Single Element in Paired Array",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-005-brute",
+    "problem": "Search Unknown Length Sorted Array",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-005-optimal",
+    "problem": "Search Unknown Length Sorted Array",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-006-brute",
+    "problem": "Find Right Interval",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-006-optimal",
+    "problem": "Find Right Interval",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-007-brute",
+    "problem": "Daily Temperatures",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-007-optimal",
+    "problem": "Daily Temperatures",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 7,
+    "passedCases": 7,
+    "detail": ""
+  },
+  {
+    "id": "eval-008-brute",
+    "problem": "Largest Rectangle in Histogram",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-008-optimal",
+    "problem": "Largest Rectangle in Histogram",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-009-brute",
+    "problem": "Maximum Sum Rectangle",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  },
+  {
+    "id": "eval-009-optimal",
+    "problem": "Maximum Sum Rectangle",
+    "status": "PASS",
+    "compiled": true,
+    "cases": 8,
+    "passedCases": 8,
+    "detail": ""
+  }
+]

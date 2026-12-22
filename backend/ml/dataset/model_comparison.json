@@ -1,0 +1,1035 @@
+{
+  "A: Multiclass Balanced": {
+    "accuracy": 0.5833333333333334,
+    "macroF1": 0.5569940476190476,
+    "efficientRecall": 0.4523809523809524,
+    "optimizationRecall": 0.9285714285714286,
+    "optimizationCategoryAccuracy": 0.7142857142857143,
+    "meanConfidence": 0.5026155081690796,
+    "confusionMatrix": [
+      [
+        19,
+        2,
+        4,
+        2,
+        1,
+        0,
+        0,
+        0,
+        11,
+        3
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    ],
+    "errors": [
+      {
+        "id": "eff-002",
+        "problem": "First Occurrence",
+        "actual": "Efficient",
+        "predicted": "Binary Search Opportunity",
+        "confidence": 36.58888888888889
+      },
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 33.12962962962963
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": "Sorting Optimization",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 39.61111111111111
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": "Efficient",
+        "predicted": "Sorting Optimization",
+        "confidence": 88.75
+      },
+      {
+        "id": "eff-006",
+        "problem": "First Unique Character",
+        "actual": "Efficient",
+        "predicted": "Hashing Opportunity",
+        "confidence": 35.172222222222224
+      },
+      {
+        "id": "eff-007",
+        "problem": "Count Distinct Elements",
+        "actual": "Efficient",
+        "predicted": "Hashing Opportunity",
+        "confidence": 47.605555555555554
+      },
+      {
+        "id": "eff-008",
+        "problem": "Last Occurrence",
+        "actual": "Efficient",
+        "predicted": "Binary Search Opportunity",
+        "confidence": 36.58888888888889
+      },
+      {
+        "id": "eff-009",
+        "problem": "Integer Square Root",
+        "actual": "Efficient",
+        "predicted": "Binary Search Opportunity",
+        "confidence": 43.48888888888889
+      },
+      {
+        "id": "nested-001",
+        "problem": "Maximum Stock Profit",
+        "actual": "Nested Loop Optimization",
+        "predicted": "Hashing Opportunity",
+        "confidence": 34.61111111111111
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": "Heap Optimization",
+        "predicted": "Sorting Optimization",
+        "confidence": 49.2361111111111
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": "Heap Optimization",
+        "predicted": "Efficient",
+        "confidence": 35.74113756613757
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 78.08333333333334
+      },
+      {
+        "id": "eff-015",
+        "problem": "Unweighted Shortest Path",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 77.41666666666667
+      },
+      {
+        "id": "eff-016",
+        "problem": "Generate Parentheses",
+        "actual": "Efficient",
+        "predicted": "Backtracking / Recursion",
+        "confidence": 72.71428571428571
+      },
+      {
+        "id": "eff-017",
+        "problem": "Generate Combinations",
+        "actual": "Efficient",
+        "predicted": "Backtracking / Recursion",
+        "confidence": 58.916666666666664
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 22.916666666666664
+      },
+      {
+        "id": "eff-023",
+        "problem": "Longest Common Subsequence",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 25.333333333333336
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 33.12962962962963
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": "Efficient",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 54.462962962962955
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 52.57539682539682
+      },
+      {
+        "id": "eff-027",
+        "problem": "Count Connected Components",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 78.33333333333333
+      },
+      {
+        "id": "sort-004",
+        "problem": "Target Membership",
+        "actual": "Sorting Optimization",
+        "predicted": "Heap Optimization",
+        "confidence": 31.805555555555554
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": "Nested Loop Optimization",
+        "predicted": "Efficient",
+        "confidence": 41.06296296296297
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": "Hashing Opportunity",
+        "predicted": "Efficient",
+        "confidence": 37.00370370370371
+      },
+      {
+        "id": "eff-031",
+        "problem": "Minimum Feasible Capacity",
+        "actual": "Efficient",
+        "predicted": "Binary Search Opportunity",
+        "confidence": 40.18055555555555
+      },
+      {
+        "id": "eff-034",
+        "problem": "Edit Distance",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 25.666666666666664
+      },
+      {
+        "id": "window-004",
+        "problem": "Move Zeroes",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 27.96719576719576
+      },
+      {
+        "id": "eff-035",
+        "problem": "Move Zeroes",
+        "actual": "Efficient",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 37.494179894179894
+      },
+      {
+        "id": "eff-037",
+        "problem": "Bipartite Graph Check",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 71.41666666666666
+      },
+      {
+        "id": "backtrack-003",
+        "problem": "N Queens Count",
+        "actual": "Backtracking / Recursion",
+        "predicted": "Graph Traversal",
+        "confidence": 22.444444444444446
+      },
+      {
+        "id": "eff-038",
+        "problem": "N Queens Count",
+        "actual": "Efficient",
+        "predicted": "Backtracking / Recursion",
+        "confidence": 49.944444444444436
+      },
+      {
+        "id": "eff-039",
+        "problem": "Weighted Shortest Path",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 62.33333333333333
+      },
+      {
+        "id": "eff-040",
+        "problem": "Course Schedule Feasibility",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 54.666666666666664
+      },
+      {
+        "id": "eff-041",
+        "problem": "First Redundant Connection",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 42.333333333333336
+      },
+      {
+        "id": "eff-042",
+        "problem": "Minimum Spanning Tree Cost",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 32.0
+      }
+    ]
+  },
+  "B: Multiclass Unweighted": {
+    "accuracy": 0.6666666666666666,
+    "macroF1": 0.48922500720253526,
+    "efficientRecall": 0.8095238095238095,
+    "optimizationRecall": 0.6904761904761905,
+    "optimizationCategoryAccuracy": 0.5238095238095238,
+    "meanConfidence": 0.6025062124694478,
+    "confusionMatrix": [
+      [
+        34,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "errors": [
+      {
+        "id": "bin-001",
+        "problem": "First Occurrence",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 62.404161579161574
+      },
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 33.416666666666664
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": "Sorting Optimization",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 35.47222222222222
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": "Efficient",
+        "predicted": "Sorting Optimization",
+        "confidence": 74.33333333333333
+      },
+      {
+        "id": "bin-002",
+        "problem": "Last Occurrence",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 62.404161579161574
+      },
+      {
+        "id": "bin-003",
+        "problem": "Integer Square Root",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 54.848528704411045
+      },
+      {
+        "id": "nested-001",
+        "problem": "Maximum Stock Profit",
+        "actual": "Nested Loop Optimization",
+        "predicted": "Hashing Opportunity",
+        "confidence": 34.333333333333336
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": "Heap Optimization",
+        "predicted": "Sorting Optimization",
+        "confidence": 57.12182077182077
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": "Heap Optimization",
+        "predicted": "Efficient",
+        "confidence": 82.6795954045954
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 46.370370370370374
+      },
+      {
+        "id": "backtrack-001",
+        "problem": "Generate Parentheses",
+        "actual": "Backtracking / Recursion",
+        "predicted": "Efficient",
+        "confidence": 71.26346153846154
+      },
+      {
+        "id": "eff-016",
+        "problem": "Generate Parentheses",
+        "actual": "Efficient",
+        "predicted": "Backtracking / Recursion",
+        "confidence": 38.67752525252525
+      },
+      {
+        "id": "backtrack-002",
+        "problem": "Generate Combinations",
+        "actual": "Backtracking / Recursion",
+        "predicted": "Efficient",
+        "confidence": 46.70185185185185
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 25.666666666666664
+      },
+      {
+        "id": "eff-023",
+        "problem": "Longest Common Subsequence",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 29.333333333333332
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 33.416666666666664
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": "Efficient",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 43.666666666666664
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 42.38333333333333
+      },
+      {
+        "id": "eff-027",
+        "problem": "Count Connected Components",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 54.03703703703704
+      },
+      {
+        "id": "sort-004",
+        "problem": "Target Membership",
+        "actual": "Sorting Optimization",
+        "predicted": "Efficient",
+        "confidence": 59.39616402116402
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": "Nested Loop Optimization",
+        "predicted": "Efficient",
+        "confidence": 84.98688849277085
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": "Hashing Opportunity",
+        "predicted": "Efficient",
+        "confidence": 68.31836997425232
+      },
+      {
+        "id": "bin-004",
+        "problem": "Minimum Feasible Capacity",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 47.580128205128204
+      },
+      {
+        "id": "eff-034",
+        "problem": "Edit Distance",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 28.999999999999996
+      },
+      {
+        "id": "window-004",
+        "problem": "Move Zeroes",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Graph Traversal",
+        "confidence": 21.944444444444446
+      },
+      {
+        "id": "backtrack-003",
+        "problem": "N Queens Count",
+        "actual": "Backtracking / Recursion",
+        "predicted": "Efficient",
+        "confidence": 35.31666666666667
+      },
+      {
+        "id": "graph-006",
+        "problem": "Course Schedule Feasibility",
+        "actual": "Graph Traversal",
+        "predicted": "Efficient",
+        "confidence": 36.92156862745098
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": "Graph Traversal",
+        "predicted": "Efficient",
+        "confidence": 64.04444444444444
+      }
+    ]
+  },
+  "C: Hierarchical": {
+    "accuracy": 0.6666666666666666,
+    "macroF1": 0.5346031746031745,
+    "efficientRecall": 0.7619047619047619,
+    "optimizationRecall": 0.7619047619047619,
+    "optimizationCategoryAccuracy": 0.5714285714285714,
+    "meanConfidence": 0.5745882865058534,
+    "confusionMatrix": [
+      [
+        32,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        5,
+        2
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "errors": [
+      {
+        "id": "bin-001",
+        "problem": "First Occurrence",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 56.92618916457926
+      },
+      {
+        "id": "window-001",
+        "problem": "Maximum Sum Subarray of Size K",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 24.69396311858077
+      },
+      {
+        "id": "sort-001",
+        "problem": "Sort Integer Array",
+        "actual": "Sorting Optimization",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 33.60991508491509
+      },
+      {
+        "id": "eff-005",
+        "problem": "Sort Integer Array",
+        "actual": "Efficient",
+        "predicted": "Sorting Optimization",
+        "confidence": 62.88603455322818
+      },
+      {
+        "id": "bin-002",
+        "problem": "Last Occurrence",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 56.92618916457926
+      },
+      {
+        "id": "bin-003",
+        "problem": "Integer Square Root",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 55.23986043912517
+      },
+      {
+        "id": "nested-001",
+        "problem": "Maximum Stock Profit",
+        "actual": "Nested Loop Optimization",
+        "predicted": "Two Pointer / Sliding Window",
+        "confidence": 34.26182733007733
+      },
+      {
+        "id": "heap-001",
+        "problem": "Kth Largest Element",
+        "actual": "Heap Optimization",
+        "predicted": "Sorting Optimization",
+        "confidence": 39.53867473205807
+      },
+      {
+        "id": "heap-003",
+        "problem": "Kth Smallest Element",
+        "actual": "Heap Optimization",
+        "predicted": "Efficient",
+        "confidence": 75.78342999592998
+      },
+      {
+        "id": "eff-014",
+        "problem": "Graph Path Exists",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 43.085562699827406
+      },
+      {
+        "id": "backtrack-001",
+        "problem": "Generate Parentheses",
+        "actual": "Backtracking / Recursion",
+        "predicted": "Efficient",
+        "confidence": 74.8290927482104
+      },
+      {
+        "id": "eff-016",
+        "problem": "Generate Parentheses",
+        "actual": "Efficient",
+        "predicted": "Backtracking / Recursion",
+        "confidence": 44.57968121693121
+      },
+      {
+        "id": "eff-017",
+        "problem": "Generate Combinations",
+        "actual": "Efficient",
+        "predicted": "Backtracking / Recursion",
+        "confidence": 31.26186948853616
+      },
+      {
+        "id": "eff-018",
+        "problem": "Product Except Self",
+        "actual": "Efficient",
+        "predicted": "Binary Search Opportunity",
+        "confidence": 10.912272019919078
+      },
+      {
+        "id": "eff-020",
+        "problem": "Sort Colors",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 26.84053683353683
+      },
+      {
+        "id": "eff-023",
+        "problem": "Longest Common Subsequence",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 26.851111111111116
+      },
+      {
+        "id": "window-002",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 24.69396311858077
+      },
+      {
+        "id": "eff-024",
+        "problem": "Minimum Size Subarray Sum",
+        "actual": "Efficient",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 40.12511297852474
+      },
+      {
+        "id": "window-003",
+        "problem": "Container With Most Water",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 41.598322987973596
+      },
+      {
+        "id": "eff-027",
+        "problem": "Count Connected Components",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 41.84339427892368
+      },
+      {
+        "id": "sort-004",
+        "problem": "Target Membership",
+        "actual": "Sorting Optimization",
+        "predicted": "Efficient",
+        "confidence": 55.015006099564935
+      },
+      {
+        "id": "nested-004",
+        "problem": "Sum of Absolute Deviations",
+        "actual": "Nested Loop Optimization",
+        "predicted": "Efficient",
+        "confidence": 77.51451835201834
+      },
+      {
+        "id": "hash-005",
+        "problem": "Valid Anagram",
+        "actual": "Hashing Opportunity",
+        "predicted": "Efficient",
+        "confidence": 72.50711031887502
+      },
+      {
+        "id": "bin-004",
+        "problem": "Minimum Feasible Capacity",
+        "actual": "Binary Search Opportunity",
+        "predicted": "Efficient",
+        "confidence": 52.46546840958606
+      },
+      {
+        "id": "eff-034",
+        "problem": "Edit Distance",
+        "actual": "Efficient",
+        "predicted": "Graph Traversal",
+        "confidence": 25.035555555555554
+      },
+      {
+        "id": "window-004",
+        "problem": "Move Zeroes",
+        "actual": "Two Pointer / Sliding Window",
+        "predicted": "Nested Loop Optimization",
+        "confidence": 25.213482863021746
+      },
+      {
+        "id": "backtrack-003",
+        "problem": "N Queens Count",
+        "actual": "Backtracking / Recursion",
+        "predicted": "Graph Traversal",
+        "confidence": 21.810073953823956
+      },
+      {
+        "id": "graph-007",
+        "problem": "First Redundant Connection",
+        "actual": "Graph Traversal",
+        "predicted": "Efficient",
+        "confidence": 67.06692343604108
+      }
+    ]
+  }
+}
