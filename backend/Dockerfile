@@ -11,10 +11,12 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 
+COPY requirements.txt ./
+
 # Create Python virtual environment and install ML dependencies
 RUN python3 -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir --upgrade pip \
-    && /opt/venv/bin/pip install --no-cache-dir scikit-learn numpy
+    && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Make virtual environment Python the default
 ENV PATH="/opt/venv/bin:$PATH"
